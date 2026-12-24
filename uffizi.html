@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>佛罗伦萨：乌菲兹美术馆 | 口袋带图导览</title>
+  <script>
+    try {
+      var s = localStorage.getItem("italy-color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <a class="back-hub" href="index.html">← 总目录</a>
+        <span class="brand">乌菲兹美术馆 · Uffizi</span>
+        <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换明暗主题">🌙</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜厅号 / 波提切利 / 维纳斯 / 达芬奇 / 卡拉瓦乔...">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清空搜索">✕</button>
+      </div>
+      <div class="mode-bar">
+        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 90分钟精选路线</button>
+        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 150分钟全馆线</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <h1>佛罗伦萨乌菲兹美术馆</h1>
+      <p class="hero-sub">Galleria degli Uffizi · 从中世纪金底圣像到巴洛克暗黑光影的文艺复兴编年史</p>
+
+      <div class="rule-banner gold">
+        <strong>⏱️ 闭馆前应急分流（常规 18:30 引导离场，最后预留 10–15 分钟）：</strong><br>
+        • <strong>剩 90 分钟</strong>：波提切利 → 达·芬奇（A35）→ 米开朗基罗 &amp; 拉斐尔（A38 同厅）→ 下楼看提香（D22）→ 卡拉瓦乔（E4）<br>
+        • <strong>剩 60 分钟</strong>：波提切利 → A35 → A38 → 下楼 D22 / E4 二选一<br>
+        • <strong>剩 30 分钟</strong>：只看当前楼层最近核心作，停止跨楼寻找！
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-box">
+          <b>🚪 检票与换票口</b>
+          电子票/实体票按入口指示牌直走 Door 1 安检；如需换票先去西侧 Door 3 窗口，建议提前 20 分钟抵达。
+        </div>
+        <div class="stat-box">
+          <b>🎒 强制免费存包</b>
+          大双肩包、长柄雨伞、超过 40×40×50 cm 物品及 500ml 以上液体须在一楼入口免费寄存。
+        </div>
+        <div class="stat-box">
+          <b>📸 拍照与动线</b>
+          允许无闪光灯拍照，严禁自拍杆与三脚架；下到二楼后通常<strong>不可再折返顶层</strong>，波提切利厅别漏看。
+        </div>
+        <div class="stat-box">
+          <b>🏢 中意楼层换算</b>
+          <code>Secondo Piano</code> = 顶层（中国三楼）；<code>Primo Piano</code> = 下一层（中国二楼）；出口在底层。
+        </div>
+      </div>
+
+      <div class="quick-entries">
+        <button class="q-btn primary" onclick="selectZone(0, true)"><span>▶</span><span>直接按展区看展</span></button>
+        <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
+        <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="originDetails">
+        <summary>🏛️ 乌菲兹怎么来的？3句前世今生 &amp; 人物江湖</summary>
+        <div class="det-body">
+          <ul class="timeline-list">
+            <li><strong>1560 · 原本是美第奇的“政务办公楼”：</strong>意大利语 <code>Uffizi</code> 就是“办公室（Offices）”。科西莫一世请建筑师瓦萨里建起这座 U 型大楼，把佛罗伦萨 13 个行政与司法衙门全部集中到自己眼皮底下。</li>
+            <li><strong>1581 · 顶楼变身欧洲最早美术馆之一：</strong>继任的弗朗切斯科一世把顶层长廊封窗改造，摆满美第奇家族几代人搜罗的古罗马雕塑与文艺复兴名画，并向受邀学者与贵族开放。</li>
+            <li><strong>1737 · 最后一位美第奇公主的世纪遗嘱：</strong>美第奇家族绝嗣前，安娜·玛丽亚·路易莎立下《家族公约》，把全部艺术宝藏永久赠予佛罗伦萨市民，唯一条件是“永不外流”，造就了今天的乌菲兹。</li>
+          </ul>
+
+          <div class="char-grid">
+            <div class="char-card">
+              <div class="char-head">🎨 师徒接力线：利皮 → 波提切利 → 达·芬奇（韦罗基奥工坊）</div>
+              乌菲兹最爽的看点就是“按时间走廊刷大师”：从乔托打破平面的圣母，到利皮把修女画成凡间美人，再到徒弟波提切利画出《春》与《维纳斯》，一气呵成看懂文艺复兴怎么一步步“活过来”。
+            </div>
+            <div class="char-card">
+              <div class="char-head">⚔️ 三杰同台：达·芬奇 · 米开朗基罗 · 拉斐尔</div>
+              文艺复兴三杰在此罕见同馆：年轻达·芬奇的《圣母领报》、米开朗基罗佛罗伦萨唯一可移动架上蛋彩画《多尼圆形圣家族》，以及拉斐尔温润优雅的《金翅雀圣母》。
+            </div>
+            <div class="char-card">
+              <div class="char-head">🖤 压轴反叛者：威尼斯色彩派提香 &amp; 暗黑浪子卡拉瓦乔</div>
+              下到二楼画风突变：提香用极致的暖红与肉感肌理点燃《乌尔比诺的维纳斯》，紧接着卡拉瓦乔用血淋淋的《美杜莎》与微醺《酒神》把文艺复兴的优雅撕开一道巴洛克裂口。
+            </div>
+          </div>
+
+          <div class="ext-links" style="margin-top:10px;">
+            <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E4%B9%8C%E8%8F%B2%E5%85%B9%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener noreferrer">📚 维基：乌菲兹美术馆 ↗</a>
+            <a class="ext-btn" href="https://www.uffizi.it/en/the-uffizi" target="_blank" rel="noopener noreferrer">🏛️ 乌菲兹官网 ↗</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="mapCard">
+      <div class="map-hint">🗺️ U 型单向动线图：先逛顶层（三楼）①→②→③，再下楼梯逛二楼 ④→⑤（点击圆角展区切换）</div>
+      <div class="svg-box">
+        <svg class="floor-svg" viewBox="0 0 360 280" role="img" aria-label="乌菲兹美术馆U型楼层动线图">
+          <defs>
+            <marker id="arrowUffizi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
+            </marker>
+          </defs>
+
+          <!-- Top Floor: Secondo Piano -->
+          <rect x="8" y="8" width="344" height="148" rx="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+          <text x="20" y="25" fill="var(--gold)" font-size="10.5" font-weight="700">Secondo Piano · 顶层（中国三楼）U 型东→南→西廊</text>
+
+          <circle cx="28" cy="60" r="6.5" fill="var(--olive)"/>
+          <text x="28" y="78" fill="var(--olive)" font-size="8.8" font-weight="700" text-anchor="middle">上楼起点</text>
+          <path d="M 36 60 L 52 60" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
+
+          <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+            <rect x="56" y="36" width="132" height="48" rx="9"/>
+            <text x="122" y="56">① 东廊·中世纪破局</text>
+            <text x="122" y="71" class="subt">2厅乔托 · 8厅利皮</text>
+          </g>
+
+          <path d="M 190 60 L 208 60" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
+
+          <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+            <rect x="212" y="36" width="130" height="48" rx="9"/>
+            <text x="277" y="56">② 波提切利双神作</text>
+            <text x="277" y="71" class="subt">10–14厅 春 &amp; 维纳斯</text>
+          </g>
+
+          <path d="M 277 86 L 277 98" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
+
+          <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+            <rect x="56" y="102" width="286" height="44" rx="9"/>
+            <text x="199" y="121">③ 南廊老桥窗 · 达芬奇 A35 &amp; 米爷/拉斐尔 A38</text>
+            <text x="199" y="136" class="subt">圣母领报 A35 · 多尼圣家族 &amp; 金翅雀圣母 A38</text>
+          </g>
+
+          <!-- Stairs down -->
+          <path d="M 180 156 L 180 184" stroke="var(--blue)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowUffizi)"/>
+          <rect x="92" y="160" width="176" height="19" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1"/>
+          <text x="180" y="173" fill="var(--blue)" font-size="9.5" font-weight="700" text-anchor="middle">⬇ 下到二楼（部分区域限折返）</text>
+
+          <!-- Lower Floor: Primo Piano -->
+          <rect x="8" y="186" width="344" height="86" rx="12" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+          <text x="20" y="203" fill="var(--blue)" font-size="10.5" font-weight="700">Primo Piano · 二楼（中国二楼）D22 与 E4 厅</text>
+
+          <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+            <rect x="20" y="213" width="152" height="48" rx="9"/>
+            <text x="96" y="233">④ 威尼斯画派 D22</text>
+            <text x="96" y="248" class="subt">提香《乌尔比诺的维纳斯》</text>
+          </g>
+
+          <path d="M 174 237 L 194 237" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
+
+          <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+            <rect x="198" y="213" width="144" height="48" rx="9"/>
+            <text x="270" y="233">⑤ 卡拉瓦乔 E4 压轴</text>
+            <text x="270" y="248" class="subt">美杜莎 &amp; 酒神 · 🏁出口</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div id="zoneTabsAnchor" style="scroll-margin-top:155px;"></div>
+    <div class="zone-tabs-wrap" id="zoneTabs"></div>
+    <div id="zonesContainer"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn" onclick="stepZone(-1)"><span>‹</span><span>上一展区</span></button>
+      <button class="bnav-btn" onclick="toggleMapCard()"><span>🗺️</span><span>动线图</span></button>
+      <button class="bnav-btn" id="bnavDone" onclick="toggleDone()"><span>○</span><span>打卡本区</span></button>
+      <button class="bnav-btn primary" onclick="stepZone(1)"><span>›</span><span>下一展区</span></button>
+    </div>
+  </nav>
+
+  <script src="assets/guide.js"></script>
+  <script>
+    initVenueGuide({
+      id: "uffizi",
+      file: "uffizi.html",
+      shortTitle: "乌菲兹美术馆",
+      zones: [
+        {
+          id: "z1",
+          num: "①",
+          name: "顶层东廊：中世纪破局（乔托与利皮）",
+          shortName: "①中世纪破局",
+          it: "Secondo Piano · Sala 2 (Giotto) & Sala 8 (Lippi)",
+          floor: "Secondo Piano · 顶层三楼东翼",
+          timeFast: "12 分钟",
+          timeFull: "25 分钟",
+          keywords: "东廊 Sala 2 Sala 8 乔托 Giotto 诸圣圣母 利皮 Lippi 圣母子与双天使",
+          origin: "踏上顶层东廊，头顶是 16 世纪美第奇工匠画满的“怪诞彩绘藻井”，左手边展厅严格按年代排布：在 2 号厅亲眼见证绘画如何从纸片般的拜占庭金底画“鼓出三维立体感”。",
+          arts: [
+            {
+              must: true,
+              title: "乔托《诸圣圣母》（西方现代绘画第一笔）",
+              meta: "Maestà di Ognissanti · Giotto di Bondone · 约 1310 · 木板蛋彩 · Sala 2",
+              keywords: "乔托 Giotto 诸圣圣母 Ognissanti Sala 2 契马布埃 杜乔",
+              img: "assets/art/ognissanti_madonna.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：乔托（欧洲绘画之父）", "👨‍🏫 老师：契马布埃（同厅左墙对比）", "🏛️ 原址：佛罗伦萨诸圣教堂"],
+              finder: "顶层东廊 2 号厅（Sala 2）正中最显眼墙面，左右分别是老师契马布埃与锡耶纳大师杜乔的同类祭坛画。",
+              looks: [
+                "先对比左墙契马布埃的平扁圣母，再看乔托：圣母双膝与胸口有了真实体积与重量！",
+                "王座变成有深度的哥特式石龛，两旁天使自然地分前排后排遮挡站立。",
+                "圣母嘴角带一丝极克制的温柔笑意，不再是冷冰冰的拜占庭神像。"
+              ],
+              story: "乌菲兹 2 号厅堪称全世界艺术史最直观的「10 秒顿悟现场」——策展人把公元 1300 年前后三位大师画的同题材巨幅《圣母登座图》摆在同一间屋里打擂台：先看左墙老师契马布埃和右墙锡耶纳大师杜乔，人物还停留在中世纪拜占庭金底平面剪纸风；再转身居中看乔托这幅《诸圣圣母》，圣母厚重衣袍下突然鼓出了坚实的大腿与胸腔体积，哥特宝座有了真实纵深，两侧天使更是分出前后排自然遮挡、抬头仰视！牧羊少年出身的乔托只凭这一笔空间重力感，单枪匹马把西方绘画从扁平神像拉进了三维人间，正式敲开了文艺复兴的大门。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E8%AF%B8%E5%9C%A3%E5%9C%A3%E6%AF%8D" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta" }
+              ]
+            },
+            {
+              must: true,
+              title: "菲利波·利皮《圣母子与两位天使》",
+              meta: "Madonna col Bambino e due angeli · Filippo Lippi · 约 1465 · 木板蛋彩 · Sala 8",
+              keywords: "利皮 Lippi 圣母子 双天使 Sala 8 波提切利老师 修女",
+              img: "assets/art/lippi_madonna.jpg",
+              imgContain: true,
+              relations: ["💰 金主：美第奇家族", "🎨 作者：菲利波·利皮", "👨‍🎓 得意门生：波提切利"],
+              finder: "顶层东廊 8 号厅（Sala 8），画幅不大却常围满观众，柔和的珍珠白纱极易辨认。",
+              looks: [
+                "盯住右下角顽皮小天使：咧嘴直视观众坏笑，是整个文艺复兴最灵动的小孩！",
+                "看圣母额头半透明薄纱与珍珠发饰：画得轻盈如真丝，直接启发了徒弟波提切利。",
+                "圣母侧脸完全是人间绝色少女，背后推开窗户是一片佛罗伦萨河谷风景。"
+              ],
+              story: "利皮是文艺复兴最离经叛道的「风流修士」：他奉命去修道院画壁画，画着画着竟和充当圣母模特的年轻修女卢克雷齐娅坠入爱河，干脆趁修道院办庆典直接把人拐跑私奔、生儿育女！这在当年可是要上火刑柱的重罪，幸好老主顾美第奇家族惜才，亲自出面向教皇求情特批两人还俗完婚。画里那位温婉灵动的圣母，原型正是他冒着生命危险追到手的妻子。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%AF%8D%E4%B8%8E%E5%9C%A3%E5%AD%90%E5%8F%8A%E4%B8%A4%E4%B8%AA%E5%A4%A9%E4%BD%BF_(%E5%88%A9%E7%9A%AE)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/madonna-and-child-with-two-angels" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z2",
+          num: "②",
+          name: "顶层核心：波提切利双神作厅",
+          shortName: "②波提切利厅",
+          it: "Secondo Piano · Sale 10–14 (Sale di Botticelli)",
+          floor: "Secondo Piano · 顶层三楼东翼中段",
+          timeFast: "18 分钟",
+          timeFull: "30 分钟",
+          keywords: "波提切利 Botticelli 春 Primavera 维纳斯的诞生 Birth of Venus 10厅 14厅 美第奇",
+          specialBanner: "<strong>🔥 全馆人气最高展厅：</strong>《春》与《维纳斯的诞生》就在同一个大展厅（10–14 厅）里相邻而挂！建议先退后 3 米看构图韵律，再走近看薄纱与花草细节，避开人群正中可从侧面 45° 清晰欣赏。",
+          specialTone: "gold",
+          origin: "这组打通的大厅原是美第奇宫廷的旧剧院空间；今天作为全馆心脏，集中呈现了 15 世纪佛罗伦萨黄金时代最浪漫的异教神话与美第奇宫廷审美。",
+          arts: [
+            {
+              must: true,
+              title: "波提切利《春》（从右向左读的四季剧场）",
+              meta: "Primavera · Sandro Botticelli · 约 1480 · 木板蛋彩 · 202×314 cm · Sala 10–14",
+              keywords: "春 Primavera 波提切利 Botticelli 花神 三美神 西风神 橘子树",
+              img: "assets/art/primavera.jpg",
+              relations: ["💰 金主：洛伦佐·迪·皮埃尔弗朗切斯科·德·美第奇", "🎨 作者：桑德罗·波提切利"],
+              finder: "进入波提切利大厅（10–14 厅）宽阔主墙，深绿橘林与满地鲜花一眼锁定。",
+              looks: [
+                "从右往左看故事：蓝脸西风神追抱仙女，仙女口吐鲜花化身为繁花盛开的花神弗洛拉。",
+                "正中红袍女神是维纳斯，左侧三位身披半透明薄纱牵手起舞的是“美惠三女神”。",
+                "低下头看脚下草地：植物学家从中辨认出超过 130 种真实存在的托斯卡纳春季野花！"
+              ],
+              story: "这幅画在美第奇家族别墅里挂了数百年，原本是为洛伦佐·德·美第奇的堂弟新婚卧房定制的高雅贺礼。波提切利把新柏拉图主义哲学装进了一座神秘的橘林剧场（树上圆润的橙子恰似美第奇家族盾徽上的金球！）：故事必须从右往左像连环画一样读——最右侧冰蓝色的西风神泽费罗斯扑向仙女克洛里斯，仙女口中吐出春花瞬间蜕变为身披繁花长裙的花神弗洛拉；正中慈爱的维纳斯抬手赐福，头顶蒙眼丘比特射出爱神火箭，左侧美惠三女神薄纱轻舞，最左端信使墨丘利挥剑拨开乌云守护永远的春天。植物学家甚至在脚下草坪里精确辨认出了 130 多种真实生长的托斯卡纳春季野花！",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%98%A5_(%E6%B3%A2%E6%8F%90%E5%88%87%E5%88%A9)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/botticelli-spring" }
+              ]
+            },
+            {
+              must: true,
+              title: "波提切利《维纳斯的诞生》（乌菲兹镇馆名片）",
+              meta: "Nascita di Venere · Sandro Botticelli · 约 1485 · 亚麻布蛋彩 · 172×278 cm · Sala 10–14",
+              keywords: "维纳斯的诞生 Birth of Venus 波提切利 贝壳 西蒙内塔",
+              img: "assets/art/birth_of_venus.jpg",
+              relations: ["💰 金主：美第奇家族", "🎨 作者：波提切利", "💃 灵感缪斯：公认佛罗伦萨第一美人西蒙内塔"],
+              finder: "与《春》同处 10–14 大厅相邻主墙，清透的淡海蓝色与金色长发极为醒目。",
+              looks: [
+                "故意拉长的“反解剖”美感：维纳斯脖子偏长、左肩低垂，只为换取优雅的 S 形曲线。",
+                "左上方西风神鼓腮吹来漫天玫瑰，右侧时序女神正展开绣满雏菊的红披风迎她上岸。",
+                "凑近看贝壳边缘与金发：波提切利用真金粉勾勒波纹与发丝，在展厅灯光下泛微光。"
+              ],
+              story: "在中世纪长达一千年的禁欲岁月里，女性裸体在教会眼里几乎等同于夏娃的原罪；直到 1485 年波提切利在美第奇文化圈庇护下画出这幅《维纳斯的诞生》，西方艺术史才迎来了古罗马覆灭后第一幅巨型异教女神全裸架上画！他罕见地弃用昂贵木板、改在轻盈亚麻布上用真金粉勾勒海浪与发丝，甚至故意违背解剖学拉长了维纳斯的脖颈、压低左肩，换来如音乐般柔美流动的 S 形曲线。画中女神清冷忧郁的鹅蛋脸，相传正是以当年令整个佛罗伦萨倾倒、22 岁便香消玉殒的传奇第一美人西蒙内塔·韦斯普奇为永恒缪斯。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E7%BB%B4%E7%BA%B3%E6%96%AF%E7%9A%84%E8%AF%9E%E7%94%9F_(%E6%B3%A2%E6%8F%90%E5%88%87%E5%88%A9)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/the-birth-of-venus" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z3",
+          num: "③",
+          name: "顶层南廊老桥框景窗 · 达芬奇与米开朗基罗",
+          shortName: "南廊·达芬奇·米爷·拉斐尔",
+          it: "Secondo Piano · Corridoio Sud · A35 (Leonardo) & A38 (Michelangelo & Raffaello)",
+          floor: "Secondo Piano · 顶层三楼南廊与西翼（A35 / A38）",
+          timeFast: "25 分钟",
+          timeFull: "40 分钟",
+          keywords: "南廊 老桥 Ponte Vecchio 乌尔比诺公爵 弗朗切斯卡 达芬奇 圣母领报 A35 米开朗基罗 多尼圣家族 拉斐尔 金翅雀圣母 A38",
+          specialBanner: "<strong>📸 隐藏绝佳机位：</strong>走到东廊尽头转入<strong>南廊（Corridoio Sud）</strong>，整排落地拱窗正好把阿诺河与<strong>老桥（Ponte Vecchio）</strong>框成一幅天然油画，逛累了先在这里歇脚看河景！",
+          specialTone: "blue",
+          origin: "拐过俯瞰阿诺河的南廊进入西翼，就来到了文艺复兴盛期的巅峰对决现场——年轻的达·芬奇与盛年的米开朗基罗隔厅相望，中间还藏着一幅肖像画史上的“硬核钩鼻双联画”。",
+          arts: [
+            {
+              must: true,
+              title: "皮耶罗·德拉·弗朗切斯卡《乌尔比诺公爵夫妇双联画》",
+              meta: "Dittico dei Duchi di Urbino · Piero della Francesca · 约 1472 · 顶层展厅",
+              keywords: "乌尔比诺公爵 双联画 弗朗切斯卡 鹰钩鼻 雇佣兵 侧面像",
+              img: "assets/art/urbino_diptych.jpg",
+              relations: ["💰 画中主角：费德里科·达·蒙特费尔特罗公爵与夫人", "🎨 作者：数学家兼画家弗朗切斯卡"],
+              finder: "独立双面玻璃展柜中（别忘了绕到背面看！背面还画着公爵夫妇乘坐凯旋马车的宏大寓意画）。",
+              looks: [
+                "公爵标志性的“断桥鹰钩鼻”：在比武中失明右眼，干脆削掉鼻梁以扩大左眼战场视野。",
+                "极度克制的正侧面古罗马钱币构图：绝不美颜，脸上皱纹与痦子根根写实。",
+                "走到展柜背面：能看到同样震撼的凯旋车队与开阔透视远景。"
+              ],
+              story: "费德里科公爵是意大利最能打也最懂艺术的雇佣兵领主——他一生征战从未败阵，赚来的巨额军饷全用来建欧洲最豪华的图书馆、资助画家和学者。年轻时他在骑士比武中不幸被长矛刺瞎右眼，为了不让高耸的鼻梁挡住仅剩左眼的战场视野，他干脆让军医削平了鼻梁骨，造就了艺术史上独一无二的「断桥鹰钩鼻」侧面轮廓！画中他坚持只画左脸，既是掩盖伤残，更是百战老将的硬汉勋章。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E4%B9%8C%E5%B0%94%E6%AF%94%E8%AF%BA%E5%85%AC%E7%88%B5%E5%A4%AB%E5%A6%87%E8%82%96%E5%83%8F" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza" }
+              ]
+            },
+            {
+              must: true,
+              title: "达·芬奇《圣母领报》（20岁天才的空气透视）",
+              meta: "Annunciazione · Leonardo da Vinci · 约 1472–1475 · 木板油画与蛋彩 · A35 厅",
+              keywords: "达芬奇 Leonardo 圣母领报 Annunciazione A35 35厅 空气透视 天使翅膀",
+              img: "assets/art/annunciation_leonardo.jpg",
+              relations: ["🎨 作者：达·芬奇（20岁左右）", "👨‍🏫 师承：韦罗基奥工坊"],
+              finder: "顶层西翼 A35 达·芬奇专厅，同厅还有他的未完成杰作《三博士来朝》与师徒合作《基督受洗》。",
+              looks: [
+                "站到画的右侧斜着看：圣母显得“偏长”的右臂瞬间比例正常——原画本就是挂在高处斜看的！",
+                "看远处雪山与港口：由近到远逐渐笼罩淡蓝薄雾，这就是达·芬奇首创的“空气透视法”。",
+                "盯住大天使加百列的翅膀：完全按真实猛禽鸟翼解剖画成，落地前还带着急刹车的风势。"
+              ],
+              story: "画这幅《圣母领报》时，达·芬奇才刚满 20 岁，还在佛罗伦萨名师韦罗基奥的作坊里当年轻学徒，却已显露出令老师叹服的科学狂人基因：他不画传统中世纪天使那种金光闪闪的假翅膀，而是买来真鸟翅膀解剖写生，画出一对带着降落气流惯性的灰褐色猛禽羽翼；脚下草坪每一株花叶都按植物学标本精细描摹，远方海港与雪山更笼罩着一层随距离变淡发蓝的水汽——这就是他独步天下的「空气透视法（Sfumato）」雏形！连圣母看似偏长的右臂也是精密光学计算的结果：当你站到画幅右下侧模拟当年教堂侧墙的真实仰视角度，手臂比例瞬间严丝合缝！",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%AF%8D%E9%A2%86%E6%8A%A5_(%E8%BE%BE%C2%B7%E8%8A%AC%E5%A5%87)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/annunciation" }
+              ]
+            },
+            {
+              must: true,
+              title: "米开朗基罗《多尼圆形圣家族》",
+              meta: "Tondo Doni · Michelangelo Buonarroti · 约 1506–1508 · 木板蛋彩 · 直径 120 cm · A38 厅",
+              keywords: "米开朗基罗 多尼圣家族 Tondo Doni A38 41厅 圆形画 雕塑感",
+              img: "assets/art/donitondo.jpg",
+              imgContain: true,
+              relations: ["💰 金主：富商阿尼奥洛·多尼", "🎨 作者：米开朗基罗", "💡 地位：佛罗伦萨唯一可移动架上画"],
+              finder: "顶层西翼 A38 厅（与拉斐尔《金翅雀圣母》同厅！），连同原装金色雕花圆形画框展出。",
+              looks: [
+                "看圣母粗壮有力的右臂：米开朗基罗用画雕塑的方式画女人，肌肉块面宛如大理石！",
+                "鲜艳如荧光的粉、黄、翠绿撞色：完全摒弃柔和渐变，直接预告了后来的西斯廷天顶色调。",
+                "扭转拧麻花式的接抱姿势：圣母转身从约瑟手里接过小耶稣，画面充满爆发的螺旋动态。"
+              ],
+              story: "画这幅《多尼圣家族》时，暴脾气的米开朗基罗给文艺复兴的甲方们狠狠上了一课：佛罗伦萨富商多尼收画后嫌 70 杜卡特报价太贵，自作聪明只派仆人送来 40 杜卡特想砍价。米开朗基罗二话不说直接把画抢了回来，冷冷传话：「现在涨价了，少于 100 杜卡特免谈！」富商慌了神赶紧同意给原价 70，大师火气更大：「140 杜卡特，一分不能少！」最后精明的富商只得乖乖掏出双倍价钱，才把这件佛罗伦萨唯一的米开朗基罗架上油画抱回家。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E5%AE%B6%E6%97%8F_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo" }
+              ]
+            },
+            {
+              must: true,
+              title: "拉斐尔《金翅雀圣母》（就在顶层 A38 同厅！）",
+              meta: "Madonna del Cardellino · Raffaello Sanzio · 约 1506 · 木板油画 · A38 厅",
+              img: "assets/art/raphael_goldfinch.jpg",
+              keywords: "拉斐尔 Raphael 金翅雀圣母 A38 三角形构图",
+              relations: ["🎨 作者：拉斐尔（23岁佛罗伦萨时期）", "👨‍🏫 吸收影响：达·芬奇金字塔构图"],
+              finder: "就在顶层 A38 厅（与米开朗基罗《多尼圣家族》同厅展出，千万别下楼才找！）。",
+              looks: [
+                "教科书级稳固金字塔构图：圣母与两个小孩构成温柔安定的等腰三角形。",
+                "小约翰递给小耶稣一只金翅雀：传说金翅雀爱吃带刺荆棘，暗喻耶稣未来的受难。",
+                "留意画面隐约的木板拼缝：1547 年藏家房屋倒塌把它砸成 17 块，经长期修复才重现完美。"
+              ],
+              story: "1506 年，23 岁的拉斐尔正在佛罗伦萨游学，面对达·芬奇和米开朗基罗两座大山，这位天才青年展现出惊人的海绵吸收力：他借来达·芬奇稳固温柔的金字塔构图与柔和烟熏明暗，为羊毛富商挚友纳西的新婚大喜献上这幅《金翅雀圣母》。然而命运多舛，1547 年纳西家依山而建的豪宅突发山体滑坡整栋坍塌，这幅木板油画被乱石当场砸碎成 17 块残片！人们从废墟里含泪捡回碎片用长铁钉与胶水勉强拼合；直到 21 世纪乌菲兹耗时十年用 CT 扫描与微米级激光清洗掉发黄补漆，这抹尘封近五百年的神圣温柔才在顶层 A38 厅与米开朗基罗同室重逢。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E9%87%91%E7%BF%85%E9%9B%80%E5%9C%A3%E6%AF%8D" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/mary-christ-and-the-young-john-the-baptist-known-as-the-madonna-of-the-goldfinch" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z4",
+          num: "④",
+          name: "二楼威尼斯画派：提香的金色肉感",
+          shortName: "二楼提香 D22",
+          it: "Primo Piano · Sala D22 (Tiziano)",
+          floor: "Primo Piano · 二楼（中国二楼）D22 厅",
+          timeFast: "12 分钟",
+          timeFull: "25 分钟",
+          keywords: "二楼 Primo Piano 提香 Titian D22 83厅 乌尔比诺的维纳斯",
+          specialBanner: "<strong>⬇ 下楼提示：</strong>确认顶层波提切利、A35 达芬奇与 A38 米开朗基罗/拉斐尔都看完后，再按路标下到 <strong>Primo Piano（中国二楼）</strong>（部分通道可能限制折返，以现场指示为准）。",
+          specialTone: "gold",
+          origin: "下到二楼的威尼斯画派展厅（D22），画风从佛罗伦萨的清晰素描骤然转为威尼斯的感官色彩与金色暖光，提香的《乌尔比诺的维纳斯》在此迎客。",
+          arts: [
+            {
+              must: true,
+              title: "提香《乌尔比诺的维纳斯》（色彩派巅峰）",
+              meta: "Venere di Urbino · Tiziano Vecellio · 1538 · 布面油画 · 119×165 cm · D22 厅",
+              keywords: "提香 Titian 乌尔比诺的维纳斯 Venus of Urbino D22 83厅 小狗 马奈 奥林匹亚",
+              img: "assets/art/venus_urbino.jpg",
+              relations: ["💰 金主：乌尔比诺公爵圭多巴尔多二世", "🎨 作者：威尼斯画派泰斗提香", "🔗 后世致敬：马奈《奥林匹亚》"],
+              finder: "二楼 D22 提香专厅核心墙面，浓郁深红帷幕与暖白床单极具视觉冲击。",
+              looks: [
+                "她不是神坛上的冷美人：眼神坦然直视观者，手里攥着一束象征爱情的玫瑰。",
+                "床尾蜷缩的小猎犬与背景翻箱子的女仆：把神话拉进 16 世纪威尼斯豪宅的真实日常。",
+                "感受冷暖色彩对冲：深红床垫与暗绿幕布托起发光肌肤，几乎不靠硬轮廓线。"
+              ],
+              story: "从三楼下到二楼 D22 厅，你会瞬间感受到佛罗伦萨画派与威尼斯画派的强烈性格温差：楼上波提切利的维纳斯是不食人间烟火的哲学仙女，楼下提香这幅为乌尔比诺年轻公爵新婚定制的《乌尔比诺的维纳斯》，却直接把女神请进了 16 世纪威尼斯贵族铺着暖白亚麻床单的奢华卧室！她没有一丝羞怯闪躲，侧卧在深红丝绒软榻上直勾勾望着观者，床尾蜷缩着象征婚姻忠诚的熟睡小猎犬，远处两名女仆正弯腰在嫁妆木箱里翻找衣裙。提香用层层透明油彩罩染出仿佛自带体温的金色肌肤；三百年后，法国现代派先驱马奈正是照着这幅画的构图画出了引爆巴黎艺坛丑闻的《奥林匹亚》。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E4%B9%8C%E5%B0%94%E6%AF%94%E8%AF%BA%E7%9A%84%E7%BB%B4%E7%BA%B3%E6%96%AF" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/venus-urbino-titian" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z5",
+          num: "⑤",
+          name: "二楼压轴：卡拉瓦乔暗黑剧场",
+          shortName: "卡拉瓦乔 E4",
+          it: "Primo Piano · Sala E4 (Caravaggio)",
+          floor: "Primo Piano · 二楼（中国二楼）E4 厅",
+          timeFast: "12 分钟",
+          timeFull: "20 分钟",
+          keywords: "卡拉瓦乔 Caravaggio E4 90厅 美杜莎 Medusa 酒神 Bacchus 巴洛克 明暗对比",
+          origin: "告别优雅和谐的文艺复兴，行程最后推开二楼 E4 卡拉瓦乔展区，光线骤暗——17 世纪叛逆天才卡拉瓦乔用宛如舞台聚光灯的强烈明暗对比，为整趟乌菲兹画上最震撼的句号。",
+          arts: [
+            {
+              must: true,
+              title: "卡拉瓦乔《美杜莎》（画在凸面木盾上的惊悚 3D）",
+              meta: "Medusa · Caravaggio · 约 1597 · 凸面杨木盾牌油画 · 直径 55 cm · E4 厅",
+              keywords: "美杜莎 Medusa 卡拉瓦乔 盾牌 E4 90厅 蛇发 自画像",
+              img: "assets/art/medusa_caravaggio.jpg",
+              imgContain: true,
+              relations: ["💰 赠礼：红衣主教德尔·蒙特送给美第奇大公", "🎨 作者：卡拉瓦乔", "🪞 彩蛋：常被认为参照自己照镜子画成"],
+              finder: "二楼 E4 卡拉瓦乔区独立玻璃展柜内，记得侧过身看它的弧形立体盾面！",
+              looks: [
+                "画在向外凸起的弧形仪仗盾上：产生类似 3D 凹陷的错觉，仿佛毒蛇正冲出画面！",
+                "定格被斩首后第 0.5 秒：瞳孔剧烈放大、嘴唇微张尖叫、断颈喷血，连毒蛇都在互相撕咬。",
+                "仔细看美杜莎的五官：那是 26 岁的卡拉瓦乔对着镜子做鬼脸画下的自己！"
+              ],
+              story: "这根本不是挂在墙上的普通平面画布，而是卡拉瓦乔直接画在一面直径 55 厘米真实外凸无花果木仪仗圆盾上的「巴洛克裸眼 3D 惊悚大片」！1597 年红衣主教德尔·蒙特重金请年轻的卡拉瓦乔绘制这面盾牌，作为外交厚礼送给佛罗伦萨的美第奇大公斐迪南一世（即 1593 年下令把老桥屠夫全换成金匠的那位大公），专门挂进美第奇皇家武库里搭配一套波斯国王送的宝甲，寓意大公的威严能让一切来犯之敌瞬间石化。卡拉瓦乔对着镜子拿自己的惊恐表情做模特，巧妙计算凸面弧度在盾底投下逼真阴影，让蛇发女妖被斩断脖颈喷血惨叫的头颅仿佛下一秒就要掉出盾面！",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E7%BE%8E%E6%9D%9C%E8%8E%8E_(%E5%8D%A1%E6%8B%89%E7%93%A6%E4%B9%94)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/medusa" }
+              ]
+            },
+            {
+              must: true,
+              title: "卡拉瓦乔《年轻的酒神巴克斯》",
+              meta: "Bacco · Caravaggio · 约 1596–1597 · 布面油画 · 95×85 cm · E4 厅",
+              keywords: "酒神 巴克斯 Bacchus 卡拉瓦乔 E4 90厅 烂水果 指甲泥 倒影",
+              img: "assets/art/bacchus_caravaggio.jpg",
+              imgContain: true,
+              relations: ["💰 金主：红衣主教德尔·蒙特", "🎨 作者：卡拉瓦乔", "🍷 彩蛋：酒瓶玻璃里有微型自画像"],
+              finder: "就在 E4 卡拉瓦乔区《美杜莎》旁主墙，柔和暖光下微醺递出酒杯的少年极为抓眼。",
+              looks: [
+                "别被神祇头衔骗了：他脸颊潮红、指甲缝里还带着黑泥，活脱脱就是罗马街头找来的小混混！",
+                "低头看果篮里的石榴与苹果：半数已经开裂腐烂，暗喻青春与欢愉转瞬即逝。",
+                "盯紧玻璃酒瓶左侧的反光点：用显微镜曾发现卡拉瓦乔画在酒瓶里的微型自画像与画架！"
+              ],
+              story: "谁敢把古希腊高高在上的美酒之神画成一个斜披床单、脸颊微醺泛红、连手指甲缝里都藏着黑泥的罗马街头少年？只有反骨天才卡拉瓦乔！你看他手里捏着高脚玻璃杯递向你，杯中红酒甚至画出了晃动的一圈圈细微同心圆波纹，桌上的石榴裂开、苹果带着虫眼腐斑，暗喻青春享乐转瞬即逝。更有意思的是少年用「左手」端杯——学者用红外线检测发现卡拉瓦乔根本没打素描底稿，而是穷得直接摆一面镜子对着镜中模特（甚至可能是他自己）写生，导致左右镜像反了过来！这幅神作曾在仓库蒙尘近三百年，直到 1913 年才在乌菲兹库房角落被慧眼识出，一举震惊世界。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E9%85%92%E7%A5%9E_(%E5%8D%A1%E6%8B%89%E7%93%A6%E4%B9%94)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.uffizi.it/en/artworks/bacchus" }
+              ]
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

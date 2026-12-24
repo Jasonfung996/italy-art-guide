@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>罗马斗兽场 · 帕拉蒂尼山 · 古罗马广场 | 口袋带图导览</title>
+<script>
+(function(){try{var s=localStorage.getItem("italy-color-scheme");if(s==="dark"||s==="light"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <a class="back-hub" href="index.html">← 总目录</a>
+      <div class="brand">🏛️ 罗马斗兽场 · 帕拉蒂尼山 · 广场</div>
+      <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换深浅色主题">☀️</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜地标 / 皇帝 / 凯旋门 / Attico...">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清除搜索">✕</button>
+    </div>
+    <div class="mode-bar">
+      <button class="seg-btn" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（150分钟）</button>
+      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（240分钟）</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card hero">
+    <h1>罗马斗兽场（含 Attic 顶层）· 帕拉蒂尼山 · 古罗马广场</h1>
+    <p class="hero-sub">Parco Archeologico del Colosseo · 串联两千年帝国发源地、政治心脏与血色竞技场</p>
+    <div class="rule-banner">
+      <strong>⚠️ 冬季必看闭园硬规：</strong>帕拉蒂尼山与古罗马广场为<strong>单次连续入园</strong>（出闸不可再进）；冬季（10月最后周日–次年2月底）通常 <strong>15:30 停止入场 / 16:30 闭园</strong>。若预约斗兽场午后场次，务必<strong>上午先逛帕拉蒂尼山与古罗马广场</strong>，再凭时段进斗兽场！
+    </div>
+    <div class="grid-2">
+      <div class="stat-box"><b>🪪 实名核验</b>须带与门票姓名一致的护照原件，建议提前 20–30 分钟到检票口排队安检</div>
+      <div class="stat-box"><b>🎒 存包与饮水</b>场馆无存包处，禁带大背包/行李箱/玻璃瓶；可带空水壶，园内有免费直饮水泉</div>
+      <div class="stat-box"><b>🧗 ATTICO 顶层硬规</b>须在票面时间后 30 分钟准时到集合点（迟到作废）；普通游客步行登阶（全景电梯仅限持证明的行动不便人士）；场内总停留上限 90 分钟</div>
+      <div class="stat-box"><b>👟 户外装备</b>全区露天石板与碎石土路极多，务必穿防滑运动鞋并注意防晒或防风保暖</div>
+    </div>
+    <div class="quick-entries">
+      <button class="q-btn primary" onclick="selectZone(0,true)"><span>▶</span><span>直接按展区看展</span></button>
+      <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
+      <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
+    </div>
+  </section>
+
+  <details id="originDetails" style="margin:12px 0;background:var(--surface);box-shadow:var(--shadow);border-radius:var(--radius);">
+    <summary>🏛️ 这片遗址怎么来的 & 帝国两千年权力江湖（点开秒变同行导游）</summary>
+    <div class="det-body">
+      <ul class="timeline-list">
+        <li><strong>母狼神话与沼泽排干（公元前 753–前 6 世纪）：</strong>相传母狼哺育的双胞胎兄弟罗慕路斯在<strong>帕拉蒂尼山</strong>划下罗马最初的城界；随后伊特鲁里亚王政时期修建「马克西姆大下水道」，将山脚疟疾横行的沼泽排干铺石，孕育出地中海世界的政治与法律中枢——<strong>古罗马广场</strong>。</li>
+        <li><strong>共和终结与皇宫之山（公元前 44–公元 1 世纪）：</strong>凯撒遇刺并在广场火化后，养子屋大维（奥古斯都）开创罗马帝国，将帕拉蒂尼山逐步变成历代皇帝专属的宏伟宫殿群（今日英文 Palace 一词便源自这座山名 Palatium）。</li>
+        <li><strong>填湖还民建斗兽场（公元 64–80 年）：</strong>暴君尼禄趁罗马大火后强占市中心黄金地段，修建奢华绝伦的「金宫」与私家人工湖；弗拉维王朝的韦斯帕先皇帝上台后上演高明政治公关——抽干尼禄人工湖，用镇压犹太起义的战利品在原址建起可容约 5 万人的<strong>弗拉维圆形剧场（斗兽场）</strong>，把暴君私产变回全民狂欢剧场。</li>
+        <li><strong>地震采石与教宗封存（1349–19 世纪）：</strong>1349 年大地震震塌斗兽场南侧外墙，中世纪贵族将其改成堡垒，文艺复兴时期更沦为修筑罗马各大宫殿与教堂的「免费采石场」，古罗马广场也被泥沙掩埋十米沦为「放牛场」；直至 1749 年教宗本笃十四世宣布斗兽场为基督徒殉道圣地才刹住拆毁，19 世纪起全面考古发掘重现帝国真容。</li>
+        <li><strong>世界文明坐标意义：</strong>这片不足两平方公里的遗址群，浓缩了西方元老院议会制度、罗马法审判厅（巴西利卡）、拱券混凝土黑科技与现代万人体育场疏散体系的共同源头。</li>
+      </ul>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-head">👑 凯撒 × 奥古斯都（屋大维）：流血奠基的帝国师徒</div>
+          凯撒打破共和传统招致 23 刀刺杀，遗体在古罗马广场民众暴动中就地火化；19 岁接盘的养子屋大维吸取教训，表面自称谦逊的「第一公民」，实则集军政神权于一身，兑现了「我接手一座砖石罗马，留下一座大理石罗马」的豪言。
+        </div>
+        <div class="char-card">
+          <div class="char-head">🏗️ 韦斯帕先 × 提图斯 × 图密善：打造斗兽场的弗拉维父子</div>
+          军旅出身的韦斯帕先与长子提图斯在公元 70 年攻陷耶路撒冷，用掠回的圣殿巨款仅耗时 8 年盖起斗兽场，提图斯更连办百日血腥开幕赛；幼子图密善继位后不仅在斗兽场下挖出双层机械地下迷宫，还为亡兄立起提图斯凯旋门、在帕拉蒂尼山盖起巨无霸皇宫。
+        </div>
+        <div class="char-card">
+          <div class="char-head">⚔️ 君士坦丁大帝 × 马克森提乌斯：改写欧洲信仰的宿敌</div>
+          公元 312 年米尔维安大桥决战，君士坦丁击败盘踞罗马的宿敌马克森提乌斯：他不仅霸气接管并改名了对手未完工的广场最大巴西利卡，还在斗兽场旁立起最后一座巨型三孔凯旋门，次年颁布《米兰敕令》让基督教正式走向合法舞台。
+        </div>
+      </div>
+      <div class="ext-links" style="margin-top:10px;">
+        <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E7%BE%85%E9%A6%AC%E9%AC%A5%E7%8D%B8%E5%A0%B4" target="_blank" rel="noopener noreferrer">📚 罗马斗兽场维基 ↗</a>
+        <a class="ext-btn" href="https://colosseo.it/en/" target="_blank" rel="noopener noreferrer">🏛️ 考古公园官网 ↗</a>
+      </div>
+    </div>
+  </details>
+
+  <section class="card" id="mapCard">
+    <div style="font-weight:800;font-size:16px;margin-bottom:4px;">🗺️ 五大核心片区顺路动线图</div>
+    <div class="map-hint">👆 点击图中任意展区，下方立即切换（金框 = 📍当前选择展区｜绿底 = ✓已逛）</div>
+    <div class="svg-box">
+      <svg class="floor-svg" viewBox="0 0 600 285" role="img" aria-label="帕拉蒂尼山至斗兽场顶层五区动线图">
+        <defs>
+          <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
+          </marker>
+        </defs>
+        <!-- Area labels -->
+        <rect x="8" y="8" width="584" height="122" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <text x="20" y="25" font-size="10.5" fill="var(--text-muted)" font-weight="700">第一段：遗址联票区（单次连续入园 · 冬季 15:30 停入）</text>
+        <rect x="8" y="146" width="584" height="130" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <text x="20" y="163" font-size="10.5" fill="var(--text-muted)" font-weight="700">第二段：斗兽场本体（凭预约时段入场）</text>
+
+        <!-- Start badge -->
+        <rect x="18" y="48" width="66" height="44" rx="10" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="51" y="67" font-size="10.5" font-weight="700" fill="var(--olive)" text-anchor="middle">🟢 入口</text>
+        <text x="51" y="82" font-size="9" fill="var(--text-muted)" text-anchor="middle">Via S.Gregorio</text>
+
+        <!-- Dashed route path -->
+        <path d="M 84 70 L 106 70" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGold)"/>
+        <path d="M 244 70 L 266 70" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGold)"/>
+        <path d="M 412 70 L 434 70" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGold)"/>
+        <path d="M 508 112 L 508 138 L 138 138 L 138 176" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGold)"/>
+        <path d="M 250 218 L 284 218" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGold)"/>
+        <path d="M 464 218 L 494 218" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGold)"/>
+
+        <!-- Zone 1 -->
+        <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+          <rect x="108" y="38" width="136" height="72"/>
+          <text x="176" y="62">① 帕拉蒂尼山</text>
+          <text class="subt" x="176" y="79">帝国皇宫 · 制高俯瞰</text>
+          <text class="subt" x="176" y="95">约 35–55 分钟</text>
+        </g>
+        <!-- Zone 2 -->
+        <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+          <rect x="268" y="38" width="144" height="72"/>
+          <text x="340" y="62">② 古罗马广场</text>
+          <text class="subt" x="340" y="79">圣道 · 凯撒庙 · 凯旋门</text>
+          <text class="subt" x="340" y="95">约 45–65 分钟</text>
+        </g>
+        <!-- Zone 3 -->
+        <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+          <rect x="436" y="38" width="144" height="72"/>
+          <text x="508" y="62">③ 君士坦丁门</text>
+          <text class="subt" x="508" y="79">广场外广场衔接打卡</text>
+          <text class="subt" x="508" y="95">约 10–15 分钟</text>
+        </g>
+        <!-- Zone 4 -->
+        <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+          <rect x="30" y="180" width="220" height="76"/>
+          <text x="140" y="206">④ 斗兽场 1–2 层 &amp; 地下层</text>
+          <text class="subt" x="140" y="224">外立面拱券 · 观众席 · 机关俯视</text>
+          <text class="subt" x="140" y="240">约 35–50 分钟</text>
+        </g>
+        <!-- Zone 5 -->
+        <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+          <rect x="286" y="180" width="178" height="76"/>
+          <text x="375" y="206">⑤ ATTICO 顶层阁楼</text>
+          <text class="subt" x="375" y="224">步行登阶 · 票面+30分集合</text>
+          <text class="subt" x="375" y="240">约 25–30 分钟</text>
+        </g>
+        <!-- Exit badge -->
+        <rect x="498" y="192" width="82" height="52" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
+        <text x="539" y="214" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">🏁 出口</text>
+        <text x="539" y="231" font-size="9" fill="var(--text-muted)" text-anchor="middle">地铁 Colosseo</text>
+      </svg>
+    </div>
+  </section>
+
+  <div id="zoneTabsAnchor" style="scroll-margin-top:148px;"></div>
+  <div class="zone-tabs-wrap" id="zoneTabs"></div>
+  <div id="zonesContainer"></div>
+</main>
+
+<nav class="bottom-nav" aria-label="展区快捷导航">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn" onclick="stepZone(-1)"><span>‹</span><span>上一展区</span></button>
+    <button class="bnav-btn" onclick="toggleMapCard()"><span>🗺️</span><span>动线图</span></button>
+    <button class="bnav-btn" id="bnavDone" onclick="toggleDone()"><span>○</span><span>打卡本区</span></button>
+    <button class="bnav-btn primary" onclick="stepZone(1)"><span>›</span><span>下一展区</span></button>
+  </div>
+</nav>
+
+<script src="assets/guide.js"></script>
+<script>
+initVenueGuide({
+  id: "colosseum",
+  shortTitle: "罗马斗兽场与广场",
+  file: "colosseum.html",
+  zones: [
+    {
+      id: "z1",
+      num: "①",
+      name: "帕拉蒂尼山皇宫区",
+      shortName: "帕拉蒂尼山",
+      it: "Colle Palatino · 罗马建城起点与历代皇宫",
+      floor: "山顶遗址高台（建议从 Via di San Gregorio 进）",
+      timeFast: "35分钟",
+      timeFull: "55分钟",
+      keywords: "palatine palatino 皇宫 奥古斯都 图密善 竞技场 观景台",
+      origin: "帕拉蒂尼山位居罗马七丘正中央，既是传说中母狼在洞穴哺育双胞胎、罗慕路斯于公元前 753 年扶犁划下罗马建城边界的圣山，也是古罗马权力海拔的最高点。共和国时期西塞罗等名流争相在此置业；自奥古斯都开创帝国后，提比略、尼禄、图密善与塞维鲁等历代皇帝不断把宫殿向外扩建，整座山头化作皇权禁苑，其拉丁山名 Palatium 更直接演变为今日英语 Palace 等欧洲各国语言中「宫殿」一词的共同词源。拾级登顶北侧露台，脚下是帝国三百年中枢残垣，眼前则是古罗马广场一览无余的史诗天际线。",
+      arts: [
+        {
+          title: "帕拉蒂尼山皇宫遗址与北侧全景露台",
+          meta: "公元 1 世纪 · 弗拉维宫 & 奥古斯都宫（Domus Flavia / Domus Augustana）",
+          must: true,
+          img: "assets/art/palatine_hill.jpg",
+          keywords: "palatine 帕拉蒂尼 皇宫 露台 观景 法尔内塞花园",
+          relations: ["💰金主：奥古斯都 / 图密善", "🏗️建筑师：拉比里乌斯", "👑地位：帝国权力最高点"],
+          finder: "从 Via di San Gregorio 入口沿砖砌水道坡道上山，穿过图密善私家赛马场（Stadio）即可到达法尔内塞花园北侧观景台。",
+          looks: [
+            "找山顶下沉式「图密善体育场」：并非赛马，而是皇帝私家跑步与散步花园。",
+            "盯紧砖墙表面的规整小孔：原贴满彩色大理石，中世纪被撬光只留赤红砖芯。",
+            "务必走到北侧 Terrazza 观景台：俯拍整个古罗马广场与远方威尼斯广场的最佳机位。"
+          ],
+          story: "公元 81 年继位的图密善皇帝野心勃勃，聘请天才建筑师拉比里乌斯将帕拉蒂尼山脊人工削平填谷，历时十余年筑起统治罗马逾三百年的帝国总皇宫。建筑师巧妙将巨宫一分为二：西侧公区「弗拉维宫」拥有跨度惊人的无柱御座厅与喷泉宴会厅，专为用压迫感震慑四方使节；东侧私区「奥古斯都宫」则顺南坡层层跌落，直通山脚马克西穆斯大竞技场的皇家包厢，让皇帝足不出户即可俯瞰二十五万人狂呼的战车大赛。16 世纪红衣主教亚历山德罗·法尔内塞又在废墟顶上覆土造起欧洲最早的文艺复兴植物园，才留下今天北侧绝美的凌空观景露台。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%B8%95%E6%8B%89%E8%92%82%E5%B0%BC%E5%B1%B1" },
+            { label: "🏛️ 官网介绍", url: "https://colosseo.it/en/area/the-palatine/" }
+          ]
+        },
+        {
+          title: "奥古斯都与利维亚之家（外围遗址）",
+          meta: "公元前 1 世纪末 · 帝国初代元首私邸",
+          must: false,
+          img: "assets/art/house_of_augustus.jpg",
+          keywords: "augustus livia 奥古斯都 壁画",
+          relations: ["💰金主：奥古斯都", "🎨风格：庞贝第二风格湿壁画"],
+          finder: "位于帕拉蒂尼山西南侧阿波罗神庙遗迹旁（内部湿壁画常限流或需 SUPER 联票）。",
+          looks: [
+            "对比一旁图密善的巨无霸皇宫：奥古斯都刻意住在相对朴素的宅邸以示「第一公民」谦逊。",
+            "观察院落旁阿波罗神庙台基：皇帝把自己的寝宫与太阳神庙直接修成邻居。",
+            "留意墙基凝灰岩块：能直接看到罗马共和国末期的古老砌筑痕迹。"
+          ],
+          story: "亲眼目睹养父凯撒因显露称王野心而在元老院身中二十三刀，年轻的屋大维（奥古斯都）深谙罗马人对「国王」头衔的刻骨忌惮。公元前 36 年起他在帕拉蒂尼山西南坡购入原演说家霍腾西乌斯的旧宅定居，刻意不修金碧辉煌的巨殿，连卧室在史家苏埃托尼乌斯笔下都朴素得像普通贵族书斋，以此塑造捍卫共和传统的「第一公民」形象。但他的选址却暗藏顶级政治心机：宅门一步之遥便是受万人景仰的建城始祖「罗慕路斯茅草屋」圣迹，后院更以走廊直通他新建的纯白大理石阿波罗神庙，不动声色便把建城正统与太阳神威全揽入自家院墙。",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/House_of_Augustus" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z2",
+      num: "②",
+      name: "古罗马广场核心区",
+      shortName: "古罗马广场",
+      it: "Foro Romano · 圣道（Via Sacra）与帝国中枢",
+      floor: "山脚谷地（从提图斯凯旋门下坡进入）",
+      timeFast: "45分钟",
+      timeFull: "65分钟",
+      keywords: "forum foro romano 提图斯 凯撒 马克森提乌斯 元老院 圣道",
+      specialBanner: "<strong>🚶 省力路线：</strong>从帕拉蒂尼山直接下坡走到<strong>提图斯凯旋门</strong>，再顺着古老的<strong>圣道（Via Sacra）</strong>向西走到凯撒神庙与元老院，最后折返从斗兽场侧门出园，全程少走回头路！",
+      specialTone: "blue",
+      origin: "这片夹在帕拉蒂尼山与卡比托利欧山之间的狭长谷地，三千年前本是一片荒凉墓地与积水沼泽；公元前 6 世纪罗马人修筑大下水道排干泥水、铺设石板，将其锻造成主宰地中海命运近千年的帝国心脏。在古罗马时代，西塞罗震耳欲聋的法庭辩护、元老院决定战争与和平的激烈交锋、统帅乘四马战车踏过「圣道（Via Sacra）」的凯旋盛典，乃至震惊历史的帝王国葬全在此轮番上演。今天脚下那些被车轮碾出深深凹槽的深灰玄武岩，正是两千年前真迹，堪称整个西方公共政治广场与议会法治文明的露天母体。",
+      arts: [
+        {
+          title: "提图斯凯旋门（Arco di Tito）",
+          meta: "公元 81 年 · 单拱大理石凯旋门",
+          must: true,
+          img: "assets/art/arch_titus.jpg",
+          keywords: "titus 提图斯 凯旋门 七烛台 耶路撒冷",
+          relations: ["💰金主：图密善皇帝（纪念亡兄提图斯）", "🏛️影响：巴黎凯旋门设计原型"],
+          finder: "帕拉蒂尼山下坡汇入古罗马广场圣道的最高点，纯白单孔拱门极为显眼。",
+          looks: [
+            "走入拱门内侧南墙浮雕：清晰可见士兵抬着耶路撒冷圣殿的「七枝金烛台」。",
+            "抬头看拱顶正中浮雕：提图斯乘神鹰升天，象征皇帝死后被元老院封神。",
+            "对比拱门颜色：中间原装大理石略偏深黄，两侧光滑浅白是 19 世纪修复补齐的。"
+          ],
+          story: "公元 81 年，年仅 41 岁的提图斯皇帝骤逝，继位幼弟图密善在圣道制高点用希腊彭特利库斯白大理石立起这座罗马现存最古老的帝国凯旋门，纪念亡兄公元 70 年攻克耶路撒冷的赫赫战功。走进拱洞两侧，高浮雕如纪录片般定格了当年凯旋大军正从你脚下走过的瞬间：头戴月桂冠的罗马士兵肩扛从耶路撒冷第二圣殿掠来的纯金七枝烛台、银号角与陈设饼桌——这也是失传圣殿圣物存世最直观的图像铁证。1821 年建筑师瓦拉迪埃重修残破外柱时，首创改用浅色凝灰岩简练补齐而不伪造古雕，既树立了现代文物修复准则，也成为巴黎凯旋门的设计母本。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8F%90%E5%9C%96%E6%96%AF%E5%87%B1%E6%97%8B%E9%96%80" }
+          ]
+        },
+        {
+          title: "古罗马广场全景与农神庙八根石柱",
+          meta: "公元前 5 世纪–公元 4 世纪 · 圣道核心遗址群",
+          must: true,
+          img: "assets/art/roman_forum.jpg",
+          keywords: "roman forum 农神庙 元老院 塞维鲁 维斯塔贞女",
+          relations: ["🏛️核心：元老院（Curia）+ 农神庙 + 维斯塔圣火坛", "⏳跨度：近千年层层叠建"],
+          finder: "顺圣道一路向西至广场中央开阔区，西端高台上屹立的 8 根花岗岩柱即为农神庙。",
+          looks: [
+            "找西端 8 根爱奥尼克石柱（农神庙）：它是古罗马国库所在地，也是农神节狂欢中心。",
+            "找红砖方盒建筑（元老院 Curia）：广场里少有保留完整屋顶的建筑，曾容纳 300 名元老。",
+            "找圆形底座（维斯塔神庙）：圣火一旦熄灭被视为帝国大凶，贞女祭司地位堪比皇室。"
+          ],
+          story: "放眼广场核心区，每座残柱都在讲述帝国运转的精密齿轮：西端巍然耸立八根花岗岩巨柱的农神庙，地窖里曾锁着整个罗马共和国的黄金国库，每年十二月「农神节」更会开启主仆互换身份的全城狂欢；北侧红砖元老院因公元 7 世纪被改建为教堂才奇迹保住完整四壁；东侧圆形维斯塔神庙里，六名贵族出身的贞女祭司日夜守护象征国运的永恒圣火，她们享有元老般的前排观剧特权，一旦破戒却会被残酷活埋。西罗马覆灭后，洪水淤泥将整片广场深埋地下十米，中世纪竟沦为牛羊吃草的「放牛场」，直到 19 世纪考古铲挖开土层才重见天日。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%8F%A4%E7%BE%85%E9%A6%AC%E5%BB%A3%E5%A0%B4" },
+            { label: "🏛️ 官网介绍", url: "https://colosseo.it/en/area/the-roman-forum/" }
+          ]
+        },
+        {
+          title: "凯撒神庙与火化坛（Tempio del Divo Giulio）",
+          meta: "公元前 29 年 · 屋大维为凯撒而建",
+          must: true,
+          img: "assets/art/temple_caesar.jpg",
+          keywords: "caesar 凯撒 鲜花 火化 屋大维",
+          relations: ["💰金主：奥古斯都（屋大维）", "🪦纪念：尤利乌斯·凯撒（公元前44年遇刺）"],
+          finder: "古罗马广场正中央偏东，在一座带有低矮现代遮阳棚的砖砌半圆形壁龛内。",
+          looks: [
+            "凑近遮阳棚下的半圆土堆：那正是公元前 44 年民众点燃木柴火化凯撒遗体的原址。",
+            "留意祭坛上至今常年摆放的新鲜花束：两千年过去，仍有世界各地游客来献花。",
+            "看两侧残存的演说台基座：安东尼著名的葬礼演说点燃了罗马人对刺客的怒火。"
+          ],
+          story: "公元前 44 年 3 月 15 日，独裁官凯撒在庞培剧院议事厅遭元老院刺客围攻、身中二十三刀毙命，满身血迹的遗体被抬回古罗马广场公开停灵。葬礼当天，部将马克·安东尼站在演说台上高举凯撒千疮百孔的染血长袍，宣读凯撒将私家花园与钱款分赠全体市民的遗嘱，瞬间引爆平民怒火——失去理智的人群当场砸毁附近法庭木椅、商铺柜台堆成柴堆，就在脚下这块空地把凯撒就地火化！公元前 29 年，养子屋大维紧贴火化原址建起古罗马首座将历史统治者正式封神的神庙；跨越两千余年，至今每天仍有世界各地仰慕者在斑驳土坛上献上鲜花与硬币。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%87%AF%E6%92%92%E7%A5%9E%E5%BA%99" }
+          ]
+        },
+        {
+          title: "马克森提乌斯巴西利卡（Basilica di Massenzio）",
+          meta: "公元 308–312 年 · 古罗马最大公共大厅",
+          must: true,
+          img: "assets/art/basilica_maxentius.jpg",
+          keywords: "maxentius 马克森提乌斯 巴西利卡 拱顶 藻井",
+          relations: ["💰初建：马克森提乌斯", "⚔️接盘：宿敌君士坦丁大帝改名完工"],
+          finder: "圣道北侧，三座高达 35 米的巨型半圆拱顶如巨人肋骨般耸立在广场东北侧。",
+          looks: [
+            "抬头看巨大拱顶里的八角形凹槽（藻井）：既华丽又能大幅减轻混凝土顶盖自重。",
+            "想象它原本的尺度：眼前的三道巨拱只是整座大厅的「北侧三分之一」走廊！",
+            "联系圣彼得大教堂：文艺复兴建筑师布拉曼特和米开朗基罗都曾来此测绘巨拱结构。"
+          ],
+          story: "千万别被「巴西利卡」的名字误导成教堂——在古罗马它其实是集最高法院、市政办公与商业交易于一体的世俗公共巨厅。公元 308 年皇帝马克森提乌斯抛弃传统木梁屋顶，大胆借用帝国大型浴场的火山灰混凝土交叉拱技术，建起中殿高达 39 米、占地四千平方米的超级空间，如今令游人仰脖子惊叹的三道巨拱仅仅是它北侧的一条边廊！312 年君士坦丁在内战击毙马克森提乌斯后顺手接盘改名，还在西端壁龛塞进一尊高达 12 米的自身大理石与青铜巨型坐像。一千年后，布拉曼特与米开朗基罗正是反复测绘这三道巨拱，才获得挑战圣彼得大教堂穹顶的灵感。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E9%A6%AC%E5%85%8B%E6%A3%AE%E6%8F%90%E7%83%8F%E6%96%AF%E5%92%8C%E5%90%9B%E5%A3%AB%E5%9D%A6%E4%B8%81%E5%B7%B4%E8%A5%BF%E5%88%A9%E5%8D%A1" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z3",
+      num: "③",
+      name: "君士坦丁凯旋门外景",
+      shortName: "君士坦丁门",
+      it: "Arco di Costantino · 广场与斗兽场之间的历史拼贴画",
+      floor: "户外免费广场（斗兽场西南侧）",
+      timeFast: "10分钟",
+      timeFull: "15分钟",
+      keywords: "constantine 君士坦丁 凯旋门 拼贴 spolia",
+      origin: "这座矗立在古罗马凯旋大道咽喉要冲的三孔大理石巨门高达 21 米、宽近 26 米，是古罗马现存体量最大、保存最完好的终极凯旋门。公元 315 年罗马元老院为庆祝君士坦丁大帝登基十周年及内战击败马克森提乌斯而揭幕此门：它在空间上恰好连接着古罗马广场出口与斗兽场广场，在艺术史上更如同一座露天雕塑博物馆，将帝国黄金时代的古典写实杰作与四世纪晚期的象征性浮雕熔于一炉，宣告欧洲正从古典世界迈向中世纪大门。",
+      arts: [
+        {
+          title: "君士坦丁凯旋门（Arco di Costantino）",
+          meta: "公元 315 年 · 高 21 米 · 古罗马最后一座凯旋门",
+          must: true,
+          img: "assets/art/arch_constantine.jpg",
+          keywords: "constantine 君士坦丁 凯旋门 浮雕 图拉真 哈德良",
+          relations: ["💰金主：罗马元老院献给君士坦丁大帝", "🧩特色：大量拆借前朝精雕「拼贴」"],
+          finder: "走出古罗马广场斗兽场侧出口即见，紧邻斗兽场西侧外墙，可绕行 360° 拍摄。",
+          looks: [
+            "一眼看出「两种画风」：上层圆盘（狩猎献祭）立体灵动，下层长条（攻城演说）人物僵硬呆板。",
+            "找找「换头术」：上层圆盘与顶层雕像原属图拉真、哈德良与奥勒留，工匠直接把旧皇帝脸凿成君士坦丁。",
+            "拉远构图：站在凯旋门西侧可把「凯旋门 + 斗兽场外墙」同时收入一张经典明信片构图。"
+          ],
+          story: "公元 315 年元老院奉命在短短三年内赶造这座大凯旋门时，面临双重难题：一是这是罗马历史上罕见歌颂「罗马人打败罗马人」的内战纪念碑，二是四世纪初帝国工坊已难再雕出盛世般逼真优雅的人体。建筑师干脆上演了一出震撼艺术史的「旧物挪用（Spolia）」——直接从两百年前图拉真、哈德良、马可·奥勒留「五贤帝」时期的旧纪念建筑上拆下顶流浮雕与俘虏巨像镶满门身，再把浮雕里旧皇帝的面孔统一凿改成君士坦丁的脸，既省工期又宣告自己继承了盛世明君的正统！下方新雕的四世纪窄带浮雕则人物短粗、对称排布，一眼看尽古典写实向中世纪美学的剧变。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%90%9B%E5%A3%AB%E5%9D%A6%E4%B8%81%E5%87%B1%E6%97%8B%E9%96%80" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z4",
+      num: "④",
+      name: "斗兽场 1–2 层与地下层俯视",
+      shortName: "斗兽场1–2层",
+      it: "Colosseo · Livello I & II · 竞技场观众席与地下机关",
+      floor: "斗兽场一层与二层环廊（凭预约时段入内）",
+      timeFast: "45分钟",
+      timeFull: "50分钟",
+      keywords: "colosseum colosseo 斗兽场 拱券 地下层 hypogeum 柱式 角斗士",
+      specialBanner: "<strong>⏱️ ATTICO 顶层票必看顺序（2026-11-09 现行官规）：</strong>按票面时间进入斗兽场后，<strong>先确认 Attico 集合点位置</strong>——须在<strong>票面时间后 30 分钟</strong>准时集合（迟到无法参加）！普通游客步行登阶（全景电梯仅限行动不便人士），斗兽场内总停留上限为 <strong>90 分钟</strong>（建议 1-2 层控制在 35–50 分钟内）。",
+      origin: "它的正式古名其实是「弗拉维圆形剧场」，只因早年门外立着一尊三十多米高的尼禄青铜太阳神巨像（Colossus），中世纪起才被民间唤作「Colosseo」。公元 72 年韦斯帕先皇帝动用远征耶路撒冷的战利品与大批劳工，在填平的尼禄私家人工湖上动工，仅历时 8 年便由长子提图斯揭幕。全馆底层设 80 道刻有罗马数字编号的拱门与精密放射状阶梯，能让约五万名观众在十五分钟内凭陶片座位牌对号入座或极速散场，至今仍是全球现代体育场看台与人流疏散设计的祖师爷。",
+      arts: [
+        {
+          title: "斗兽场四层经典柱式外立面与二层环廊全景",
+          meta: "公元 72–80 年 · 高 48.5 米 · 凝灰岩与混凝土巨构",
+          must: true,
+          img: "assets/art/colosseum_ext.jpg",
+          keywords: "colosseum 斗兽场 外墙 柱式 拱门 铁钉孔",
+          relations: ["💰金主：韦斯帕先与提图斯父子", "🏗️材料：10 万立方米蒂沃利凝灰岩"],
+          finder: "入场前先绕北侧保存最完整的四层外墙仰望，入场后直奔二层（Livello II）主环廊俯瞰全碗。",
+          looks: [
+            "数一数外墙四层柱头变化：从下往上依次为多立克（最简）→爱奥尼克（卷涡）→科林斯（花叶）→顶层壁柱。",
+            "看外墙密密麻麻的方洞：原本用来插青铜/铁销钉加固石块，中世纪被人们挖出来熔成兵器。",
+            "找二层东侧十字架：提醒你这座血色剧场在 18 世纪曾被教宗定为基督徒殉道圣地。"
+          ],
+          story: "为什么斗兽场北侧外墙巍峨挺立 48.5 米，南侧却像被巨人啃掉半边？原来斗兽场北半部地基坐落在坚硬凝灰岩上，南半部却压在古河道松软冲积土上，1349 年罗马大地震瞬间震塌了南侧外环。此后数百年，十万立方米蒂沃利巨石沦为罗马教宗与豪门贵族眼中的「免费建材矿山」，被一车车拉去修筑威尼斯宫、巴贝里尼宫、台伯河码头乃至圣彼得大教堂工程；墙面上成千上万个蜂窝状深坑，则是中世纪人为撬走石缝间总重达三百吨的铁质连接销钉所凿。直到 1749 年教宗本笃十四世立起苦路十字架将其定为基督徒殉道圣地，这座千年巨构才终于逃过被拆平的劫难。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E7%BE%85%E9%A6%AC%E9%AC%A5%E7%8D%B8%E5%A0%B4" },
+            { label: "🏛️ 官网介绍", url: "https://colosseo.it/en/area/the-colosseum/" }
+          ]
+        },
+        {
+          title: "地下层迷宫（Ipogeo）与古代升降机机关俯视",
+          meta: "公元 1 世纪末图密善增建 · 15 条环形与纵向廊道",
+          must: true,
+          img: "assets/art/colosseum_hypogeum.jpg",
+          keepInFast: true,
+          keywords: "hypogeum ipogeo 地下层 升降机 猛兽 角斗士 沙地",
+          relations: ["💰增建：图密善皇帝", "⚙️黑科技：80 部人力绞盘与活板门"],
+          finder: "在斗兽场一层及二层内圈护栏边即可清晰俯瞰整片裸露的地下迷宫与东侧复原木板舞台。",
+          looks: [
+            "区分真假地面：东端那块铺着沙土的木板是「复原竞技场」，当年整个地下迷宫上方都盖着厚木板与黄沙。",
+            "寻找墙壁里的垂直凹槽：那是古代木制升降笼滑轨，猛兽和布景能瞬间从地下「凭空冒出」。",
+            "看阶梯式座位阶级：最靠近沙地的低层大理石席留给皇帝与元老，越往上社会地位越低。"
+          ],
+          story: "现代英语里的竞技场 Arena，源自拉丁语「沙子（Harena）」——因为当年整座圆形舞台铺满厚木板与吸水性极强的细黄沙，专门用来迅速掩盖上午猛兽狩猎、正午死囚处决与下午角斗士搏杀流淌的鲜血。提图斯百日开幕盛典时尚曾放水上演过模拟海战；轮到弟弟图密善执政时，他彻底取消水战，在舞台下方深挖出两层纵横交错的「地下迷宫（Ipogeo）」。比赛时，数百名奴隶在不见天日、油灯呛鼻的闷热窄道里听令齐摇多达 80 组青铜绞盘与配重滑轮，伴随木板活门轰然弹开，饥饿的非洲雄狮、猎豹乃至成片仿真丛林布景便如魔术般瞬间跃出沙场中央！",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Colosseum#Arena_and_hypogeum" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z5",
+      num: "⑤",
+      name: "ATTICO 顶层阁楼全景观景",
+      shortName: "ATTICO顶层",
+      it: "Attico del Colosseo · 第 3–5 层最高视野",
+      floor: "斗兽场最高层观景廊（普通游客步行登阶）",
+      timeFast: "25分钟",
+      timeFull: "30分钟",
+      keywords: "attic attico 顶层 阁楼 步行 观景 遮阳篷 velarium 90分钟",
+      specialBanner: "<strong>🎫 ATTICO 官方硬规：</strong>① 须在<strong>票面时间后 30 分钟</strong>到达场内 Attico 集合点，迟到无法参加；② <strong>普通游客须步行登阶上顶层</strong>，全景电梯自 2026/11/9 起仅限持证明的行动不便人士使用；③ 斗兽场内总参观时间上限 <strong>90 分钟</strong>。",
+      specialTone: "",
+      origin: "在等级森严的古罗马社会，斗兽场看台就是一部立体的帝国阶级金字塔：最贴近沙场的大理石宽席专供皇帝、维斯塔贞女与元老院贵族，中段属于骑士阶层与富裕公民，而距地面近 40 米的最高层阁楼（Attico）曾设有陡峭木看台与站席，专门挤满社会底层的贫民、奴隶以及被奥古斯都法令限制远离前排的妇女。极具戏剧反差的是，两千年前地位最卑微、离角斗士最遥远的「山顶平民票」，今天因严苛限流反而成了避开底层人潮、独占 360 度罗马史诗天际线的王者机位。",
+      arts: [
+        {
+          title: "Attico 顶层全景视野与古代巨型遮阳篷遗迹",
+          meta: "距地面约 40 米 · 斗兽场最稀缺高空视角",
+          must: true,
+          img: "assets/art/colosseum_attic.jpg",
+          keywords: "attico attic 顶层 全景 遮阳篷 舰队 水手",
+          relations: ["⚓操作者：帝国米塞农舰队水手", "👁️视野：360° 俯瞰斗兽场全碗与古罗马广场"],
+          finder: "按集合点核验后沿专属楼梯步行登至最高层观景长廊（行动不便人士可持证明申请电梯），全长可俯瞰场内与罗马城。",
+          looks: [
+            "往碗底看对称椭圆：只有站到顶层，才能拍出教科书级无遮挡的「完整地下迷宫大椭圆」。",
+            "向西远眺古罗马广场与威尼斯广场：把上午走过的帕拉蒂尼山、凯旋门和巴西利卡全部串联起来。",
+            "留意顶墙一圈突出石托架：古罗马海军水手曾用 240 根桅杆在此拉起巨型帆布遮阳篷（Velarium）。"
+          ],
+          story: "登临距地约 40 米的顶层檐口，抬头细看最高处外墙残存的凸出石托架与方孔，它们见证了古罗马最不可思议的露天黑科技——巨型伸缩遮阳天幕（Velarium）。罗马盛夏烈日足以把久坐一整天的五万观众晒到中暑，可普通工匠根本拉不动横跨近两百米高空的沉重亚麻帆布；皇帝干脆从那不勒斯湾调来帝国精锐「米塞农皇家舰队」的百余名现役海军水手，在斗兽场旁专建海军兵营常驻！每逢开赛，水手们像在惊涛骇浪中升降战舰风帆一样，踩着高空绳索操控 240 根巨型木桅杆将帆布向中心收拢，既为全场观众撑起清凉浓荫，又在正中央留出天窗把聚光灯般的烈日打向角斗场。",
+          links: [
+            { label: "🏛️ 官方 Attico 路线说明", url: "https://colosseo.it/en/attic-colosseum/" }
+          ]
+        }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "意大利六大艺术殿堂 · 口袋带图自导览",
+  "short_name": "意大利导览",
+  "description": "罗马、梵蒂冈、佛罗伦萨、米兰六大核心场馆分展区带图离线导览",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13110F",
+  "theme_color": "#9A6914",
+  "icons": []
+}

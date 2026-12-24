@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const s = localStorage.getItem("italy-color-scheme");
+  if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+} catch (e) {}
+</script>
+<title>意大利六大艺术殿堂 · 口袋带图自导览</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/guide.css">
+<style>
+.venue-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+.venue-card {
+  display: flex; gap: 12px; align-items: stretch;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow); transition: transform 0.12s;
+}
+.venue-card:active { transform: scale(0.985); }
+.venue-thumb { width: 112px; min-height: 118px; object-fit: cover; flex-shrink: 0; background: var(--surface-2); filter: none !important; }
+.venue-info { padding: 11px 12px 11px 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; flex: 1; min-width: 0; }
+.venue-city { font-size: 11.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.3px; }
+.venue-name { font-size: 16.5px; font-weight: 800; line-height: 1.28; color: var(--text); }
+.venue-desc { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+.venue-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.v-tag { font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.v-tag.warn { background: var(--ruby-soft); border-color: color-mix(in srgb, var(--ruby) 40%, transparent); color: var(--ruby); }
+.search-hit {
+  display: flex; gap: 10px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 9px 10px; margin-bottom: 9px; box-shadow: var(--shadow);
+}
+.search-hit img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; flex-shrink: 0; filter: none !important; }
+.offline-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13.8px; }
+.offline-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <div class="brand">🇮🇹 意大利六大艺术殿堂 · 口袋导览</div>
+      <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换深浅色">☀️</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="hubSearch" type="search" placeholder="🔍 跨馆秒搜：大卫 / 拉斐尔 / 维纳斯 / 买单 / 退税 / 牛肚包...">
+      <button class="search-clear" id="hubClear" onclick="clearHubSearch()">✕</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="resumeSlot"></div>
+  <div id="hubSearchResults"></div>
+
+  <div id="hubMainContent">
+    <section class="card hero" style="margin-top:12px;">
+      <h1>进馆口袋带图导览仪</h1>
+      <p class="hero-sub">专为手机单手浏览打造 · 全本地真迹对照图 · 先懂馆史江湖，再按展区看懂细节</p>
+      <div class="quick-entries">
+        <a class="q-btn primary" href="#venuesList"><span>🏛️</span><span>6大场馆</span></a>
+        <a class="q-btn" href="#historyPrep"><span>📖</span><span>四城预习</span></a>
+        <a class="q-btn" href="#offlinePanel"><span>⚡</span><span>离线自检</span></a>
+      </div>
+    </section>
+
+    <section id="venuesList" style="scroll-margin-top:118px;">
+      <h2 style="font-size:17px;margin:16px 2px 6px;">🏛️ 6 大核心场馆 + 露天名胜 + 真人发音卡</h2>
+      <div class="venue-grid">
+        <a class="venue-card" href="phrases.html" style="border-color:var(--gold);background:linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);">
+          <img class="venue-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%2327231E'/%3E%3Crect x='0' y='0' width='40' height='6' fill='%2329783E'/%3E%3Crect x='40' y='0' width='40' height='6' fill='%23F6F1E8'/%3E%3Crect x='80' y='0' width='40' height='6' fill='%23B53737'/%3E%3Ccircle cx='60' cy='50' r='26' fill='%23DCA94E' fill-opacity='0.18' stroke='%23DCA94E' stroke-width='2'/%3E%3Ctext x='60' y='59' text-anchor='middle' font-size='28'%3E%F0%9F%97%A3%EF%B8%8F%3C/text%3E%3Ctext x='60' y='96' text-anchor='middle' fill='%23F3EDE2' font-family='sans-serif' font-size='13' font-weight='800'%3E30%E5%8F%A5%E7%9C%9F%E4%BA%BA%E5%8E%9F%E5%A3%B0%3C/text%3E%3C/svg%3E" alt="意大利语点单与救命真人发音卡" loading="eager">
+          <div class="venue-info">
+            <div class="venue-city">🔊 离线原声 · 点单退税防坑救急</div>
+            <div class="venue-name">🗣️ 意大利语点单 &amp; 救命真人发音卡 · 30句原声+中文谐音+全屏指给店员看</div>
+            <div class="venue-desc">站吧喝咖啡、无糖、牛肚包、分食、买单、€70退税、找厕所、防强塞手绳全收录！支持 0.75x 慢速跟读与大字全屏出示。</div>
+            <div class="venue-tags"><span class="v-tag">30段本地真人发音</span><span class="v-tag">接地气中文谐音</span><span class="v-tag">📱 全屏指给店员看</span></div>
+          </div>
+        </a>
+        <a class="venue-card" href="landmarks.html" style="border-color:var(--gold);">
+          <img class="venue-thumb" src="assets/landmarks/trevi_fountain.jpg" alt="四城露天名胜与城市地标" loading="eager">
+          <div class="venue-info">
+            <div class="venue-city">🌍 博物馆以外必看 · 四城全收录</div>
+            <div class="venue-name">四城露天名胜与城市地标（24处高清带图故事）</div>
+            <div class="venue-desc">万神殿、四河喷泉、依纳爵假穹顶、许愿池、老桥、比萨斜塔、里亚托桥、叹息桥、彩虹岛、竖中指雕塑、和平之门全都有！</div>
+            <div class="venue-tags"><span class="v-tag">24幅高清实景图</span><span class="v-tag">展开读深度历史八卦</span></div>
+          </div>
+        </a>
+        <a class="venue-card" href="colosseum.html">
+          <img class="venue-thumb" src="assets/art/colosseum_ext.jpg" alt="罗马斗兽场" loading="eager">
+          <div class="venue-info">
+            <div class="venue-city">🏛️ 罗马 · 帝国遗址线</div>
+            <div class="venue-name">斗兽场（含顶层）· 帕拉蒂尼山 · 古罗马广场</div>
+            <div class="venue-desc">5大遗址展区，帮你在断壁残垣中3秒认出凯撒神庙与提图斯凯旋门。</div>
+            <div class="venue-tags"><span class="v-tag">7幅实景对照图</span><span class="v-tag warn">冬季广场15:30停入</span></div>
+          </div>
+        </a>
+
+        <a class="venue-card" href="borghese.html">
+          <img class="venue-thumb" src="assets/art/proserpina.jpg" alt="博尔盖塞美术馆" loading="eager">
+          <div class="venue-info">
+            <div class="venue-city">🏛️ 罗马 · 巴洛克巅峰</div>
+            <div class="venue-name">博尔盖塞美术馆 Galleria Borghese</div>
+            <div class="venue-desc">贝尔尼尼四大石变肉雕塑 + 卡拉瓦乔暗黑真迹 + 提香特展彩蛋。</div>
+            <div class="venue-tags"><span class="v-tag">9幅真迹对照图</span><span class="v-tag warn">仅限≤21×15cm小包</span></div>
+          </div>
+        </a>
+
+        <a class="venue-card" href="vatican.html">
+          <img class="venue-thumb" src="assets/art/school_of_athens.jpg" alt="梵蒂冈博物馆与西斯廷" loading="lazy">
+          <div class="venue-info">
+            <div class="venue-city">🏛️ 梵蒂冈 · 教皇艺术宫殿</div>
+            <div class="venue-name">圣彼得大教堂 · 梵蒂冈博物馆 · 西斯廷</div>
+            <div class="venue-desc">拉奥孔、地图长廊、雅典学院认人图 + 独创「西斯廷门外90秒记忆卡」。</div>
+            <div class="venue-tags"><span class="v-tag">10幅真迹对照图</span><span class="v-tag warn">西斯廷禁看手机</span></div>
+          </div>
+        </a>
+
+        <a class="venue-card" href="florence.html">
+          <img class="venue-thumb" src="assets/art/michelangelo_david.jpg" alt="学院美术馆与百花大教堂" loading="lazy">
+          <div class="venue-info">
+            <div class="venue-city">🎨 佛罗伦萨 · 双馆分入口</div>
+            <div class="venue-name">学院美术馆（大卫）· 圣母百花大教堂建筑群</div>
+            <div class="venue-desc">大卫真迹 + 463级穹顶攀登 + 大教堂博物馆《天堂之门》原件。</div>
+            <div class="venue-tags"><span class="v-tag">6幅真迹对照图</span><span class="v-tag warn">学院无存包/百花38r存包</span></div>
+          </div>
+        </a>
+
+        <a class="venue-card" href="uffizi.html">
+          <img class="venue-thumb" src="assets/art/birth_of_venus.jpg" alt="乌菲兹美术馆" loading="lazy">
+          <div class="venue-info">
+            <div class="venue-city">🎨 佛罗伦萨 · 文艺复兴神殿</div>
+            <div class="venue-name">乌菲兹美术馆 Gallerie degli Uffizi</div>
+            <div class="venue-desc">内置90分钟核心狙击线：波提切利《春》《维纳斯》、达芬奇、米开朗基罗、卡拉瓦乔。</div>
+            <div class="venue-tags"><span class="v-tag">10幅真迹对照图</span><span class="v-tag">含老桥窗景机位</span></div>
+          </div>
+        </a>
+
+        <a class="venue-card" href="milan.html">
+          <img class="venue-thumb" src="assets/art/last_supper.jpg" alt="米兰大教堂与最后的晚餐" loading="lazy">
+          <div class="venue-info">
+            <div class="venue-city">👠 米兰 · 三空间独立导览</div>
+            <div class="venue-name">米兰大教堂登顶 · 骸骨室 · 《最后的晚餐》</div>
+            <div class="venue-desc">尖塔森林+剥皮圣巴托罗缪+15分钟《最后的晚餐》12门徒座位速记图。</div>
+            <div class="venue-tags"><span class="v-tag">5幅真迹对照图</span><span class="v-tag warn">提前30分换票·限时15分</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="historyPrep" style="scroll-margin-top:118px;margin-top:16px;">
+      <h2 style="font-size:17.5px;margin:0 0 4px;">📖 四城历史脉络 & 大师恩怨 3 分钟速读</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 10px;">候机、坐高铁或排队时翻两眼，进馆立刻看懂谁是金主、谁跟谁较劲。</p>
+
+      <details>
+        <summary>🏛️ 罗马：从帝国废墟到巴洛克双雄争霸</summary>
+        <div class="det-body">
+          <p><strong>1. 古罗马三步：</strong>传说罗慕路斯在帕拉蒂尼山建城；共和与帝国时期权力集中在古罗马广场；暴君尼禄死后，韦斯帕芗父子填平尼禄私家人工湖，建起免费开放的<strong>斗兽场</strong>收买民心。</p>
+          <p><strong>2. 巴洛克“教皇大基建”：</strong>17世纪罗马教廷用震撼人心的视觉艺术对抗宗教改革，捧红了社交情商拉满的“全能天才”<strong>贝尔尼尼</strong>（圣彼得广场、青铜华盖、四河喷泉、博尔盖塞四大雕塑）。</p>
+          <p><strong>3. 一生宿敌与暗黑浪子：</strong>贝尔尼尼的死对头是孤傲偏执的建筑鬼才<strong>博罗米尼</strong>（纳沃纳广场圣艾格尼丝教堂就在四河喷泉正对面）；更早还有脾气火爆、因斗殴流亡却发明“电影打光法”的<strong>卡拉瓦乔</strong>。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>🎨 佛罗伦萨：美第奇银行家族如何买下半部文艺复兴</summary>
+        <div class="det-body">
+          <p><strong>1. 金主爸爸美第奇：</strong>靠银行业起家的美第奇家族统治佛罗伦萨近300年。老科西莫、孙子“豪华者洛伦佐”把城里最顶级的天才养在自家院子里，从波提切利到少年米开朗基罗都靠他们成名。</p>
+          <p><strong>2. 改变建筑史的世纪赌局：</strong>1401年洗礼堂铜门竞标，金匠<strong>布鲁内莱斯基</strong>输给老对手<strong>吉贝尔蒂</strong>（后做出《天堂之门》），愤而赴罗马研究万神殿；十几年后他凭“双层壳+鱼骨砖无脚手架”独创方案，为百年未封顶的<strong>圣母百花大教堂</strong>扣上奇迹大穹顶！</p>
+          <p><strong>3. 文艺复兴三杰同城交汇：</strong>1504年前后，52岁的达芬奇、29岁的米开朗基罗（刚雕完《大卫》）、21岁的拉斐尔同时身处佛罗伦萨，乌菲兹与学院美术馆正是这场巅峰对决的见证。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>🎭 威尼斯：泻湖木桩上的千年海上商业帝国</summary>
+        <div class="det-body">
+          <p><strong>1. 为什么没有城墙：</strong>公元5世纪躲避战乱的难民在泥沼浅滩打入数百万根木桩建城，泻湖就是天然护城河，靠垄断东西方香料丝绸贸易富可敌国。</p>
+          <p><strong>2. 圣马可与外岛秘史：</strong>公元828年威尼斯商人把圣马可遗骨藏在猪肉桶里从埃及偷运回城，从此带翼雄狮成为城徽；为防炼炉火灾与技术外泄，政府把玻璃工匠全迁至<strong>玻璃岛（Murano）</strong>并严禁擅自离岛；<strong>彩虹岛（Burano）</strong>渔民则把房子刷成高饱和亮色，好在冬日浓雾里一眼认出家门。</p>
+          <p><strong>3. 威尼斯画派：</strong>受东方贸易与水光影响，<strong>提香</strong>领衔的威尼斯画派不像佛罗伦萨重素描线条，而是把色彩、丝绸光泽与感官奢华推向极致。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>👠 米兰：公爵铁腕、600年哥特巨兽与达芬奇的17年</summary>
+        <div class="det-body">
+          <p><strong>1. 600年大理石森林：</strong>1386年维斯孔蒂公爵为彰显米兰压倒阿尔卑斯以北诸城的霸权，破土动工<strong>米兰大教堂</strong>，一直修到拿破仑加冕与20世纪才彻底完工。</p>
+          <p><strong>2. 达芬奇北上打工：</strong>1482年“黑公爵”卢多维科·斯福尔扎以重金挖走郁郁不得志的达芬奇。达芬奇在米兰待了整整17年，设计城防、办宫廷大秀，并在多明我会修士食堂的北墙上留下<strong>《最后的晚餐》</strong>——1943年二战轰炸夷平食堂三面墙，唯独这面沙袋护住的壁画奇迹幸存。</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="offlinePanel" style="scroll-margin-top:118px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="font-size:17px;margin:0;">⚡ 离线图文包缓存与自检</h2>
+        <span id="offlineBadge" style="font-size:12.5px;font-weight:700;color:var(--gold);">点击下方一键预下载</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:6px 0 10px;">
+        全站 8 大导览与发音页 + 86 幅高清实景真迹图 + 30 段意大利语真人原声合计仅约 <strong>4.0 MB</strong>。出发前连 Wi-Fi 点一次，进厚墙展厅或地下餐厅断网也能秒开看图听发音。
+      </p>
+      <button class="seg-btn active" id="btnPrecache" style="width:100%;min-height:44px;font-size:14.5px;" onclick="runOfflineVerify()">⚡ 一键预下载并核验真实离线缓存</button>
+      <div id="offlineList" style="margin-top:10px;"></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-muted);">
+        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（47张） ↗</a>
+        <button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;font-size:12px;" onclick="clearLocalProgress()">重置本机打卡</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/guide.js"></script>
+<script>
+const GLOBAL_INDEX = [
+  { v: "斗兽场", href: "colosseum.html#z4", img: "assets/art/colosseum_ext.jpg", title: "罗马斗兽场（含Attic顶层）", keys: "colosseum attico 竞技场 顶层 地下层 弗拉维" },
+  { v: "斗兽场", href: "colosseum.html#z1", img: "assets/art/palatine_hill.jpg", title: "帕拉蒂尼山皇宫遗址", keys: "palatine 帕拉蒂尼 罗慕路斯 奥古斯都" },
+  { v: "斗兽场", href: "colosseum.html#z2", img: "assets/art/roman_forum.jpg", title: "古罗马广场 & 提图斯凯旋门", keys: "forum titus 广场 凯旋门 烛台 凯撒神庙 马克森提乌斯" },
+  { v: "斗兽场", href: "colosseum.html#z3", img: "assets/art/arch_constantine.jpg", title: "君士坦丁凯旋门", keys: "constantine 凯旋门 拼贴" },
+  { v: "博尔盖塞", href: "borghese.html#z1", img: "assets/art/paolina_venus.jpg", title: "卡诺瓦《胜利的维纳斯（帕奥莉娜）》", keys: "R1 paolina canova 维纳斯 拿破仑妹妹 1厅" },
+  { v: "博尔盖塞", href: "borghese.html#z2", img: "assets/art/bernini_david.jpg", title: "贝尔尼尼《大卫》", keys: "R2 david bernini 大卫 咬唇 2厅" },
+  { v: "博尔盖塞", href: "borghese.html#z2", img: "assets/art/apollo_daphne.jpg", title: "贝尔尼尼《阿波罗与达芙妮》", keys: "R3 apollo e daphne apollo e dafne 阿波罗 达芙妮 月桂 3厅 Sala III" },
+  { v: "博尔盖塞", href: "borghese.html#z2", img: "assets/art/proserpina.jpg", title: "贝尔尼尼《劫持普洛塞庇娜》", keys: "R4 proserpina 皇帝厅 冥王 4厅 掐大腿" },
+  { v: "博尔盖塞", href: "borghese.html#z2", img: "assets/art/aeneas_anchise.jpg", title: "贝尔尼尼《埃涅阿斯三代逃亡》", keys: "R6 aeneas 埃涅阿斯 真理 6厅" },
+  { v: "博尔盖塞", href: "borghese.html#z3", img: "assets/art/caravaggio_david.jpg", title: "卡拉瓦乔《提歌利亚头颅的大卫》", keys: "R8 caravaggio david 卡拉瓦乔 大卫 自画像 果篮 8厅" },
+  { v: "博尔盖塞", href: "borghese.html#z4", img: "assets/art/raphael_deposition.jpg", title: "拉斐尔《基督下葬》", keys: "R9 raphael 拉斐尔 9厅 狄多厅 枢机" },
+  { v: "博尔盖塞", href: "borghese.html#z5", img: "assets/art/sacred_profane_love.jpg", title: "提香《神圣与世俗之爱》+ 圣母领报特展", keys: "R20 titian 提香 20厅 神圣与世俗 圣母领报" },
+  { v: "梵蒂冈", href: "vatican.html#z1", img: "assets/art/pieta_michelangelo.jpg", title: "米开朗基罗《哀悼基督》& 圣彼得大教堂", keys: "pieta st peter 圣彼得 哀悼基督 华盖 贝尔尼尼" },
+  { v: "梵蒂冈", href: "vatican.html#z2", img: "assets/art/laocoon.jpg", title: "《拉奥孔与儿子们》& 美景宫残躯", keys: "laocoon torso 八角庭院 拉奥孔 残躯 松果庭院" },
+  { v: "梵蒂冈", href: "vatican.html#z3", img: "assets/art/gallery_maps.jpg", title: "120米金色《地图长廊》& 挂毯长廊", keys: "maps tapestry 地图长廊 挂毯长廊" },
+  { v: "梵蒂冈", href: "vatican.html#z4", img: "assets/art/school_of_athens.jpg", title: "拉斐尔《雅典学院》", keys: "school of athens raphael 雅典学院 拉斐尔馆 柏拉图 亚里士多德" },
+  { v: "梵蒂冈", href: "vatican.html#z5", img: "assets/art/creation_of_adam.jpg", title: "西斯廷礼拜堂《创造亚当》&《最后的审判》", keys: "sistine adam judgment 西斯廷 创世纪 创造亚当 最后的审判 米开朗基罗 禁手机" },
+  { v: "梵蒂冈", href: "vatican.html#z6", img: "assets/art/bramante_staircase.jpg", title: "双螺旋楼梯出口", keys: "staircase 双螺旋 旋转楼梯" },
+  { v: "学院&百花", href: "florence.html#z1", img: "assets/art/michelangelo_david.jpg", title: "米开朗基罗《大卫》真迹（学院美术馆）", keys: "david accademia michelangelo 大卫 学院美术馆 囚徒 萨宾" },
+  { v: "学院&百花", href: "florence.html#z3", img: "assets/art/florence_dome.jpg", title: "布鲁内莱斯基大穹顶 463级攀登 &《末日审判》", keys: "duomo dome brunelleschi 百花 穹顶 杏仁门 38/r 存包" },
+  { v: "学院&百花", href: "florence.html#z4", img: "assets/art/gates_of_paradise.jpg", title: "吉贝尔蒂《天堂之门》原件（大教堂博物馆）", keys: "gates of paradise ghiberti 天堂之门 博物馆 哀悼基督 洗礼堂" },
+  { v: "乌菲兹", href: "uffizi.html#z1", img: "assets/art/ognissanti_madonna.jpg", title: "乔托《奥尼桑蒂圣母》& 利皮《圣母子》", keys: "giotto lippi 乔托 利皮 东廊" },
+  { v: "乌菲兹", href: "uffizi.html#z2", img: "assets/art/birth_of_venus.jpg", title: "波提切利《维纳斯的诞生》&《春》", keys: "botticelli venus primavera 波提切利 维纳斯 春 乌尔比诺公爵" },
+  { v: "乌菲兹", href: "uffizi.html#z3", img: "assets/art/annunciation_leonardo.jpg", title: "达芬奇《圣母领报》A35 & 米开朗基罗/拉斐尔 A38", keys: "leonardo doni tondo raphael goldfinch A35 A38 达芬奇 米开朗基罗 拉斐尔 金翅雀圣母 老桥窗景" },
+  { v: "乌菲兹", href: "uffizi.html#z4", img: "assets/art/venus_urbino.jpg", title: "提香《乌尔比诺的维纳斯》D22", keys: "titian venus urbino D22 提香 维纳斯" },
+  { v: "乌菲兹", href: "uffizi.html#z5", img: "assets/art/medusa_caravaggio.jpg", title: "卡拉瓦乔《美杜莎》E4 &《酒神巴库斯》", keys: "caravaggio medusa bacchus E4 卡拉瓦乔 美杜莎 酒神" },
+  { v: "米兰", href: "milan.html#z1", img: "assets/art/milan_duomo.jpg", title: "米兰大教堂屋顶露台尖塔 & 黄金圣母", keys: "duomo milano 屋顶 露台 尖塔 拳击手" },
+  { v: "米兰", href: "milan.html#z2", img: "assets/art/st_bartholomew.jpg", title: "《被剥皮的圣巴托罗缪》大教堂内部", keys: "bartholomew 剥皮 人皮 日晷 圣钉" },
+  { v: "米兰", href: "milan.html#z3", img: "assets/art/san_bernardino_ossa.jpg", title: "圣贝纳迪诺骸骨室 & 二世长廊", keys: "ossa galleria 骸骨教堂 长廊 公牛" },
+  { v: "米兰", href: "milan.html#z4", img: "assets/art/last_supper.jpg", title: "达芬奇《最后的晚餐》（12门徒速记图）", keys: "last supper cenacolo leonardo 最后的晚餐 犹大 彼得 多马 15分钟" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p01", img: "assets/landmarks/piazza_navona.jpg", title: "Buongiorno!（波恩·乔尔诺 · 早上好/你好）", keys: "意大利语 发音 早上好 你好 打招呼 buongiorno 波恩乔尔诺" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p02", img: "assets/landmarks/piazza_navona.jpg", title: "Buonasera!（波娜·塞拉 · 晚上好）", keys: "意大利语 发音 晚上好 晚餐 buonasera 波娜塞拉" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p03", img: "assets/landmarks/piazza_navona.jpg", title: "Grazie mille!（格拉齐耶·米勒 · 万分感谢）", keys: "意大利语 发音 谢谢 多谢 感谢 grazie mille 格拉齐耶" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p04", img: "assets/landmarks/piazza_navona.jpg", title: "Mi scusi.（米·斯库兹 · 打扰一下/叫服务员）", keys: "意大利语 发音 打扰 不好意思 劳驾 服务员 mi scusi 斯库兹" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p05", img: "assets/landmarks/piazza_navona.jpg", title: "Permesso!（佩尔·梅索 · 借过一下）", keys: "意大利语 发音 借过 让一下 地铁下车 permesso 佩尔梅索" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p06", img: "assets/landmarks/piazza_navona.jpg", title: "Non capisco, può parlare più lentamente?（听不懂请慢点说）", keys: "意大利语 发音 听不懂 说慢点 non capisco lentamente" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p07", img: "assets/landmarks/piazza_navona.jpg", title: "Parla inglese?（帕拉·英格莱泽 · 您会说英语吗）", keys: "意大利语 发音 英语 英文 parla inglese" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p08", img: "assets/landmarks/pantheon_rome.jpg", title: "Prendo al banco, grazie.（我站吧台喝 · 省3倍桌位费）", keys: "意大利语 发音 咖啡 站吧 吧台 站着喝 al banco" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p09", img: "assets/landmarks/pantheon_rome.jpg", title: "Un caffè, per favore.（请来一杯意式浓缩咖啡）", keys: "意大利语 发音 咖啡 浓缩 点单 espresso un caffe" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p10", img: "assets/landmarks/pantheon_rome.jpg", title: "Un cappuccino e un cornetto, per favore.（卡布奇诺+牛角包）", keys: "意大利语 发音 卡布奇诺 牛角包 可颂 早餐 cappuccino cornetto" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p11", img: "assets/landmarks/pantheon_rome.jpg", title: "Senza zucchero, per favore.（森扎·祖克罗 · 请不要放糖）", keys: "意大利语 发音 无糖 不要糖 少糖 咖啡 senza zucchero 鹿角咖啡" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p12", img: "assets/landmarks/pantheon_rome.jpg", title: "Una granita di caffè con panna（金杯咖啡奶油冰沙）", keys: "意大利语 发音 金杯咖啡 咖啡冰沙 奶油 granita panna" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p13", img: "assets/landmarks/ponte_vecchio.jpg", title: "Un affogato al caffè, per favore.（阿芙佳朵浓缩浇冰淇淋）", keys: "意大利语 发音 阿芙佳朵 冰淇淋 咖啡 affogato vivoli" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p14", img: "assets/landmarks/trevi_fountain.jpg", title: "Una coppetta piccola, pistacchio e crema（小纸杯开心果冰淇淋）", keys: "意大利语 发音 冰淇淋 雪糕 开心果 纸杯 gelato coppetta pistacchio" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p15", img: "assets/landmarks/piazza_signoria.jpg", title: "Un tavolo per due, per favore.（请安排两位的桌子）", keys: "意大利语 发音 餐厅 两位 桌子 入座 tavolo per due" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p16", img: "assets/landmarks/piazza_signoria.jpg", title: "Acqua naturale, per favore.（请来一瓶无气矿泉水）", keys: "意大利语 发音 水 矿泉水 无气水 纯净水 acqua naturale" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p17", img: "assets/landmarks/piazza_signoria.jpg", title: "Acqua frizzante, per favore.（请来一瓶气泡矿泉水）", keys: "意大利语 发音 气泡水 苏打水 带气水 acqua frizzante" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p18", img: "assets/landmarks/piazza_signoria.jpg", title: "Dividiamo questo piatto, grazie.（这道菜我们分着吃）", keys: "意大利语 发音 分食 分着吃 共享 点菜 dividiamo piatto" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p19", img: "assets/landmarks/ponte_vecchio.jpg", title: "Un panino al lampredotto con salsa verde（牛肚包加绿酱）", keys: "意大利语 发音 牛肚包 绿酱 佛罗伦萨小吃 lampredotto panino" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p20", img: "assets/landmarks/piazza_signoria.jpg", title: "Cottura al sangue, per favore.（佛罗伦萨牛排三分熟）", keys: "意大利语 发音 牛排 T骨牛排 三分熟 火候 al sangue" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p21", img: "assets/landmarks/rialto_bridge.jpg", title: "Sono allergico ai frutti di mare e alle noci.（海鲜与坚果过敏）", keys: "意大利语 发音 过敏 忌口 海鲜 坚果 allergico" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p22", img: "assets/landmarks/piazza_navona.jpg", title: "Il conto, per favore.（伊尔·孔托 · 请买单结账）", keys: "意大利语 发音 买单 结账 账单 付钱 il conto bill" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p23", img: "assets/landmarks/spanish_steps.jpg", title: "Posso pagare con la carta?（可以刷卡/Apple Pay吗）", keys: "意大利语 发音 刷卡 信用卡 支付 付款 carta apple pay" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p24", img: "assets/landmarks/spanish_steps.jpg", title: "Posso fare il Tax Free?（满€70.01办理购物退税）", keys: "意大利语 发音 退税 免税 购物 海关 tax free global blue" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p25", img: "assets/landmarks/rialto_bridge.jpg", title: "Quanto costa questo?（款托·科斯塔 · 这个多少钱）", keys: "意大利语 发音 多少钱 价格 问价 quanto costa" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p26", img: "assets/landmarks/san_marco_square.jpg", title: "Dov'è il bagno, per favore?（多维·伊尔·巴尼奥 · 洗手间在哪）", keys: "意大利语 发音 洗手间 厕所 卫生间 WC bagno" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p27", img: "assets/landmarks/sforza_castle.jpg", title: "Scusi, da quale binario parte il treno?（火车在哪个站台发车）", keys: "意大利语 发音 火车 高铁 站台 问路 binario treno" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p28", img: "assets/landmarks/trevi_fountain.jpg", title: "Può farci una foto, per favore?（能帮我们拍张照吗）", keys: "意大利语 发音 拍照 合影 照片 foto" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p29", img: "assets/art/colosseum_ext.jpg", title: "No, grazie! Basta così!（防强塞手绳鸽粮拒绝神句）", keys: "意大利语 发音 防坑 拒绝 手绳 鸽粮 骗子 basta no grazie" },
+  { v: "发音卡", sub: "点击听原声/全屏出示", href: "phrases.html#p30", img: "assets/art/milan_duomo.jpg", title: "Aiuto! Chiami la polizia!（救命！请帮忙报警叫警察）", keys: "意大利语 发音 救命 报警 警察 小偷 扒手 急救 aiuto polizia 112" }
+];
+
+const VENUE_ASSETS = [
+  { page: "phrases.html", name: "意大利语30句真人发音卡", imgs: ["assets/audio/01_buongiorno.m4a", "assets/audio/02_buonasera.m4a", "assets/audio/03_grazie.m4a", "assets/audio/04_mi_scusi.m4a", "assets/audio/05_permesso.m4a", "assets/audio/06_non_capisco.m4a", "assets/audio/07_inglese.m4a", "assets/audio/08_al_banco.m4a", "assets/audio/09_un_caffe.m4a", "assets/audio/10_cappuccino.m4a", "assets/audio/11_senza_zucchero.m4a", "assets/audio/12_granita.m4a", "assets/audio/13_affogato.m4a", "assets/audio/14_gelato.m4a", "assets/audio/15_tavolo_due.m4a", "assets/audio/16_acqua_naturale.m4a", "assets/audio/17_acqua_frizzante.m4a", "assets/audio/18_dividiamo.m4a", "assets/audio/19_lampredotto.m4a", "assets/audio/20_al_sangue.m4a", "assets/audio/21_senza_glutine_allergia.m4a", "assets/audio/22_il_conto.m4a", "assets/audio/23_carta.m4a", "assets/audio/24_tax_free.m4a", "assets/audio/25_quanto_costa.m4a", "assets/audio/26_bagno.m4a", "assets/audio/27_binario.m4a", "assets/audio/28_foto.m4a", "assets/audio/29_no_grazie.m4a", "assets/audio/30_aiuto.m4a"] },
+  { page: "landmarks.html", name: "四城户外必逛地标", imgs: ["assets/landmarks/accademia_bridge.jpg", "assets/landmarks/acqua_alta.jpg", "assets/landmarks/arco_della_pace.jpg", "assets/landmarks/bocca_verita.jpg", "assets/landmarks/bridge_of_sighs.jpg", "assets/landmarks/burano_island.jpg", "assets/landmarks/castel_sant_angelo.jpg", "assets/landmarks/love_sculpture.jpg", "assets/landmarks/murano_island.jpg", "assets/landmarks/pantheon_rome.jpg", "assets/landmarks/piazza_navona.jpg", "assets/landmarks/piazza_signoria.jpg", "assets/landmarks/piazza_venezia.jpg", "assets/landmarks/piazzale_michelangelo.jpg", "assets/landmarks/pincio_sunset.jpg", "assets/landmarks/pisa_tower.jpg", "assets/landmarks/ponte_vecchio.jpg", "assets/landmarks/rialto_bridge.jpg", "assets/landmarks/san_marco_square.jpg", "assets/landmarks/sant_ignazio.jpg", "assets/landmarks/santa_croce.jpg", "assets/landmarks/sforza_castle.jpg", "assets/landmarks/spanish_steps.jpg", "assets/landmarks/trevi_fountain.jpg"] },
+  { page: "colosseum.html", name: "斗兽场与广场", imgs: ["assets/art/arch_constantine.jpg", "assets/art/arch_titus.jpg", "assets/art/basilica_maxentius.jpg", "assets/art/colosseum_attic.jpg", "assets/art/colosseum_ext.jpg", "assets/art/colosseum_hypogeum.jpg", "assets/art/house_of_augustus.jpg", "assets/art/palatine_hill.jpg", "assets/art/roman_forum.jpg", "assets/art/temple_caesar.jpg"] },
+  { page: "borghese.html", name: "博尔盖塞美术馆", imgs: ["assets/art/aeneas_anchise.jpg", "assets/art/apollo_daphne.jpg", "assets/art/bernini_david.jpg", "assets/art/borghese_mosaic.jpg", "assets/art/boy_basket_fruit.jpg", "assets/art/caravaggio_david.jpg", "assets/art/paolina_venus.jpg", "assets/art/proserpina.jpg", "assets/art/raphael_deposition.jpg", "assets/art/sacred_profane_love.jpg", "assets/art/scipione_bust.jpg", "assets/art/titian_annunciation.jpg"] },
+  { page: "vatican.html", name: "圣彼得与梵蒂冈", imgs: ["assets/art/baldachin_bernini.jpg", "assets/art/belvedere_torso.jpg", "assets/art/bramante_staircase.jpg", "assets/art/creation_of_adam.jpg", "assets/art/gallery_maps.jpg", "assets/art/laocoon.jpg", "assets/art/last_judgment.jpg", "assets/art/pieta_michelangelo.jpg", "assets/art/school_of_athens.jpg", "assets/art/st_peters_square.jpg"] },
+  { page: "florence.html", name: "佛罗伦萨大卫与穹顶", imgs: ["assets/art/dome_fresco.jpg", "assets/art/donatello_magdalene.jpg", "assets/art/florence_dome.jpg", "assets/art/florence_pieta.jpg", "assets/art/gates_of_paradise.jpg", "assets/art/gipsoteca_bartolini.jpg", "assets/art/medici_viola.jpg", "assets/art/michelangelo_david.jpg", "assets/art/michelangelo_prisoners.jpg", "assets/art/rape_sabine.jpg", "assets/art/santa_reparata_crypt.jpg", "assets/art/uccello_clock.jpg"] },
+  { page: "uffizi.html", name: "乌菲兹美术馆", imgs: ["assets/art/annunciation_leonardo.jpg", "assets/art/bacchus_caravaggio.jpg", "assets/art/birth_of_venus.jpg", "assets/art/donitondo.jpg", "assets/art/lippi_madonna.jpg", "assets/art/medusa_caravaggio.jpg", "assets/art/ognissanti_madonna.jpg", "assets/art/primavera.jpg", "assets/art/raphael_goldfinch.jpg", "assets/art/urbino_diptych.jpg", "assets/art/venus_urbino.jpg"] },
+  { page: "milan.html", name: "米兰大教堂与晚餐", imgs: ["assets/art/galleria_vittorio.jpg", "assets/art/last_supper.jpg", "assets/art/milan_duomo.jpg", "assets/art/milan_duomo_interior.jpg", "assets/art/montorfano_crucifixion.jpg", "assets/art/san_bernardino_ossa.jpg", "assets/art/st_bartholomew.jpg"] },
+];
+
+function norm(s){ return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
+
+function renderHubSearch() {
+  const q = document.getElementById("hubSearch").value.trim();
+  document.getElementById("hubClear").classList.toggle("show", q.length > 0);
+  const resBox = document.getElementById("hubSearchResults");
+  const mainBox = document.getElementById("hubMainContent");
+  if (!q) {
+    resBox.innerHTML = "";
+    mainBox.style.display = "block";
+    return;
+  }
+  mainBox.style.display = "none";
+  const nq = norm(q);
+  const hits = GLOBAL_INDEX.filter((x) => norm(x.v + " " + x.title + " " + x.keys).includes(nq));
+  resBox.innerHTML =
+    `<div class="search-banner"><span>🔍 跨馆找到 <strong>${hits.length}</strong> 条「${q.replace(/</g,"&lt;")}」</span><button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;" onclick="clearHubSearch()">返回首页</button></div>` +
+    (hits.length
+      ? hits.map((h) => `<a class="search-hit" href="${h.href}"><img src="${h.img}" alt="${h.title}"><div><div style="font-size:12px;color:var(--gold);font-weight:700;">${h.v} · ${h.sub || "点击直达展区"}</div><div style="font-size:15.5px;font-weight:700;">${h.title}</div></div></a>`).join("")
+      : '<div class="empty-box">未搜到匹配内容，试试搜「大卫」「拉斐尔」「维纳斯」「买单」「退税」或「牛肚包」。</div>');
+}
+
+function clearHubSearch() {
+  document.getElementById("hubSearch").value = "";
+  renderHubSearch();
+}
+
+document.getElementById("hubSearch").addEventListener("input", renderHubSearch);
+
+try {
+  const last = JSON.parse(localStorage.getItem((window.ITALY_GUIDE_NS || "") + "last-venue") || "null");
+  if (last && last.href) {
+    document.getElementById("resumeSlot").innerHTML =
+      `<a class="card" href="${last.href}" style="display:flex;justify-content:space-between;align-items:center;border-color:var(--gold);margin-bottom:4px;"><div><div style="font-size:12px;color:var(--gold);font-weight:700;">▶ 继续上次参观</div><div style="font-size:15.5px;font-weight:800;">${last.title}</div></div><span style="font-size:18px;color:var(--gold);">›</span></a>`;
+  }
+} catch (e) {}
+
+function clearLocalProgress() {
+  try {
+    const ns = window.ITALY_GUIDE_NS || "";
+    Object.keys(localStorage).forEach((k) => { if (ns && k.startsWith(ns)) localStorage.removeItem(k); });
+    document.getElementById("resumeSlot").innerHTML = "";
+    alert("已清除本机参观进度记录。");
+  } catch (e) {}
+}
+
+async function runOfflineVerify() {
+  const btn = document.getElementById("btnPrecache");
+  const badge = document.getElementById("offlineBadge");
+  const list = document.getElementById("offlineList");
+  btn.disabled = true;
+  list.innerHTML = "";
+
+  // Fix SW-02 / SW-05: Must verify active Service Worker & real CacheStorage entries!
+  if (!("serviceWorker" in navigator) || !("caches" in window)) {
+    badge.style.color = "var(--ruby)";
+    badge.textContent = "⚠️ 当前浏览器不支持离线缓存（仅可联网浏览）";
+    btn.textContent = "当前环境仅支持联网浏览";
+    btn.disabled = false;
+    return;
+  }
+
+  let reg = null;
+  try {
+    reg = await navigator.serviceWorker.getRegistration("./");
+    if (!reg) reg = await navigator.serviceWorker.register("./sw.js");
+    await navigator.serviceWorker.ready;
+  } catch (e) {
+    badge.style.color = "var(--ruby)";
+    badge.textContent = "⚠️ Service Worker 注册失败（当前仅可联网浏览）";
+    btn.textContent = "🔄 离线引擎未就绪，点击重试";
+    btn.disabled = false;
+    return;
+  }
+
+  const cacheKey = `italy-art-guide:${reg.scope}:v6`;
+  const cache = await caches.open(cacheKey);
+  btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
+
+  let totalOk = 0, totalAll = 0;
+  for (const v of VENUE_ASSETS) {
+    let ok = 0;
+    const total = v.imgs.length + 1;
+    totalAll += total;
+    const pageUrl = new URL("./" + v.page, reg.scope).href;
+    try {
+      let cached = await cache.match(pageUrl);
+      if (!cached) {
+        const resp = await fetch(pageUrl, { cache: "no-cache" });
+        if (resp.ok) { await cache.put(pageUrl, resp.clone()); cached = resp; }
+      }
+      if (cached && cached.ok) ok++;
+    } catch (e) {}
+
+    for (const assetPath of v.imgs) {
+      const assetUrl = new URL("./" + assetPath, reg.scope).href;
+      try {
+        let cached = await cache.match(assetUrl);
+        if (!cached) {
+          const resp = await fetch(assetUrl, { cache: "no-cache" });
+          if (resp.ok) { await cache.put(assetUrl, resp.clone()); cached = resp; }
+        }
+        if (cached && cached.ok) {
+          if (/\.m4a$/i.test(assetPath)) {
+            ok++;
+          } else {
+            const blob = await cached.blob();
+            const obj = URL.createObjectURL(blob);
+            try {
+              const imgEl = new Image();
+              imgEl.src = obj;
+              await imgEl.decode();
+              ok++;
+            } finally {
+              URL.revokeObjectURL(obj);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    totalOk += ok;
+    const row = document.createElement("div");
+    row.className = "offline-row";
+    row.innerHTML = `<span>${v.name}</span><strong style="color:${ok === total ? "var(--olive)" : "var(--ruby)"}">${ok === total ? "✅" : "⚠️"} ${ok}/${total}</strong>`;
+    list.appendChild(row);
+  }
+
+  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  if (totalOk === totalAll) {
+    badge.style.color = "var(--olive)";
+    badge.textContent = `✅ 实测缓存完整 (${nowStr})`;
+    btn.textContent = "✅ 8大页面 + 86幅高清图 + 30段真人发音已离线就绪（可复检）";
+  } else {
+    badge.style.color = "var(--ruby)";
+    badge.textContent = `⚠️ ${totalOk}/${totalAll} 已缓存`;
+    btn.textContent = "🔄 部分资源未写入缓存，点击重试";
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>

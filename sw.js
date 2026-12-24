@@ -1,0 +1,228 @@
+/* Scoped Service Worker v6 — Safe for GitHub Pages Multi-Repo Origins + Offline Italian Audio */
+const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
+const CACHE_NAME = `${SCOPE_PREFIX}v6`;
+
+const REQUIRED_SHELL = [
+  "./",
+  "./index.html",
+  "./colosseum.html",
+  "./borghese.html",
+  "./vatican.html",
+  "./florence.html",
+  "./uffizi.html",
+  "./milan.html",
+  "./landmarks.html",
+  "./phrases.html",
+  "./credits.html",
+  "./manifest.json",
+  "./assets/guide.css",
+  "./assets/guide.js"
+];
+
+const ART_IMAGES = [
+  "./assets/art/aeneas_anchise.jpg",
+  "./assets/art/annunciation_leonardo.jpg",
+  "./assets/art/apollo_daphne.jpg",
+  "./assets/art/arch_constantine.jpg",
+  "./assets/art/arch_titus.jpg",
+  "./assets/art/bacchus_caravaggio.jpg",
+  "./assets/art/baldachin_bernini.jpg",
+  "./assets/art/basilica_maxentius.jpg",
+  "./assets/art/belvedere_torso.jpg",
+  "./assets/art/bernini_david.jpg",
+  "./assets/art/birth_of_venus.jpg",
+  "./assets/art/borghese_mosaic.jpg",
+  "./assets/art/boy_basket_fruit.jpg",
+  "./assets/art/bramante_staircase.jpg",
+  "./assets/art/caravaggio_david.jpg",
+  "./assets/art/colosseum_attic.jpg",
+  "./assets/art/colosseum_ext.jpg",
+  "./assets/art/colosseum_hypogeum.jpg",
+  "./assets/art/creation_of_adam.jpg",
+  "./assets/art/dome_fresco.jpg",
+  "./assets/art/donatello_magdalene.jpg",
+  "./assets/art/donitondo.jpg",
+  "./assets/art/florence_dome.jpg",
+  "./assets/art/florence_pieta.jpg",
+  "./assets/art/galleria_vittorio.jpg",
+  "./assets/art/gallery_maps.jpg",
+  "./assets/art/gates_of_paradise.jpg",
+  "./assets/art/gipsoteca_bartolini.jpg",
+  "./assets/art/house_of_augustus.jpg",
+  "./assets/art/laocoon.jpg",
+  "./assets/art/last_judgment.jpg",
+  "./assets/art/last_supper.jpg",
+  "./assets/art/lippi_madonna.jpg",
+  "./assets/art/medici_viola.jpg",
+  "./assets/art/medusa_caravaggio.jpg",
+  "./assets/art/michelangelo_david.jpg",
+  "./assets/art/michelangelo_prisoners.jpg",
+  "./assets/art/milan_duomo.jpg",
+  "./assets/art/milan_duomo_interior.jpg",
+  "./assets/art/montorfano_crucifixion.jpg",
+  "./assets/art/ognissanti_madonna.jpg",
+  "./assets/art/palatine_hill.jpg",
+  "./assets/art/paolina_venus.jpg",
+  "./assets/art/pieta_michelangelo.jpg",
+  "./assets/art/primavera.jpg",
+  "./assets/art/proserpina.jpg",
+  "./assets/art/rape_sabine.jpg",
+  "./assets/art/raphael_deposition.jpg",
+  "./assets/art/raphael_goldfinch.jpg",
+  "./assets/art/roman_forum.jpg",
+  "./assets/art/sacred_profane_love.jpg",
+  "./assets/art/san_bernardino_ossa.jpg",
+  "./assets/art/santa_reparata_crypt.jpg",
+  "./assets/art/school_of_athens.jpg",
+  "./assets/art/scipione_bust.jpg",
+  "./assets/art/st_bartholomew.jpg",
+  "./assets/art/st_peters_square.jpg",
+  "./assets/art/temple_caesar.jpg",
+  "./assets/art/titian_annunciation.jpg",
+  "./assets/art/uccello_clock.jpg",
+  "./assets/art/urbino_diptych.jpg",
+  "./assets/art/venus_urbino.jpg",
+  "./assets/landmarks/accademia_bridge.jpg",
+  "./assets/landmarks/acqua_alta.jpg",
+  "./assets/landmarks/arco_della_pace.jpg",
+  "./assets/landmarks/bocca_verita.jpg",
+  "./assets/landmarks/bridge_of_sighs.jpg",
+  "./assets/landmarks/burano_island.jpg",
+  "./assets/landmarks/castel_sant_angelo.jpg",
+  "./assets/landmarks/love_sculpture.jpg",
+  "./assets/landmarks/murano_island.jpg",
+  "./assets/landmarks/pantheon_rome.jpg",
+  "./assets/landmarks/piazza_navona.jpg",
+  "./assets/landmarks/piazza_signoria.jpg",
+  "./assets/landmarks/piazza_venezia.jpg",
+  "./assets/landmarks/piazzale_michelangelo.jpg",
+  "./assets/landmarks/pincio_sunset.jpg",
+  "./assets/landmarks/pisa_tower.jpg",
+  "./assets/landmarks/ponte_vecchio.jpg",
+  "./assets/landmarks/rialto_bridge.jpg",
+  "./assets/landmarks/san_marco_square.jpg",
+  "./assets/landmarks/sant_ignazio.jpg",
+  "./assets/landmarks/santa_croce.jpg",
+  "./assets/landmarks/sforza_castle.jpg",
+  "./assets/landmarks/spanish_steps.jpg",
+  "./assets/landmarks/trevi_fountain.jpg"
+];
+
+const AUDIO_CLIPS = [
+  "./assets/audio/01_buongiorno.m4a",
+  "./assets/audio/02_buonasera.m4a",
+  "./assets/audio/03_grazie.m4a",
+  "./assets/audio/04_mi_scusi.m4a",
+  "./assets/audio/05_permesso.m4a",
+  "./assets/audio/06_non_capisco.m4a",
+  "./assets/audio/07_inglese.m4a",
+  "./assets/audio/08_al_banco.m4a",
+  "./assets/audio/09_un_caffe.m4a",
+  "./assets/audio/10_cappuccino.m4a",
+  "./assets/audio/11_senza_zucchero.m4a",
+  "./assets/audio/12_granita.m4a",
+  "./assets/audio/13_affogato.m4a",
+  "./assets/audio/14_gelato.m4a",
+  "./assets/audio/15_tavolo_due.m4a",
+  "./assets/audio/16_acqua_naturale.m4a",
+  "./assets/audio/17_acqua_frizzante.m4a",
+  "./assets/audio/18_dividiamo.m4a",
+  "./assets/audio/19_lampredotto.m4a",
+  "./assets/audio/20_al_sangue.m4a",
+  "./assets/audio/21_senza_glutine_allergia.m4a",
+  "./assets/audio/22_il_conto.m4a",
+  "./assets/audio/23_carta.m4a",
+  "./assets/audio/24_tax_free.m4a",
+  "./assets/audio/25_quanto_costa.m4a",
+  "./assets/audio/26_bagno.m4a",
+  "./assets/audio/27_binario.m4a",
+  "./assets/audio/28_foto.m4a",
+  "./assets/audio/29_no_grazie.m4a",
+  "./assets/audio/30_aiuto.m4a"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      // Required shell MUST succeed
+      await cache.addAll(REQUIRED_SHELL);
+      // Artwork images & Italian audio clips cached individually so hiccups can be retried via UI panel
+      await Promise.allSettled(
+        [...ART_IMAGES, ...AUDIO_CLIPS].map((u) =>
+          fetch(u, { cache: "no-cache" }).then((resp) => {
+            if (resp && resp.status === 200) return cache.put(u, resp);
+          })
+        )
+      );
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k.startsWith(SCOPE_PREFIX) && k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+async function respondRangeIfNeeded(req, fullResp) {
+  if (!fullResp || fullResp.status !== 200) return fullResp;
+  const rangeHeader = req.headers.get("range");
+  if (!rangeHeader) return fullResp;
+  const m = /^bytes=(\d+)-(\d*)$/i.exec(rangeHeader.trim());
+  if (!m) return fullResp;
+  const buf = await fullResp.clone().arrayBuffer();
+  const total = buf.byteLength;
+  const start = Number(m[1]);
+  const end = m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+  if (start >= total || start > end) {
+    return new Response(null, {
+      status: 416,
+      headers: { "Content-Range": `bytes */${total}` }
+    });
+  }
+  const chunk = buf.slice(start, end + 1);
+  return new Response(chunk, {
+    status: 206,
+    statusText: "Partial Content",
+    headers: {
+      "Content-Type": fullResp.headers.get("Content-Type") || "audio/mp4",
+      "Content-Length": String(chunk.byteLength),
+      "Content-Range": `bytes ${start}-${end}/${total}`,
+      "Accept-Ranges": "bytes"
+    }
+  });
+}
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (!url.href.startsWith(self.registration.scope)) return;
+
+  event.respondWith(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const hasRange = req.headers.has("range");
+      const cached = await cache.match(url.href, { ignoreSearch: true });
+      if (cached && hasRange) {
+        return respondRangeIfNeeded(req, cached);
+      }
+      const net = fetch(req)
+        .then((resp) => {
+          if (resp && resp.status === 200 && !hasRange) {
+            cache.put(url.href, resp.clone());
+          }
+          return resp;
+        })
+        .catch(() => (cached ? respondRangeIfNeeded(req, cached) : cached));
+      return cached || net;
+    })
+  );
+});

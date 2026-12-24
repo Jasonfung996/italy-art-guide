@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>佛罗伦萨：学院美术馆大卫 · 圣母百花大教堂建筑群 | 口袋带图导览</title>
+  <script>
+    try {
+      var s = localStorage.getItem("italy-color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <a class="back-hub" href="index.html">← 总目录</a>
+        <span class="brand">佛罗伦萨 · 大卫与百花穹顶</span>
+        <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换明暗主题">🌙</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜展区 / 大卫 / 穹顶 / 天堂之门 / 存包...">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清空搜索">✕</button>
+      </div>
+      <div class="mode-bar">
+        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（两馆约 2.5h）</button>
+        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（两馆约 4h）</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <h1>学院美术馆（大卫）· 圣母百花大教堂建筑群</h1>
+      <p class="hero-sub">Galleria dell'Accademia &amp; Opera di Santa Maria del Fiore · 文艺复兴雕塑与建筑双巅峰</p>
+
+      <div class="rule-banner">
+        <strong>🚶 两馆非连通提醒：</strong>本攻略涵盖 <strong>馆区 A（学院美术馆）</strong> 与 <strong>馆区 B（圣母百花大教堂建筑群）</strong>，两处相距约 <strong>600 米（步行约 8 分钟）</strong>，各自独立检票与安检，请合理预留换场与存包时间！
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-box">
+          <b>🎒 学院美术馆无存包处</b>
+          馆内不设衣帽间，仅允许携带不超过 40×30×18 cm 的小包或小型背包，超大包与行李禁止入内。
+        </div>
+        <div class="stat-box">
+          <b>🧳 百花强制免费存包</b>
+          登穹顶与进大教堂博物馆前，双肩包/中大包须寄存在东侧 <code>Piazza del Duomo 38/r</code>。
+        </div>
+        <div class="stat-box">
+          <b>⏱️ 登顶须按预约到达</b>
+          入口在北侧 <code>Porta della Mandorla</code>（杏仁门），实名查证件，迟到超 5 分钟可能失效；463 级台阶无电梯。
+        </div>
+        <div class="stat-box">
+          <b>🛠️ 修缮实况提示</b>
+          洗礼堂内部天顶马赛克修缮遮挡中；乔托钟楼外立面局部脚手架修缮（现场施工范围以官网公告为准）。
+        </div>
+      </div>
+
+      <div class="quick-entries">
+        <button class="q-btn primary" onclick="selectZone(0, true)"><span>▶</span><span>直接按展区看展</span></button>
+        <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
+        <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="originDetails">
+        <summary>🏛️ 两座殿堂怎么来的？3句前世今生 &amp; 人物江湖</summary>
+        <div class="det-body">
+          <ul class="timeline-list">
+            <li><strong>1296–1436 · 百花穹顶工程奇迹：</strong>佛罗伦萨毛织行会出资兴建主教堂，却因 45 米跨度太大空置百年；金匠出身的布鲁内莱斯基用“双壳人字砖”无脚手架封顶，正式拉开文艺复兴建筑大幕。</li>
+            <li><strong>1501–1504 · 废料里凿出共和国图腾：</strong>大教堂工程管理机构把一块被两任雕塑家弃用 40 年的窄长卡拉拉大理石交给 26 岁的米开朗基罗，他闭关三年凿出 5.17 米《大卫》，成为反抗强权的城市象征。</li>
+            <li><strong>1784–1873 · 为大卫量身建神龛：</strong>托斯卡纳大公创立学院美术馆作美院教学基地；1873 年为免风吹雨淋，《大卫》真迹从领主广场移入专门扩建的采光圆厅，从此两馆隔街呼应。</li>
+          </ul>
+
+          <div class="char-grid">
+            <div class="char-card">
+              <div class="char-head">⚔️ 世纪死对头：布鲁内莱斯基 vs 吉贝尔蒂</div>
+              1401 年洗礼堂青铜门竞标，吉贝尔蒂胜出做出《天堂之门》；败北的布鲁内莱斯基远赴罗马测绘万神殿，回乡反手拿下百花大穹顶总建筑师，并把企图分权的吉贝尔蒂“装病”踢出局。
+            </div>
+            <div class="char-card">
+              <div class="char-head">🔥 大师的起点与终点：26岁 vs 80岁米开朗基罗</div>
+              在学院美术馆看 26 岁巅峰期意气风发的《大卫》，步行 8 分钟到圣母百花大教堂博物馆，就能看见他 80 岁亲手砸碎又留作自葬墓碑的《班迪尼哀悼基督》——同一天读完大师一生。
+            </div>
+            <div class="char-card">
+              <div class="char-head">💰 超级金主：羊毛行会（Arte della Lana）与美第奇家族</div>
+              百花建筑群的真金主是掌控欧洲织布贸易的羊毛行会，代表市民共和国的骄傲；而美第奇家族则通过资助米开朗基罗、瓦萨里与詹博洛尼亚，把艺术打造成政治软实力。
+            </div>
+          </div>
+
+          <div class="ext-links" style="margin-top:10px;">
+            <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E4%BD%9B%E7%BD%97%E4%BC%A6%E8%90%A8%E5%AD%A6%E9%99%A2%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener noreferrer">📚 维基：学院美术馆 ↗</a>
+            <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%AF%8D%E7%99%BE%E8%8A%B1%E5%A4%A7%E6%95%99%E5%A0%82" target="_blank" rel="noopener noreferrer">📚 维基：圣母百花大教堂 ↗</a>
+            <a class="ext-btn" href="https://www.galleriaaccademiafirenze.it/en/" target="_blank" rel="noopener noreferrer">🏛️ 学院美术馆官网 ↗</a>
+            <a class="ext-btn" href="https://duomo.firenze.it/en/home" target="_blank" rel="noopener noreferrer">🏛️ 百花建筑群官网 ↗</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="mapCard">
+      <div class="map-hint">🗺️ 双馆联动路线图：点任意圆角展区块直接切换（馆区 A 与馆区 B 步行约 8 分钟）</div>
+      <div class="svg-box">
+        <svg class="floor-svg" viewBox="0 0 360 285" role="img" aria-label="学院美术馆与圣母百花大教堂双馆路线图">
+          <defs>
+            <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
+            </marker>
+          </defs>
+
+          <!-- Venue A container -->
+          <rect x="8" y="8" width="344" height="96" rx="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65"/>
+          <text x="20" y="25" fill="var(--gold)" font-size="10.5" font-weight="700">馆区 A · 学院美术馆（Via Ricasoli 58/60 · 无存包处）</text>
+
+          <!-- Start A -->
+          <circle cx="28" cy="65" r="7" fill="var(--olive)"/>
+          <text x="28" y="84" fill="var(--olive)" font-size="9" font-weight="700" text-anchor="middle">入口</text>
+          <path d="M 37 65 L 54 65" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowGold)"/>
+
+          <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+            <rect x="58" y="38" width="132" height="54" rx="9"/>
+            <text x="124" y="59">① 巨像厅与大卫</text>
+            <text x="124" y="75" class="subt">俘虏长廊 · 5.17米真迹</text>
+          </g>
+
+          <path d="M 192 65 L 210 65" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowGold)"/>
+
+          <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+            <rect x="214" y="38" width="128" height="54" rx="9"/>
+            <text x="278" y="59">② 石膏与古乐器</text>
+            <text x="278" y="75" class="subt">吉普索泰卡 · 斯特拉迪瓦里</text>
+          </g>
+
+          <!-- Walking connector -->
+          <path d="M 180 106 L 180 134" stroke="var(--ruby)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowGold)"/>
+          <rect x="78" y="110" width="204" height="20" rx="10" fill="var(--surface)" stroke="var(--ruby)" stroke-width="1"/>
+          <text x="180" y="123.5" fill="var(--ruby)" font-size="9.5" font-weight="700" text-anchor="middle">🚶 沿 Via Ricasoli 向南步行约 8 分钟（非连通）</text>
+
+          <!-- Venue B container -->
+          <rect x="8" y="138" width="344" height="138" rx="12" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65"/>
+          <text x="20" y="155" fill="var(--blue)" font-size="10.5" font-weight="700">馆区 B · 圣母百花大教堂建筑群（先去 38/r 免费存大包）</text>
+
+          <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+            <rect x="20" y="166" width="148" height="46" rx="9"/>
+            <text x="94" y="185">③ 463级百花穹顶</text>
+            <text x="94" y="200" class="subt">北侧杏仁门 · 末日审判壁画</text>
+          </g>
+
+          <path d="M 170 189 L 190 189" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowGold)"/>
+
+          <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+            <rect x="194" y="166" width="146" height="46" rx="9"/>
+            <text x="267" y="185">④ 圣母百花大教堂博物馆</text>
+            <text x="267" y="200" class="subt">天堂之门原件 · 晚年哀悼基督</text>
+          </g>
+
+          <path d="M 267 214 L 267 224 L 180 224 L 180 232" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowGold)"/>
+
+          <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+            <rect x="52" y="226" width="256" height="40" rx="9"/>
+            <text x="180" y="244">⑤ 圣雷帕拉塔地宫 · 主教堂内部 · 洗礼堂</text>
+            <text x="180" y="258" class="subt">古罗马地基 · 钟楼与广场外观 · 🏁 出口</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div id="zoneTabsAnchor" style="scroll-margin-top:155px;"></div>
+    <div class="zone-tabs-wrap" id="zoneTabs"></div>
+    <div id="zonesContainer"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn" onclick="stepZone(-1)"><span>‹</span><span>上一展区</span></button>
+      <button class="bnav-btn" onclick="toggleMapCard()"><span>🗺️</span><span>动线图</span></button>
+      <button class="bnav-btn" id="bnavDone" onclick="toggleDone()"><span>○</span><span>打卡本区</span></button>
+      <button class="bnav-btn primary" onclick="stepZone(1)"><span>›</span><span>下一展区</span></button>
+    </div>
+  </nav>
+
+  <script src="assets/guide.js"></script>
+  <script>
+    initVenueGuide({
+      id: "florence",
+      file: "florence.html",
+      shortTitle: "佛罗伦萨大卫与百花穹顶",
+      zones: [
+        {
+          id: "z1",
+          num: "①",
+          name: "【馆区A】巨像厅、俘虏长廊与《大卫》圆厅",
+          shortName: "A·大卫圆厅",
+          it: "Sala del Colosso · Galleria dei Prigioni · Tribuna del David",
+          floor: "学院美术馆 · Piano Terra 地面一层",
+          timeFast: "30 分钟",
+          timeFull: "45 分钟",
+          keywords: "学院美术馆 Accademia 大卫 David 俘虏 掠夺萨宾妇女 巨像厅 米开朗基罗",
+          specialBanner: "<strong>🎒 学院美术馆硬规：</strong>无存包处！禁带双肩包与大包、水瓶限 500ml 以下。入馆穿过巨像厅直通俘虏长廊，尽头采光圆厅就是《大卫》真迹，建议顺时针绕雕像走满 360°。",
+          specialTone: "gold",
+          origin: "这条中轴线原本是中世纪医院与修道院大厅；1873 年建筑师德·法布里斯为保护《大卫》，在长廊尽头专门加建了一座带天窗的半圆神龛（Tribuna），形成一路朝圣的视觉轴线。",
+          arts: [
+            {
+              must: true,
+              title: "米开朗基罗《大卫》（真迹）",
+              meta: "David · Michelangelo Buonarroti · 1501–1504 · 卡拉拉大理石 · 高 5.17 米（含底座）",
+              keywords: "David 大卫 米开朗基罗 Tribuna 圆厅 弹弓 歌利亚",
+              img: "assets/art/michelangelo_david.jpg",
+              imgContain: true,
+              relations: ["💰 金主：大教堂工程管理机构/羊毛行会", "🎨 作者：米开朗基罗（26岁）", "⚔️ 参与雕像选址讨论的艺术家：达·芬奇（曾参与选址辩论）"],
+              finder: "沿俘虏长廊笔直走到尽头采光圆厅正中央，抬头仰视；务必走到右后方与正面 45° 观察。",
+              looks: [
+                "紧锁双眉向左远眺：不是打完胜仗，而是迎战巨人歌利亚前 1 秒的蓄力。",
+                "故意放大右手与头颅：原计划放教堂屋顶，为抵消仰视透视变形而夸张比例。",
+                "右手背暴起青筋与右腿支撑柱：站到右侧近看，肌理与血管逼真如活人。"
+              ],
+              story: "这块重达数吨的卡拉拉大理石其实是个被两任雕塑家凿坏、在院子里风吹雨打躺了整整 40 年的「废料」，因为厚度极窄，全城大师都不敢接手。26 岁的米开朗基罗接下挑战，用极致压缩的侧身蓄力姿势，硬生生把废石雕成了人类雕塑史上的巅峰。原本大家计划把大卫吊上百花大教堂屋顶扶壁（所以他故意把右手和头颅雕大以抵消仰视透视），但包括达·芬奇、波提切利在内的选址委员会看完真迹惊为天人，一致决定改立在领主广场市政厅门口当城市守护神，直到 1873 年才迁入学院美术馆防风避雨。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8D%AB_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" }
+              ]
+            },
+            {
+              must: true,
+              title: "《掠夺萨宾妇女》（原寸泥塑模）",
+              meta: "Ratto delle Sabine · Giambologna · 1582 · 原始泥塑模型 · 巨像厅正中",
+              keywords: "掠夺萨宾妇女 詹博洛尼亚 巨像厅 Sala del Colosso 蛇形构图",
+              img: "assets/art/rape_sabine.jpg",
+              imgContain: true,
+              relations: ["💰 金主：美第奇大公弗朗切斯科一世", "🎨 作者：詹博洛尼亚", "🔗 风格：样式主义螺旋构图巅峰"],
+              finder: "一进学院美术馆的第一个大厅（巨像厅）正中央，领主广场凉廊大理石版的原始 1:1 泥塑母本。",
+              looks: [
+                "三个人物拧成一根螺旋火炬：老父跪底、壮汉居中、少女托举到顶。",
+                "没有“唯一正面”：绕行一圈 360°，每个角度都能看到完整的戏剧张力。",
+                "表面保留泥塑刻痕与修补痕迹：比露天大理石版更直观感受雕塑家的手劲。"
+              ],
+              story: "佛兰德斯雕塑家詹博洛尼亚是美第奇宫廷的首席炫技王：他雕这组巨作时最初压根没想好讲什么神话故事，纯粹为了回应同行挑衅，证明自己能「用一整块完整大理石凿出老、中、青三个人体如火焰般螺旋纠缠上升」！成品揭幕时震撼了整个佛罗伦萨，连美第奇大公弗朗切斯科一世都拍案叫绝，最后由宫廷人文主义学者临时翻出古罗马建城初期的典故，赐名《掠夺萨宾妇女》。领主广场佣兵凉廊里摆的是大理石成品，而你眼前这尊则是保留着大师亲手指印与刮刀刻痕的 1:1 原始泥塑母本。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8E%A0%E5%A4%BA%E8%90%A8%E5%AE%BE%E5%A6%87%E5%A5%B3" },
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/rape-of-the-sabines/" }
+              ]
+            },
+            {
+              must: false,
+              keepInFast: true,
+              title: "米开朗基罗《四座未完成的俘虏》",
+              meta: "I Prigioni（四奴隶）· Michelangelo · 1519–1534 · 大理石 · 俘虏长廊两侧",
+              keywords: "俘虏 奴隶 Prigioni 未完成 non-finito 尤利乌斯二世 陵墓",
+              img: "assets/art/michelangelo_prisoners.jpg",
+              imgContain: true,
+              relations: ["💰 金主：教皇尤利乌斯二世（陵墓计划）", "🎨 作者：米开朗基罗", "💡 理念：灵魂早已藏在石头里"],
+              finder: "从巨像厅通往《大卫》的宽阔长廊左右两侧，一共四座：觉醒者、年轻奴隶、大胡子奴隶、阿特拉斯。",
+              looks: [
+                "上半身被原石死死咬住：像活生生的人拼命从大理石里挣脱出来。",
+                "齿凿刻痕清晰可见：能直接看懂文艺复兴雕塑家如何一层层“剥出”人体。",
+                "阿特拉斯扛着未雕琢的巨石块：未完成态反而比打磨光滑更有窒息力量感。"
+              ],
+              story: "米开朗基罗早年在“伟大的洛伦佐”德·美第奇的雕塑花园里受训，一生坚信「雕像原本就活在石头里，雕塑家只是把多余的石料凿掉」。1505 年他接下教宗儒略二世宏伟陵墓的订单，却因教廷政治风波、经费缩水与西斯廷壁画插队，前前后后被这桩苦差折磨了整整 40 年（他本人称之为“陵墓悲剧”）。这四座原本用来衬托陵墓底座的《俘虏》半途停工，他去世后被侄子献给美第奇大公装点波波里花园的假山石窟，直到 1909 年迁入长廊，今天反而被尊为表现人类灵魂与宿命搏斗的「未完成美学（Non-finito）」最高神作。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A5%B4%E9%9A%B6_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z2",
+          num: "②",
+          name: "【馆区A】石膏模型馆与美第奇古乐器馆",
+          shortName: "A·石膏与乐器",
+          it: "Gipsoteca Bartolini & Museo degli Strumenti Musicali",
+          floor: "学院美术馆 · Piano Terra 地面一层东翼",
+          timeFast: "15 分钟",
+          timeFull: "30 分钟",
+          keywords: "石膏模型 巴托利尼 Gipsoteca 古乐器 斯特拉迪瓦里 钢琴 学院美术馆",
+          origin: "学院美术馆本就是 1784 年建成的美院教学馆，因此藏有 19 世纪雕塑大师巴托利尼的整间石膏翻模工坊，以及美第奇大公宫廷乐团的顶级古乐器藏品。",
+          arts: [
+            {
+              must: false,
+              keepInFast: true,
+              title: "巴托利尼石膏像大厅（Gipsoteca）",
+              meta: "Gipsoteca Lorenzo Bartolini · 19 世纪 · 数百尊原寸石膏半身像与群雕",
+              keywords: "石膏 巴托利尼 Gipsoteca 金属点 翻模 雕塑工坊",
+              img: "assets/art/gipsoteca_bartolini.jpg",
+              relations: ["🎨 作者：洛伦佐·巴托利尼与潘帕洛尼", "🏛️ 空间：原圣马太医院女病房"],
+              finder: "从《大卫》圆厅右侧拐入淡蓝绿色墙壁的长大厅，整面阶梯展架排满雪白石膏像。",
+              looks: [
+                "凑近看石膏像脸上的小黑钉：那是雕塑家转刻大理石时的“三维坐标定位点”。",
+                "莫兰迪色墙面配满墙洁白头像：学院美术馆里最出片、最安静的冷门宝藏厅。",
+                "观察 19 世纪贵妇的卷发与蕾丝衣领：细腻度不输大理石原作。"
+              ],
+              story: "在没有激光 3D 扫描仪的 19 世纪，为什么欧洲皇室名流不用天天坐在冰冷画室里，雕塑家也能凿出分毫不差的大理石肖像？秘密全在这间原圣马太医院女病房改建的巴托利尼石膏厅里：大师先用软泥快速塑出神态并翻成原寸石膏像，随后在石膏表面密密麻麻钉上细小的黑色金属定位钉（repères），学徒再用三脚分规卡尺精准量出每个点在大理石上的长宽高深浅，一锤一凿复刻过去！满墙莫兰迪灰蓝背景配数百尊雪白新古典贵族半身像，让你一秒穿越进两百年前最真实的意大利雕塑流水线工坊。",
+              links: [
+                { label: "🏛️ 官网展厅", url: "https://www.galleriaaccademiafirenze.it/en/the-museum/gipsoteca-bartolini/" }
+              ]
+            },
+            {
+              must: false,
+              title: "斯特拉迪瓦里“美第奇”中提琴 & 最早古钢琴",
+              meta: "Tenor Viola 'Medici' · Antonio Stradivari · 1690 / Cristofori 羽管键琴",
+              keywords: "斯特拉迪瓦里 Stradivarius 提琴 古钢琴 克里斯托福里 美第奇乐器",
+              img: "assets/art/medici_viola.jpg",
+              imgContain: true,
+              relations: ["💰 金主：美第奇王子费迪南多", "🎻 制琴大师：安东尼奥·斯特拉迪瓦里"],
+              finder: "穿过主展厅通往出口侧的“古乐器馆（Museo degli Strumenti Musicali）”，恒温独立玻璃柜中。",
+              looks: [
+                "1690 年美第奇中提琴：琴头与侧板带精美漆面，被誉为保存最完好的斯特拉迪瓦里之一。",
+                "克里斯托福里制椭圆形羽管键琴：正是这位美第奇宫廷技师在佛罗伦萨发明了现代钢琴。",
+                "旁边多媒体屏可看音色与结构解析：不用专业乐理也能听懂巴洛克宫廷音色。"
+              ],
+              story: "美第奇末代大王子费迪南多是个不爱江山爱音乐的骨灰级发烧友：1690 年他豪掷千金向克雷莫纳制琴之神安东尼奥·斯特拉迪瓦里定制了一整套皇家弦乐五重奏，眼前这把带有美第奇盾徽的次中音中提琴历经三百多年仍未更换过原装琴颈，是全球保存最完好的斯特拉迪瓦里无价孤品！不仅如此，王子还把帕多瓦乐器巨匠克里斯托福里挖到佛罗伦萨宫廷发工资搞研发——克里斯托福里嫌传统羽管键琴只能弹出同一种音量，硬是在这里发明出用小木槌敲弦、能自由控制轻重强弱音（gravicembalo col piano e forte）的机器，这正是今天全世界所有现代钢琴（Piano）的亲祖宗！",
+              links: [
+                { label: "🏛️ 官网乐器馆", url: "https://www.galleriaaccademiafirenze.it/en/the-museum/department-of-musical-instruments/" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z3",
+          num: "③",
+          name: "【馆区B】布鲁内莱斯基大穹顶（463级登顶）",
+          shortName: "B·百花大穹顶",
+          it: "Cupola del Brunelleschi（入口：Porta della Mandorla 杏仁门）",
+          floor: "百花建筑群 · 主教堂北侧入口 → 距地 91 米穹顶观景台",
+          timeFast: "50 分钟",
+          timeFull: "60 分钟",
+          keywords: "穹顶 Cupola 布鲁内莱斯基 463级 杏仁门 存包 38/r 末日审判 瓦萨里",
+          specialBanner: "<strong>⚠️ 登顶三大硬规：</strong>① 必须先去教堂东侧 <code>Piazza del Duomo 38/r</code> 免费寄存双肩包与大包；② 提前 15 分钟到北侧 <strong>Porta della Mandorla（杏仁门）</strong> 排队，<strong>迟到超过 5 分钟作废</strong>且实名查证件；③ 全程 463 级窄旋梯无电梯，穿防滑平底鞋，恐高/幽闭恐惧慎入。",
+          specialTone: "",
+          origin: "1420–1436 年由布鲁内莱斯基主持建造，直径 45.5 米至今仍是世界最大砖石砌体穹顶。为了不用昂贵木质脚手架，他发明了“内外双壳 + 人字形砌砖法”，你爬的楼梯就夹在内外两层砖壳之间！",
+          arts: [
+            {
+              must: true,
+              title: "布鲁内莱斯基双壳大穹顶 & 俯瞰佛罗伦萨",
+              meta: "Cupola di Santa Maria del Fiore · Filippo Brunelleschi · 1420–1436 · 高 114.5 米",
+              keywords: "百花大教堂 穹顶 砖壳 佛罗伦萨全景 乔托钟楼",
+              img: "assets/art/florence_dome.jpg",
+              relations: ["💰 金主：佛罗伦萨羊毛行会", "🏛️ 建筑师：布鲁内莱斯基", "⚔️ 宿敌：吉贝尔蒂"],
+              finder: "沿狭窄旋梯爬升至夹层通道，穿过白大理石采光亭（Lanterna）脚下即达露天 360° 观景环廊。",
+              looks: [
+                "爬楼梯时摸一摸两侧倾斜弧形砖墙：你正身处“内壳与外壳之间”的中空夹层。",
+                "登上露天环廊先找西南侧乔托钟楼与领主广场塔楼：整片红瓦老城尽收眼底。",
+                "仰头看头顶白色大理石采光亭：它不是装饰，而是用重压锁死八条石肋的“镇纸”。"
+              ],
+              story: "1418 年百花大教堂大穹顶公开招标，全欧洲建筑师都束手无策：跨度 45.5 米太宽了，根本砍不出足够搭木脚手架的巨树！曾输掉洗礼堂青铜门竞标的金匠布鲁内莱斯基拍胸脯说自己不需要脚手架，评委逼他亮出图纸，他却拿出一个鸡蛋问谁能竖起来。众人纷纷失败后，他轻轻磕平蛋底让鸡蛋稳稳立住，冷笑道：「你们看完我的图纸也会说这很简单！」——著名的「哥伦布立蛋」段子，其实原型正是这位傲娇的意大利天才。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E6%AF%8D%E7%99%BE%E8%8A%B1%E5%A4%A7%E6%95%99%E5%A0%82" },
+                { label: "🏛️ 官网登顶页", url: "https://duomo.firenze.it/en/discover/dome" }
+              ]
+            },
+            {
+              must: true,
+              title: "穹顶巨幅湿壁画《末日审判》（近距离环廊）",
+              meta: "Giudizio Universale · Giorgio Vasari & Federico Zuccari · 1572–1579 · 约 3600㎡",
+              keywords: "末日审判 瓦萨里 祖卡里 穹顶壁画 湿壁画 地狱 天堂",
+              img: "assets/art/dome_fresco.jpg",
+              relations: ["💰 金主：科西莫一世·德·美第奇", "🎨 作者：瓦萨里（设计）→ 祖卡里（收尾）"],
+              finder: "登顶途中会走出到距地面 45 米的室内高空回廊，就在你触手可及的穹顶内壁正上方。",
+              looks: [
+                "自上而下分五层：顶圈是 24 长老，中圈圣徒天使，底层是烈焰与三头恶魔地狱。",
+                "只有登顶才能平视看清细节：在教堂地面抬头看，人物小得像芝麻。",
+                "对比上下画风：上层瓦萨里用湿壁画色彩清透，下层祖卡里改用干壁画更浓重。"
+              ],
+              story: "布鲁内莱斯基封顶大穹顶时原本计划在巨大内壁贴满拜占庭式黄金马赛克，但因工程过于浩大搁置了上百年。1572 年，科西莫一世大公决定向罗马西斯廷礼拜堂叫板，请来《艺苑名人传》作者瓦萨里在 3600 平方米的高空弧顶绘制《末日审判》（面积比西斯廷天顶还大四倍！）。瓦萨里采用清透耐久的传统湿壁画（Buon fresco）刚画完顶部圈层便在 1574 年去世；接手的罗马画家祖卡里为赶工期改用干壁画（Fresco a secco）大刀阔斧涂出狰狞夸张的地狱群魔。当年佛罗伦萨市民嫌祖卡里画得太粗糙暗沉，甚至写打油诗吵着要把穹顶刷白重来，如今却成了登顶途中最震撼的高空近景奇观。",
+              links: [
+                { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/The_Last_Judgment_(Vasari_and_Zuccari)" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z4",
+          num: "④",
+          name: "【馆区B】圣母百花大教堂博物馆（真迹宝库）",
+          shortName: "B·大教堂博物馆",
+          it: "Museo dell'Opera del Duomo",
+          floor: "百花建筑群 · 大教堂正东侧广场对面（共三层）",
+          timeFast: "40 分钟",
+          timeFull: "65 分钟",
+          keywords: "大教堂博物馆 Opera del Duomo 天堂之门 哀悼基督 多纳泰罗 抹大拉的马利亚 旧立面",
+          specialBanner: "<strong>💡 别被“歌剧”二字骗了：</strong>意大利语 <code>Opera</code> 在此意为“建筑工程局”。百花建筑群最珍贵的<strong>雕塑与青铜门原件</strong>全藏在这座博物馆里（外面洗礼堂挂的只是复制品），且三楼露台可近拍穹顶！",
+          specialTone: "blue",
+          origin: "1296 年起这里就是大教堂的石料场与雕塑作坊，米开朗基罗当年就是在这个院子里雕出了《大卫》！2015 年扩建后，馆内直接按 1:1 复原了中世纪旧教堂立面，震撼度堪称佛罗伦萨前三。",
+          arts: [
+            {
+              must: true,
+              title: "吉贝尔蒂《天堂之门》（真迹原件）",
+              meta: "Porta del Paradiso · Lorenzo Ghiberti · 1425–1452 · 镀金青铜 · 高 5.2 米",
+              keywords: "天堂之门 吉贝尔蒂 洗礼堂 东门 青铜浮雕 原件",
+              img: "assets/art/gates_of_paradise.jpg",
+              imgContain: true,
+              relations: ["💰 金主：佛罗伦萨商贸行会", "🎨 作者：吉贝尔蒂（耗时 27 年）", "⭐ 命名者：米开朗基罗"],
+              finder: "一楼“天堂大厅（Sala del Paradiso）”巨大 1:1 教堂旧立面正对面，恒温玻璃柜内。",
+              looks: [
+                "十块鎏金方格讲旧约故事：近景人物几乎圆雕凸出，远景建筑浅如铅笔画，空间感炸裂。",
+                "中框里找秃头小光头头像：那是吉贝尔蒂偷偷塞进去的青铜自画像！",
+                "对比门外广场复制品：只有馆内这扇才保留了 15 世纪原始手工鎏金温润光泽。"
+              ],
+              story: "1401 年佛罗伦萨洗礼堂青铜门公开竞标，23 岁的金匠吉贝尔蒂险胜宿敌布鲁内莱斯基，一干就是一辈子：先花 21 年做完北门，又在 1425–1452 年间耗尽 27 年心血铸出这扇鎏金东门！他把画家刚发明的「线性单点透视」直接搬进青铜浮雕，在同一块方格里让前景人物几乎立体圆雕凸出、远景建筑细如发丝，甚至悄悄把自己的小光头自画像铸进了门框正中。半个世纪后，挑剔出了名的米开朗基罗路过洗礼堂看呆了，脱口赞叹：「它完美得足以直接拿去做天堂的大门！」从此得名。1966 年阿诺河特大洪水冲落其中五块金板，经数十年激光去垢抢救后，真迹永久移入本馆氮气密封玻璃柜珍藏。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%A0%82%E4%B9%8B%E9%97%A8" },
+                { label: "🏛️ 官网馆藏", url: "https://duomo.firenze.it/en/discover/opera-duomo-museum" }
+              ]
+            },
+            {
+              must: true,
+              title: "米开朗基罗《班迪尼哀悼基督》（晚年自像）",
+              meta: "Pietà Bandini · Michelangelo Buonarroti · 1547–1555 · 大理石 · 高 2.26 米",
+              keywords: "哀悼基督 Pieta 班迪尼 米开朗基罗 晚年 尼哥底母 自画像",
+              img: "assets/art/florence_pieta.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：米开朗基罗（约 80 岁）", "🔧 补修者：徒弟卡尔卡尼", "🪦 初衷：为自己准备的墓碑"],
+              finder: "一楼“米开朗基罗哀悼厅（Tribuna di Michelangelo）”，在天堂大厅旁独立幽暗展厅。",
+              looks: [
+                "抬头看戴兜帽扶住耶稣的老人：那就是近 80 岁满脸沧桑的米开朗基罗自画像！",
+                "仔细找耶稣缺失的左腿与修补裂痕：因石材杂质，暴躁大师当年亲手抡锤砸毁它。",
+                "对比左侧平滑的抹大拉：那是徒弟事后按大师草图接手打磨的，风格明显偏僵硬。"
+              ],
+              story: "同样是《哀悼基督》，24 岁的米开朗基罗在圣彼得大教堂把耶稣与圣母雕得如冰玉般完美无瑕；到了近 80 岁，饱经丧亲与孤独折磨的他为自己的墓碑雕下这座《班迪尼哀悼基督》，甚至把自己的沧桑老脸直接雕成了戴着兜帽扶住耶稣的尼哥底母。某天他在大理石里发现顽固杂质，暴躁的大师竟抡起铁锤亲手砸断了耶稣的手臂与左腿！幸好忠心仆人把残件要回家请徒弟修复，历经百年流转最终落户佛罗伦萨，成全了老人叶落归根的遗愿。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%93%80%E6%82%BC%E5%9F%BA%E7%9D%A3_(%E4%BD%9B%E7%BD%97%E4%BC%A6%E8%90%A8)" }
+              ]
+            },
+            {
+              must: false,
+              keepInFast: true,
+              title: "多纳泰罗《忏悔的抹大拉的马利亚》",
+              meta: "Maddalena penitente · Donatello · 1453–1455 · 彩绘白杨木雕 · 高 1.88 米",
+              keywords: "多纳泰罗 Donatello 抹大拉 木雕 忏悔 大教堂博物馆",
+              img: "assets/art/donatello_magdalene.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：多纳泰罗（晚年约 67 岁）", "🏛️ 展位：二楼抹大拉专厅"],
+              finder: "二楼独立玻璃柜中央，避开所有华丽大理石，一尊枯瘦如柴的木雕格外刺眼。",
+              looks: [
+                "披散长发化作破烂衣衫：完全颠覆文艺复兴“俊男美女”审美，震撼直击灵魂。",
+                "干瘪双手合十却微微错开：连指节都在颤抖，雕出了极致克制的信仰苦修感。",
+                "细看发丝间残留的金箔：那是当年华贵涂金经 1966 年大洪水洗礼后的沧桑痕迹。"
+              ],
+              story: "作为文艺复兴早期第一雕塑巨匠，多纳泰罗年轻时开创了古典人体写实的黄金法则，到了近 70 岁晚年却彻底反叛当时的“唯美风尚”。他放弃光滑洁白的大理石，专门挑来纹理粗糙易裂的白杨木，一刀刀凿出传说中在荒漠靠露水苦修三十年、披散乱发当衣衫、牙齿脱落、枯瘦如柴的《忏悔的抹大拉》。在满城追求匀称俊美的 15 世纪，这尊直面衰老与灵魂震颤的木雕像一颗炸雷；1966 年佛罗伦萨大洪水退去后，修复师洗掉后世重刷的厚油漆，意外露出了大师最初在发丝间点染的沧桑真金箔，被现代艺术史家公认为超前时代四百年的表现主义神作。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%BF%8F%E6%82%94%E7%9A%84%E6%8A%B9%E5%A4%A7%E6%8B%89" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z5",
+          num: "⑤",
+          name: "【馆区B】圣雷帕拉塔地宫 · 主教堂内部 · 洗礼堂",
+          shortName: "B·地宫主堂洗礼堂",
+          it: "Cripta di Santa Reparata · Cattedrale · Battistero",
+          floor: "百花建筑群 · 地面层与地下遗址层",
+          timeFast: "25 分钟",
+          timeFull: "40 分钟",
+          keywords: "圣雷帕拉塔 地宫 主教堂 洗礼堂 乔托钟楼 乌切洛 24小时钟 但丁",
+          specialBanner: "<strong>🛠️ 现场修缮与进堂贴士（核查日 2026-12-23）：</strong>① <strong>洗礼堂</strong>内部八角穹顶马赛克正在大规模修缮遮挡中，可酌情缩短停留；② <strong>乔托钟楼</strong>外立面局部脚手架施工中；③ 主教堂免费进堂排队较长，持有建筑群通票可从<strong>圣雷帕拉塔地宫专用口</strong>进入并顺路参观主教堂内部！着装须遮肩遮膝。",
+          specialTone: "gold",
+          origin: "在圣母百花大教堂建成之前，脚下埋着公元 5 世纪的早期基督教圣雷帕拉塔教堂；而广场西侧的八角形圣乔瓦尼洗礼堂则建于 11 世纪，诗人但丁正是在这里接受洗礼。",
+          arts: [
+            {
+              must: true,
+              title: "圣雷帕拉塔地宫 & 布鲁内莱斯基墓",
+              meta: "Cripta di Santa Reparata · 公元 5–13 世纪遗址 · 主教堂地下层",
+              keywords: "圣雷帕拉塔 地宫 布鲁内莱斯基墓 马赛克 遗址",
+              img: "assets/art/santa_reparata_crypt.jpg",
+              relations: ["🏛️ 历史：罗马帝国晚期旧教堂地基", "🪦 墓主：大穹顶之父布鲁内莱斯基"],
+              finder: "主教堂南侧（右侧）进入地宫台阶下行，在玻璃护栏内看古马赛克地面，入口附近墙面即大师墓碑。",
+              looks: [
+                "寻找拉丁文铭文墓碑：世界最大砖石穹顶的设计师布鲁内莱斯基就长眠在自己杰作正下方。",
+                "俯瞰公元 5 世纪孔雀与几何彩色马赛克：见证罗马帝国末期的早期基督教地板。",
+                "感受上下两代教堂叠加的尺度差：旧教堂只占今天百花主教堂的前半截中殿。"
+              ],
+              story: "你脚下踩的并不是第一代主教堂：早在公元 5 世纪罗马帝国晚期，这里就建起了纪念女殉道者圣雷帕拉塔的古老教堂，直到 1375 年才为给更大的圣母百花大教堂腾空间而彻底拆除覆盖。1965–1973 年考古队撬开主教堂地板往下深挖，不仅重现了早于百花大教堂八百多年的孔雀几何马赛克地砖，更在一道不起眼的矮墙后挖出了苦寻数百年无果的石棺，上面赫然刻着拉丁文「菲利波·布鲁内莱斯基遗骨在此」！原来当年佛罗伦萨全城破例为这位平民金匠举行国葬，让他得以永远安眠在自己亲手托举起的世界最大砖石穹顶正下方。",
+              links: [
+                { label: "🏛️ 官网地宫页", url: "https://duomo.firenze.it/en/discover/santa-reparata" }
+              ]
+            },
+            {
+              must: false,
+              keepInFast: true,
+              title: "主教堂内墙：乌切洛《逆时针 24 小时大钟》与但丁壁画",
+              meta: "Orologio di Paolo Uccello (1443) & 《但丁与神曲》 (1465)",
+              keywords: "主教堂 乌切洛 逆时针钟 但丁 神曲 穹顶内观",
+              img: "assets/art/uccello_clock.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：保罗·乌切洛 / 米凯利诺", "📖 人物：诗人但丁"],
+              finder: "从地宫回到主教堂中殿，转身看正门上方巨大时钟，再看左手（北侧）走廊墙上的但丁壁画。",
+              looks: [
+                "正门上方单指针大钟竟然“逆时针”走：按中世纪意大利历，日落为 24 点，至今仍在运行！",
+                "左侧壁画《但丁与神曲》：红袍但丁一手捧书，身后是地狱、炼狱、天堂与百花穹顶同框。",
+                "走到穹顶正下方仰望：对比刚才高空近看《末日审判》与地面仰视的巨大空间落差。"
+              ],
+              story: "为什么主教堂正门内侧的大钟指针是「逆时针」倒着转的？1443 年痴迷透视学的画家保罗·乌切洛绘制了这面四角带先知头像的巨钟，它采用的不是现代午夜零点计时，而是古老的「意大利时制（Ora Italica）」——以每天黄昏日落祷告钟响那一刻作为第 24 小时的终点，历经近六百年机械保养至今仍在精准走时！再看北墙米凯利诺 1465 年画的《但丁与神曲》：佛罗伦萨在政治内斗中把伟大诗人但丁流放客死拉文纳，百年后追悔莫及却要不回遗骨，只能把但丁与炼狱山、以及他生前根本还没建成的布鲁内莱斯基红砖大穹顶强行画进同一幅荣耀壁画里赔罪。",
+              links: [
+                { label: "📚 维基：乌切洛时钟", url: "https://en.wikipedia.org/wiki/Clock_of_Santa_Maria_del_Fiore" }
+              ]
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>

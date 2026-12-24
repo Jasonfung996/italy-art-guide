@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>罗马博尔盖塞美术馆 | 口袋带图导览</title>
+<script>
+(function(){try{var s=localStorage.getItem("italy-color-scheme");if(s==="dark"||s==="light"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <a class="back-hub" href="index.html">← 总目录</a>
+      <div class="brand">💎 罗马博尔盖塞美术馆</div>
+      <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换深浅色主题">☀️</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜展厅 1–20号厅 / 贝尔尼尼 / 卡拉瓦乔 / 提香...">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清除搜索">✕</button>
+    </div>
+    <div class="mode-bar">
+      <button class="seg-btn" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（50分钟）</button>
+      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（90分钟）</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card hero">
+    <h1>罗马博尔盖塞美术馆</h1>
+    <p class="hero-sub">Galleria Borghese · 全球最精炼的巴洛克雕塑与文艺复兴绘画殿堂（限时 2 小时清场）</p>
+    <div class="rule-banner">
+      <strong>🎒 极严存包硬规（必看）：</strong>展厅<strong>仅允许携带不超过 21×15 cm 的小腰包或手拿包</strong>入场；所有双肩包（再小也不行）、托特包、雨伞、自拍杆及饮用水瓶均须在<strong>地下室衣帽间免费寄存</strong>！强烈建议<strong>提前 30 分钟到馆</strong>完成换票、存包与安检，避免压缩 2 小时宝贵看展时间。
+    </div>
+    <div class="grid-2">
+      <div class="stat-box"><b>⏱️ 限时 2 小时</b>全馆实行预约制清场，每场仅 120 分钟，建议先扫 1F 雕塑再上 2F 画廊</div>
+      <div class="stat-box"><b>🏢 意大利楼层</b>Piano Terra = 地面一层（1–8号厅 雕塑）；Primo Piano = 二楼绘画层（9–20号厅）</div>
+      <div class="stat-box"><b>📸 拍照规定</b>可无闪光灯拍照留念，禁止使用三脚架、自拍杆或录制商业长视频</div>
+      <div class="stat-box"><b>🎨 特展彩蛋</b>至 2027-01-10 前 20 厅展提香《圣母领报》特展（展讯核查日：2026-12-23）</div>
+    </div>
+    <div class="quick-entries">
+      <button class="q-btn primary" onclick="selectZone(0,true)"><span>▶</span><span>直接按展区看展</span></button>
+      <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
+      <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
+    </div>
+  </section>
+
+  <details id="originDetails" style="margin:12px 0;background:var(--surface);box-shadow:var(--shadow);border-radius:var(--radius);">
+    <summary>🏛️ 这座馆怎么来的 & 疯狂收藏家人物江湖（点开秒变同行导游）</summary>
+    <div class="det-body">
+      <ul class="timeline-list">
+        <li><strong>专藏珍宝的「日间行宫」（1605–1633 年）：</strong>1605 年卡米洛·博尔盖塞当选教宗保禄五世，立刻将 28 岁的外甥<strong>希皮奥内·博尔盖塞</strong>擢升为权倾朝野的「教宗外甥枢机」。这位对艺术近乎痴狂的大金主在罗马城北葡萄园大兴土木，命建筑师庞齐奥与瓦桑齐奥专为陈列自己的绝世雕塑和油画筑起这座不设常规起居卧室的「艺术神殿」。</li>
+        <li><strong>巧取豪夺的黄金收藏期（1607–1632 年）：</strong>倚仗舅舅的教宗权威与巨额教廷岁入，希皮奥内一面成为 20 岁神童贝尔尼尼的头号伯乐，一面使尽铁腕扩充藏品——从 1607 年接收教廷查抄阿尔皮诺画室的百余幅画作，到 1608 年指使他人自佩鲁贾秘密移走拉斐尔名作，硬是在二十余年间攒下震惊欧洲的私人宝库。</li>
+        <li><strong>拿破仑强购与维纳斯镇场（1803–1807 年）：</strong>卡米洛·博尔盖塞亲王迎娶拿破仑最宠爱的妹妹帕奥莉娜；1807 年拿破仑连哄带压，迫使妹夫将馆内 344 件古罗马镇馆雕塑（含《博尔盖塞角斗士》）割让给巴黎卢浮宫。痛失古董的家族遂将卡诺瓦新雕成的《帕奥莉娜化身维纳斯》与贝尔尼尼群雕推上首层 C 位。</li>
+        <li><strong>家族破产与举国抢救（1891–1902 年）：</strong>19 世纪末意大利房地产金融泡沫破裂令博尔盖塞家族濒临破产，欧美富豪挥舞支票企图拆买馆藏；意大利政府顶住财政压力，于 1902 年以 360 万里拉将整座别墅、园林与留存国宝整体买断收归国有，辟为公立美术馆。</li>
+        <li><strong>世界文明坐标意义：</strong>全球绝大多数博物馆里的藏品都已脱离原境，唯独博尔盖塞首层贝尔尼尼四大群雕本就是为这几间大厅量身定做——你今天站立仰望的空间尺度与光线，正是四百年前巴洛克雕塑革命诞生的第一现场。</li>
+      </ul>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-head">💰 希皮奥内·博尔盖塞枢机 × 20岁贝尔尼尼：伯乐与巴洛克神童</div>
+          枢机慧眼押注刚满 20 岁的贝尔尼尼，六年连订四座震撼欧洲的大理石群雕，把坚硬顽石雕出被手指掐陷的软肉与迎风化叶的瞬间，一举终结文艺复兴静态雕塑传统。
+        </div>
+        <div class="char-card">
+          <div class="char-head">⚔️ 博尔盖塞枢机 × 卡拉瓦乔：查抄、流亡与求赦悬案</div>
+          1607 年教宗保禄五世查抄阿尔皮诺画室约百幅作品并交予外甥博尔盖塞枢机，囊括了卡拉瓦乔早年名作；而 1606 年命案在身流亡在外的卡拉瓦乔绘下《提着歌利亚头颅的大卫》，以自己面容入画饰演断头巨人，艺史界普遍推测他或欲借此向枢机祈求教宗特赦。
+        </div>
+        <div class="char-card">
+          <div class="char-head">🎭 博尔盖塞枢机 × 拉斐尔《基督下葬》：1608 佩鲁贾夜盗风波</div>
+          为占有佩鲁贾圣方济各修道院内的拉斐尔祭坛画，1608 年 3 月 18–19 日夜间，该画在希皮奥内·博尔盖塞的授意指使下被秘密拆走运往罗马；面对佩鲁贾全城抗议，教宗保禄五世最终下诏将外甥对画作的占有合法化。
+        </div>
+      </div>
+      <div class="ext-links" style="margin-top:10px;">
+        <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E5%8D%9A%E5%B0%94%E7%9B%96%E5%A1%9E%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener noreferrer">📚 博尔盖塞美术馆维基 ↗</a>
+        <a class="ext-btn" href="https://galleriaborghese.beniculturali.it/en/" target="_blank" rel="noopener noreferrer">🏛️ 美术馆官网 ↗</a>
+      </div>
+    </div>
+  </details>
+
+  <section class="card" id="mapCard">
+    <div style="font-weight:800;font-size:16px;margin-bottom:4px;">🗺️ 1F 雕塑 → 2F 绘画 黄金不回头动线图</div>
+    <div class="map-hint">👆 点击图中任意展区，下方立即切换（金框 = 📍当前选择展区｜绿底 = ✓已逛）</div>
+    <div class="svg-box">
+      <svg class="floor-svg" viewBox="0 0 600 295" role="img" aria-label="博尔盖塞美术馆两层动线图">
+        <defs>
+          <marker id="arrowGoldB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
+          </marker>
+        </defs>
+        <!-- Piano Terra -->
+        <rect x="8" y="8" width="584" height="128" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <text x="20" y="25" font-size="10.5" fill="var(--text-muted)" font-weight="700">地面一层 · Piano Terra（1–8 号厅：雕塑与卡拉瓦乔，先从这里逛）</text>
+        <!-- Primo Piano -->
+        <rect x="8" y="152" width="584" height="134" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <text x="20" y="169" font-size="10.5" fill="var(--text-muted)" font-weight="700">二楼绘画层 · Primo Piano（9–20 号厅：拉斐尔与提香压轴）</text>
+
+        <!-- Start -->
+        <rect x="18" y="50" width="60" height="46" rx="10" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="48" y="70" font-size="10.5" font-weight="700" fill="var(--olive)" text-anchor="middle">🟢 入口</text>
+        <text x="48" y="85" font-size="9" fill="var(--text-muted)" text-anchor="middle">地下存包上</text>
+
+        <!-- Arrows -->
+        <path d="M 78 73 L 98 73" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
+        <path d="M 244 73 L 266 73" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
+        <path d="M 418 73 L 440 73" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
+        <!-- Stairs down/up arrow -->
+        <path d="M 512 114 L 512 144 L 155 144 L 155 182" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
+        <path d="M 262 222 L 292 222" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
+        <path d="M 476 222 L 502 222" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
+
+        <!-- Z1 -->
+        <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+          <rect x="100" y="38" width="144" height="74"/>
+          <text x="172" y="63">① 大厅与 1 号厅</text>
+          <text class="subt" x="172" y="80">卡诺瓦维纳斯卧像</text>
+          <text class="subt" x="172" y="96">约 8–12 分钟</text>
+        </g>
+        <!-- Z2 -->
+        <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+          <rect x="268" y="38" width="150" height="74"/>
+          <text x="343" y="63">② 2–6 号厅贝尔尼尼</text>
+          <text class="subt" x="343" y="80">大卫 · 阿波罗 · 冥王 · 埃涅阿斯</text>
+          <text class="subt" x="343" y="96">约 20–30 分钟</text>
+        </g>
+        <!-- Z3 -->
+        <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+          <rect x="442" y="38" width="140" height="74"/>
+          <text x="512" y="63">③ 7–8 号厅卡拉瓦乔</text>
+          <text class="subt" x="512" y="80">歌利亚大卫 · 捧果篮男孩</text>
+          <text class="subt" x="512" y="96">约 10–15 分钟</text>
+        </g>
+        <!-- Z4 -->
+        <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+          <rect x="42" y="185" width="220" height="76"/>
+          <text x="152" y="210">④ 9–14 号厅拉斐尔 &amp; 胸像</text>
+          <text class="subt" x="152" y="228">基督下葬 · 枢机大理石裂缝</text>
+          <text class="subt" x="152" y="244">约 10–18 分钟</text>
+        </g>
+        <!-- Z5 -->
+        <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+          <rect x="294" y="185" width="182" height="76"/>
+          <text x="385" y="210">⑤ 15–20 号厅提香压轴</text>
+          <text class="subt" x="385" y="228">圣爱与俗爱 · 20厅特展</text>
+          <text class="subt" x="385" y="244">约 10–15 分钟</text>
+        </g>
+        <!-- Exit -->
+        <rect x="506" y="196" width="76" height="54" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
+        <text x="544" y="218" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">🏁 出口</text>
+        <text x="544" y="235" font-size="9" fill="var(--text-muted)" text-anchor="middle">回地下取包</text>
+      </svg>
+    </div>
+  </section>
+
+  <div id="zoneTabsAnchor" style="scroll-margin-top:148px;"></div>
+  <div class="zone-tabs-wrap" id="zoneTabs"></div>
+  <div id="zonesContainer"></div>
+</main>
+
+<nav class="bottom-nav" aria-label="展区快捷导航">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn" onclick="stepZone(-1)"><span>‹</span><span>上一展区</span></button>
+    <button class="bnav-btn" onclick="toggleMapCard()"><span>🗺️</span><span>动线图</span></button>
+    <button class="bnav-btn" id="bnavDone" onclick="toggleDone()"><span>○</span><span>打卡本区</span></button>
+    <button class="bnav-btn primary" onclick="stepZone(1)"><span>›</span><span>下一展区</span></button>
+  </div>
+</nav>
+
+<script src="assets/guide.js"></script>
+<script>
+initVenueGuide({
+  id: "borghese",
+  shortTitle: "罗马博尔盖塞美术馆",
+  file: "borghese.html",
+  zones: [
+    {
+      id: "z1",
+      num: "①",
+      name: "门廊大厅 & 1号厅（帕奥莉娜厅）",
+      shortName: "大厅与1号厅",
+      it: "Salone Mariano Rossi & Sala I · 新古典主义绝美卧像",
+      floor: "Piano Terra · 地面一层（Sala I）",
+      timeFast: "8分钟",
+      timeFull: "12分钟",
+      keywords: "salone r1 sala 1 paolina 帕奥莉娜 卡诺瓦 维纳斯 拿破仑",
+      origin: "从地下衣帽间拾级步入挑高恢宏的马里亚诺·罗西门廊大厅（Salone），头顶是歌颂古罗马建城荣耀的巨幅幻觉透视天顶壁画，脚下是公元 4 世纪角斗士真迹马赛克，瞬间将人拽入博尔盖塞家族在 18 世纪重装升级的贵族排场。左转踏入 1 号厅（Sala I），穹顶原本绘着维纳斯与帕里斯金苹果审判神话，谁料多年后竟像预言般迎来了它命中注定的女主人——1807 年大批古董被拿破仑调往卢浮宫后，博尔盖塞家族将卡诺瓦精雕的拿破仑胞妹《帕奥莉娜化身胜利维纳斯》移镇本厅正中，从此成为整座美术馆最香艳优雅的开场序曲。",
+      arts: [
+        {
+          title: "帕奥莉娜·博尔盖塞化身胜利维纳斯",
+          meta: "1805–1808 年 · 安东尼奥·卡诺瓦（Antonio Canova）· 白色大理石",
+          must: true,
+          img: "assets/art/paolina_venus.jpg",
+          keywords: "paolina canova 帕奥莉娜 卡诺瓦 维纳斯 苹果 软垫",
+          relations: ["💰金主：卡米洛·博尔盖塞亲王", "🎨作者：卡诺瓦（新古典主义之王）", "👑原型：拿破仑最宠爱的妹妹"],
+          finder: "Piano Terra 地面一层 Sala I（1号厅）正中央，可 360° 绕行观看。",
+          looks: [
+            "绕到床垫边缘细看：卡诺瓦把冰冷大理石雕出被人体压陷的「弹性软垫褶皱」。",
+            "看她左手轻托的金苹果：象征特洛伊王子帕里斯判给维纳斯的「最美女神」奖品。",
+            "最佳绕行角度：走到脚端 45° 斜后方看背部线条与微微翘起的脚趾，细腻如真实肌肤。"
+          ],
+          story: "1803 年，拿破仑最宠爱也最风流任性的妹妹帕奥莉娜远嫁罗马巨富卡米洛·博尔盖塞亲王，亲王重金礼聘新古典主义雕塑之王卡诺瓦为 25 岁的爱妻立像。卡诺瓦起初提议雕成衣着端庄的贞洁狩猎女神狄安娜，帕奥莉娜却仰头大笑拒绝：「谁都知道我可不是贞女，要雕就雕赢下金苹果的裸体维纳斯！」坊间盛传贵妇好奇她半裸摆姿冷不冷，她挑眉妙答：「画室里生着火炉呢！」卡诺瓦不仅在大理石表面轻敷淡蜡营造近乎活人的温润肤感，还在木质底座内暗装旋转齿轮，供夜宴宾客举烛观赏缓缓转动的女神。后来拿破仑倒台且夫妻失和，尴尬的亲王于 1820 年将雕像锁入木箱封存，直至多年后才重回大众视野。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%B8%95%E5%A5%A5%E8%8E%89%E5%A8%9C%C2%B7%E6%B3%A2%E6%8B%BF%E5%B7%B4" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/paolina-borghese-bonaparte-as-venus-victrix" }
+          ]
+        },
+        {
+          title: "中央门廊大厅：4 世纪角斗士马赛克地面",
+          meta: "公元 320 年 · 古罗马别墅原装彩色马赛克",
+          must: false,
+          img: "assets/art/borghese_mosaic.jpg",
+          keywords: "salone 马赛克 角斗士 门廊 天顶",
+          relations: ["🏺出处：博尔盖塞家族领地 Torrenova 出土", "🎨天顶画：马里亚诺·罗西"],
+          finder: "一进入场馆验票后的主入口大厅（Salone）正中央地面。",
+          looks: [
+            "低头看地面五个长方形镶嵌块：描绘手持长矛与猛兽搏斗的真实角斗士，旁边还标着名字。",
+            "找找名字旁的字母「Θ」：希腊字母 Theta，代表这位角斗士已战死（Thanatos）。",
+            "抬头看巨型天顶壁画：描绘罗马将领卡米卢斯赶走高卢人的透视云霄。"
+          ],
+          story: "1807 年拿破仑强压妹夫卡米洛亲王，以低价卷走博尔盖塞别墅三百余件古罗马雕塑填满卢浮宫，一度令这座迎宾大厅痛失镇场古物。转机出现在 1834 年：博尔盖塞家族在罗马东南郊自家的托雷诺瓦领地（Torrenova）整修葡萄园时，意外掘出一座公元 4 世纪早期罗马权贵别墅柱廊的巨幅彩色马赛克地坪，家族立刻命工匠将其裁切为五大方阵镶入大厅地面以重振门楣。画面不加粉饰地记录了帝国晚期贵族出资举办的血腥猎兽与角斗场面，不仅逐一拼出参战勇士的拉丁名号，凡当场毙命者名侧更冷酷嵌上代表死亡（Thanatos）的希腊字母「Θ」，让你进门第一步便踏进古罗马真实的生死名录。",
+          links: [
+            { label: "🏛️ 官网介绍", url: "https://galleriaborghese.beniculturali.it/en/il-museo/le-sale/salone/" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z2",
+      num: "②",
+      name: "1F 贝尔尼尼四大雕塑区（2–6号厅）",
+      shortName: "2–6号厅 贝尔尼尼",
+      it: "Sale II–VI · 20岁天才把石头雕成血肉与风",
+      floor: "Piano Terra · 地面一层（Sala II, III, IV, VI）",
+      timeFast: "20分钟",
+      timeFull: "30分钟",
+      keywords: "bernini 贝尔尼尼 大卫 阿波罗 达芙妮 普洛塞尔皮纳 冥王 埃涅阿斯 r2 r3 r4 r6",
+      specialBanner: "<strong>🌀 雕塑必学绕行法则：</strong>贝尔尼尼的雕塑全是「时间电影」——绝不能只站在正面拍一张！请按每张卡的<strong>最佳绕行角度</strong>走满一圈，才能看到不同情绪与奇迹细节。",
+      specialTone: "gold",
+      origin: "沿着首层东侧一路走过 2、3、4、6 号四间富丽堂皇的大厅，你将亲眼见证西方雕塑史最震撼的一场「青年革命」：1618 至 1625 年间，慧眼识人的博尔盖塞枢机把刚满 20 岁的神童贝尔尼尼揽入麾下，短短七年内连续委托他为这几间大厅量身打造四座真人尺度的卡拉拉白大理石巨作。年少气盛的贝尔尼尼彻底击碎了文艺复兴雕塑「静态平衡、情绪克制」的百年法则，第一次在坚硬石头上雕出指尖掐陷皮肉、泪珠滚落脸颊与树叶迎风疯长的戏剧瞬间，凭一己之力在这条走廊里拉开了欧洲巴洛克时代的大幕。",
+      arts: [
+        {
+          title: "《大卫》（David）",
+          meta: "1623–1624 年 · 贝尔尼尼（25 岁）· 白色大理石",
+          must: true,
+          img: "assets/art/bernini_david.jpg",
+          imgContain: true,
+          keywords: "david bernini 大卫 贝尔尼尼 r2 sala 2 投石索",
+          relations: ["💰金主：希皮奥内·博尔盖塞枢机", "🎨作者：贝尔尼尼（照镜子雕自己的脸）", "⚔️对照：米开朗基罗静态大卫"],
+          finder: "Piano Terra 地面一层 Sala II（2号厅 · 大卫厅 David Room）正中央。",
+          looks: [
+            "盯紧大卫的脸：紧咬下唇、眉心拧成川字——这是贝尔尼尼对着镜子拿自己当模特雕的！",
+            "对比米开朗基罗：佛罗伦萨大卫在「战前沉思」，贝尔尼尼大卫正在「蓄力甩石的 0.1 秒」。",
+            "最佳绕行角度：站到他目光直视的前方偏右 30°，你会感觉自己就是即将被击中的巨人歌利亚。"
+          ],
+          story: "1623 年，25 岁的贝尔尼尼仅耗时七个月便雕成了这尊《大卫》。面对前辈多纳泰罗「战后踩头」与米开朗基罗「战前凝视」两座艺术高山，贝尔尼尼极具野心地截取了最惊心动魄的第三瞬间——少年全身骨骼肌肉拧成拉满的弹簧、即将把皮索石弹甩向巨人的零点一秒！据其子多梅尼科与传记家巴尔迪努奇记载的艺坛轶事，雕凿面部时，尚未登基的未来教宗马费奥·巴贝里尼（乌尔班八世）曾亲自在画室替贝尔尼尼端举镜子，好让年轻大师对着镜中自己紧咬下唇、双眉拧紧的狠劲凿出大卫的脸。更妙的是，雕像无形中把巨敌歌利亚的位置留给了眼前的观众，让你站定瞬间便被卷入生死对决。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8D%AB_(%E8%B4%9D%E5%B0%94%E5%B0%BC%E5%B0%BC)" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/david" }
+          ]
+        },
+        {
+          title: "《阿波罗与达芙妮》（Apollo e Dafne）",
+          meta: "1622–1625 年 · 贝尔尼尼（24 岁）· 白色大理石",
+          must: true,
+          img: "assets/art/apollo_daphne.jpg",
+          imgContain: true,
+          keywords: "apollo e dafne apollo daphne 阿波罗 达芙妮 月桂树 r3 sala 3",
+          relations: ["💰金主：博尔盖塞枢机", "🎨作者：贝尔尼尼（助手助雕枝叶）", "📖典故：奥维德《变形记》"],
+          finder: "Piano Terra 地面一层 Sala III（3号厅）正中央，从 2 厅走入即正对阿波罗背影。",
+          looks: [
+            "从入口顺时针绕行看「逐帧变形」：先见阿波罗奔跑背影，转到侧面瞬间看到达芙妮惊恐张嘴。",
+            "盯死她的指尖与脚趾：手指正裂变成薄如纸片的月桂树叶，左脚趾已扎根化作粗糙树皮！",
+            "看底座拉丁铭文：未来教宗乌尔班八世题诗，借「追逐欢愉终握苦涩枝叶」化解裸体争议。"
+          ],
+          story: "24 岁的贝尔尼尼在精于细雕的青年助手朱利亚诺·菲内利协助下，把古罗马诗人奥维德《变形记》里最凄美的一幕变成了反重力的石雕奇迹：在只有铁锤、钢凿与手摇钻的 17 世纪，他们竟将脆硬的卡拉拉大理石掏薄到半透明的几毫米厚，让河神仙女达芙妮飞扬的发辫与十指在阿波罗触碰刹那迸裂为簌簌月桂枝叶，稍有一锤震颤过度便会整块崩裂！1625 年群雕揭幕即轰动罗马，但枢机主教客厅摆放赤裸男女追逐毕竟引来保守教士侧目；才思敏捷的教宗乌尔班八世当即赋拉丁对句刻于底座——「凡迷恋追逐流逝欢愉者，终仅握满手绿叶或尝尽苦果」，一句道德妙语便替旷世神作挡下了所有非议。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%B3%A2%E7%BE%85%E8%88%87%E9%81%94%E8%8A%99%E5%A6%AE_(%E8%B2%9D%E7%88%BE%E5%B0%BC%E5%B0%BC)" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/apollo-and-daphne" }
+          ]
+        },
+        {
+          title: "《普洛塞尔皮纳被劫》（Ratto di Proserpina）",
+          meta: "1621–1622 年 · 贝尔尼尼（23 岁）· 白色大理石",
+          must: true,
+          img: "assets/art/proserpina.jpg",
+          imgContain: true,
+          keywords: "proserpina pluto 冥王 劫持 大腿 泪珠 r4 sala 4",
+          relations: ["💰金主：博尔盖塞枢机", "🎨作者：贝尔尼尼（年仅 23 岁！）"],
+          finder: "Piano Terra 地面一层 Sala IV（4号厅，皇帝厅）中央偏前，四面彩色大理石柱环绕。",
+          looks: [
+            "【必看奇迹】绕到左侧紧盯冥王右手：五根指头深深陷进少女大腿与腰际的「软肉凹痕」里！",
+            "凑近看少女脸颊：两颗晶莹的大理石泪珠顺着惊恐的眼角滑落，而她正奋力推开冥王额头。",
+            "低头看冥王脚边：地狱三头犬刻耳柏洛斯正朝三个不同方向咆哮，暗示地府之门已开。"
+          ],
+          story: "雕凿这尊高逾两米五的巨作时，贝尔尼尼年仅 23 岁，却已炼成「把顽石当温蜡揉捏」的惊世绝活：你看冥王普路托青筋暴起的五指狠狠扣进春神普洛塞尔皮纳丰腴的大腿与侧腰，大理石表面竟泛起皮肉受压微鼓的细腻光泽，少女绝望推拒冥王额头，脸颊还滚落两颗立体泪珠，完美演绎了古罗马神话里「春神半年入冥界人间凛冬、半年返母身边万物复苏」的四季起源。戏剧性的是，1622 年雕像刚完工，失势的博尔盖塞枢机为讨好新教宗侄子卢多维西枢机，竟咬牙将它作为政治大礼送人；这件珍宝在卢多维西别墅客居近三百年，直到 1908 年才由意大利政府买回重归故里。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%8A%AB%E5%A4%BA%E6%99%AE%E6%B4%9B%E5%A1%9E%E5%B0%94%E7%9A%AE%E7%BA%B3" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/the-rape-of-proserpina" }
+          ]
+        },
+        {
+          title: "《埃涅阿斯、安喀塞斯与阿斯卡尼俄斯》",
+          meta: "1618–1619 年 · 贝尔尼尼（20 岁）· 白色大理石",
+          must: true,
+          img: "assets/art/aeneas_anchise.jpg",
+          imgContain: true,
+          keywords: "aeneas anchise 埃涅阿斯 特洛伊 三代 r6 sala 6",
+          relations: ["💰金主：博尔盖塞枢机", "🎨作者：20 岁贝尔尼尼首件大型群雕"],
+          finder: "Piano Terra 地面一层 Sala VI（6号厅，角斗士厅）正中央。",
+          looks: [
+            "一次看懂「人生三阶段」皮肤质感：老父松弛褶皱、壮年儿子紧绷肌肉、幼童圆润稚嫩。",
+            "看老父怀里捧着的家神像与圣火盘：象征他们逃离燃烧的特洛伊后，将去建立罗马城。",
+            "最佳绕行角度：从左侧面看，老父的枯瘦小腿与儿子的结实手臂交错出极强的重心张力。"
+          ],
+          story: "1618 年，博尔盖塞枢机大胆向刚满 20 岁的贝尔尼尼投下首笔真人尺寸群雕重单，题材取自罗马建国史诗《埃涅阿斯纪》：特洛伊城被木马计攻陷焚毁之夜，王子埃涅阿斯左肩扛起年迈瘫痪的老父安喀塞斯，老父手捧家族护佑神像，脚边幼子阿斯卡尼俄斯紧捧不灭圣火突围远航，三代血脉日后在亚平宁半岛繁衍出罗马城的始祖。因群雕盘旋上升的构图尚带有米开朗基罗晚期矫饰主义印记，过去数百年学者一度怀疑是由其雕塑家父亲彼得罗代笔；直到近代博尔盖塞账册档案曝光，证实 350 斯库多巨款全额付给青年贝尔尼尼，世人才惊叹他二十岁便已能把老、壮、幼三代皮肉质感雕得入木三分。",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Aeneas,_Anchises,_and_Ascanius" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/aeneas-anchises-and-ascanius" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z3",
+      num: "③",
+      name: "1F 卡拉瓦乔真迹区（7–8号厅）",
+      shortName: "7–8号厅 卡拉瓦乔",
+      it: "Sale VII–VIII · 全球最集中的卡拉瓦乔暗黑剧场",
+      floor: "Piano Terra · 地面一层（Sala VIII 西莱诺斯厅）",
+      timeFast: "10分钟",
+      timeFull: "15分钟",
+      keywords: "caravaggio 卡拉瓦乔 大卫 歌利亚 捧果篮男孩 巴克斯 r8 sala 8",
+      origin: "穿过铺满古埃及风壁画的 7 号厅踏入 8 号西莱诺斯厅，你将置身全世界密度最高的「卡拉瓦乔真迹圣殿」——单这一间大厅便挂满 6 幅巴洛克明暗主义鼻祖的绝世原画！这位性情暴烈如烈火的天才摒弃了一切古典柔光美化，首创如聚光灯刺破漆黑地窖般的强烈明暗对比，专请市井少年与风尘贫民直接入画。而博尔盖塞枢机通过 1607 年教廷抄家接收、趁火压价购入及画家晚年馈赠集齐的这六块画布，恰好拼出了卡拉瓦乔从二十出头闯荡罗马到三十八岁命丧逃亡路上的狂飙一生。",
+      arts: [
+        {
+          title: "《提着歌利亚头颅的大卫》",
+          meta: "1609–1610 年 · 卡拉瓦乔 · 布面油画",
+          must: true,
+          img: "assets/art/caravaggio_david.jpg",
+          imgContain: true,
+          keywords: "caravaggio david goliath 卡拉瓦乔 大卫 歌利亚 自画像 求赦",
+          relations: ["💰收画者：博尔盖塞枢机（教宗外甥）", "🎨作者：卡拉瓦乔（歌利亚断头学界公认为其自画像）"],
+          finder: "Piano Terra 地面一层 Sala VIII（8号厅）最醒目主墙。",
+          looks: [
+            "盯紧滴血的巨人头颅：学界公认那正是亡命天涯、满脸沧桑的卡拉瓦乔自己的「自画像」！",
+            "看年轻大卫的眼神：没有丝毫胜利狂喜，反而流露出深沉的怜悯与悲伤。",
+            "找大卫剑身上的神秘缩写「H-AS OS」：拉丁文「谦卑战胜骄傲」，学者推测暗含认罪求赦之意。"
+          ],
+          story: "1606 年 5 月，卡拉瓦乔在罗马街头冲突中刺死拉努乔·托马索尼，遭教宗下达可就地斩首的死刑通缉令，从此亡命那不勒斯、马耳他与西西里。在这幅晚期力作中，被拎在半空滴血的歌利亚断头双目失神、眉骨带疤，自 17 世纪早期文献起便被公认为卡拉瓦乔震撼人心的自画像，而大卫剑身更铭刻拉丁格言缩写「谦卑战胜骄傲」。艺术史学界普遍假说推演：画家极可能是刻意绘出这幅「亲手献上自己首级悔罪」的油画呈送执掌教廷大权的博尔盖塞枢机，乞求教宗保禄五世颁赐特赦。1610 年夏他乘船北返途中，最终在埃尔科莱港（Porto Ercole）猝逝，年仅 38 岁，其确切死因至今仍是学者争讼不休的历史谜团。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8F%90%E7%9D%80%E6%AD%8C%E5%88%A9%E4%BA%9A%E5%A4%B4%E9%A2%85%E7%9A%84%E5%A4%A7%E5%8D%AB" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/david-with-the-head-of-goliath" }
+          ]
+        },
+        {
+          title: "《捧果篮的男孩》（Fanciullo con canestro di frutta）",
+          meta: "1593–1594 年 · 卡拉瓦乔（22 岁）· 布面油画",
+          must: true,
+          img: "assets/art/boy_basket_fruit.jpg",
+          imgContain: true,
+          keywords: "caravaggio boy basket fruit 捧果篮男孩 静物 苹果 虫洞",
+          relations: ["🎨作者：刚来罗马打拼的 22 岁卡拉瓦乔", "💰入藏契机：1607 年教宗查抄阿尔皮诺画室约百作赠予枢机"],
+          finder: "Piano Terra 地面一层 Sala VIII（8号厅）侧墙，紧邻《生病的巴克斯》。",
+          looks: [
+            "把目光锁死在果篮里：烂斑苹果、虫蛀葡萄叶、裂口石榴，打破古典绘画「只画完美果实」的常规。",
+            "看右侧斜射下来的戏剧光束：少年半裸的锁骨与微张嘴唇像被现代聚光灯打亮。",
+            "对比一旁的《提着歌利亚头颅的大卫》：一幅是 22 岁意气风发，一幅是 38 岁穷途末路。"
+          ],
+          story: "约 1593 年，刚从米兰闯荡罗马、年仅 22 岁的卡拉瓦乔身无分文，栖身于罗马红极一时的样式主义名家阿尔皮诺骑士（Cavalier d'Arpino）大画室当助手，每天负责绘制当时被视为末流配角的花卉果蔬。他拉来同乡挚友马里奥·明尼蒂敞开白衫充当模特，不仅用戏剧侧光勾出少年微张双唇的青春气息，更以惊人写实笔触画满虫咬枯叶、带斑苹果与爆裂无花果，凭一己之力开创了意大利独立静物画传统。此画与《生病的巴克斯》一直被旧老板阿尔皮诺留在画室，直至 1607 年教宗保禄五世以非法藏枪与税务罪名查抄其工坊约百幅藏画，并转手赐给外甥希皮奥内·博尔盖塞，才成就了今日 8 号厅的双璧重逢。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8D%A7%E6%9E%9C%E7%AF%AE%E7%9A%84%E7%94%B7%E5%AD%A9" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/boy-with-a-basket-of-fruit" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z4",
+      num: "④",
+      name: "2F 拉斐尔与枢机双胸像（9–14号厅）",
+      shortName: "9–14号厅 拉斐尔",
+      it: "Sale IX–XIV · 文艺复兴黄金构图与双胸像大理石传奇",
+      floor: "Primo Piano · 二楼绘画层（从 8 厅旁旋转楼梯上楼）",
+      timeFast: "10分钟",
+      timeFull: "18分钟",
+      keywords: "raphael 拉斐尔 基督下葬 独角兽 枢机胸像 裂缝 r9 r14 sala 9 sala 14",
+      origin: "顺着窄巧螺旋楼梯登上二楼画廊层（Primo Piano），空间氛围顿时从一楼气势逼人的大理石剧场，切换成私密雅致的文艺复兴与巴洛克名画长卷。这一片区藏着博尔盖塞枢机一生最富戏剧张力的两桩艺坛掌故：9 号厅高悬着 1608 年在枢机授意下自佩鲁贾连夜秘密移走、后经舅舅教宗下诏合法化的拉斐尔转型巨作《基督下葬》；行至 14 号兰弗兰科凉廊，两尊并肩而立的枢机胸像则以一道肉眼可见的前额石裂纹，定格了贝尔尼尼闪电重雕替身的传世佳话。",
+      arts: [
+        {
+          title: "《基督下葬》（Deposizione Borghese）",
+          meta: "1507 年 · 拉斐尔（24 岁）· 木板油画",
+          must: true,
+          img: "assets/art/raphael_deposition.jpg",
+          keywords: "raphael deposition 拉斐尔 基督下葬 佩鲁贾 偷画 r9",
+          relations: ["💰原金主：佩鲁贾贵族母亲阿塔兰塔", "🎭秘移入藏：1608 年受博尔盖塞枢机指使自佩鲁贾夜移"],
+          finder: "Primo Piano 二楼绘画层 Sala IX（9号厅）主墙核心位置。",
+          looks: [
+            "把画一分为二看两组情绪：左侧是抬运遗体的力量感，右侧是昏厥的圣母与搀扶人群。",
+            "看基督垂落的右臂：构图直接致敬了前辈米开朗基罗在圣彼得大教堂的《哀悼基督》。",
+            "留意画面左侧红衣青年脚步：拉斐尔在此完成了从「佛罗伦萨静态优雅」到「罗马戏剧张力」的蜕变。"
+          ],
+          story: "1500 年佩鲁贾统治豪门巴廖尼家族爆发血腥内斗，美少年格里福内当街遇刺惨死在母亲阿塔兰塔怀中；悲恸的母亲重金礼聘年仅 24 岁的拉斐尔绘成这幅祭坛巨作，供奉于当地圣方济各修道院家族礼拜堂，拉斐尔也借此画融汇米开朗基罗的动态张力，半年后便获召进军罗马。百年后希皮奥内·博尔盖塞枢机对此画垂涎欲滴，在他的幕后授意与指使下，修道院修士与行动人员里应外合，于 1608 年 3 月 18 至 19 日深夜将沉重画板秘密拆走缒出佩鲁贾城墙，快马加鞭运抵罗马！佩鲁贾市民震怒抗议、屡次上书索还，不料教宗保禄五世竟颁布专诏将外甥对画作的占有彻底「合法化」，仅命阿尔皮诺骑士画了一幅临摹品打发当地。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9F%BA%E7%9D%A3%E4%B8%8B%E8%91%AC_(%E6%8B%89%E6%96%90%E5%B0%94)" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/the-deposition" }
+          ]
+        },
+        {
+          title: "贝尔尼尼《希皮奥内·博尔盖塞枢机双胸像》",
+          meta: "1632 年 · 贝尔尼尼 · 两尊一模一样的大理石半身像",
+          must: true,
+          img: "assets/art/scipione_bust.jpg",
+          keepInFast: true,
+          keywords: "bernini scipione borghese 枢机 胸像 裂缝 扣子 r14 sala 14",
+          relations: ["💰金主：晚年博尔盖塞枢机", "🎨作者：贝尔尼尼（传记载 15 夜或 3 天重雕第二尊）"],
+          finder: "Primo Piano 二楼绘画层 Sala XIV（14号厅 · 兰弗兰科凉廊 Lanfranco Loggia）中央基座上并排陈列。",
+          looks: [
+            "凑近第一尊额头：一道贯穿前额的暗灰色天然大理石裂缝清晰可见！",
+            "再看紧挨着的第二尊：贝尔尼尼发现石料暗裂后秘密闪电重雕的完美替身（传记有 15 夜与 3 天两说）。",
+            "盯紧胸前披肩第二颗纽扣：故意雕成「没扣好」的歪斜状态，像枢机刚转头准备开口说话！"
+          ],
+          story: "1632 年，34 岁的贝尔尼尼为年近花甲的大恩人博尔盖塞枢机雕凿肖像：微启的嘴角与发福胸前那颗欲脱未脱的歪斜纽扣，首创了巴洛克「抓拍说话瞬间」的活人胸像神韵。谁料最后打磨时，大理石前额内部竟显露出一道横贯眉骨的天然灰黑裂纹——正是眼前首尊胸像额头上清晰可见的那条真裂缝！贝尔尼尼秘不发声，火速寻来新石料闭门复刻出第二尊无瑕替身（关于赶工时长，传记家巴尔迪努奇记载为熬战「15 个夜晚」，贝尔尼尼之子多梅尼科的传记则渲染为神速「3 天」，具体日数已成著名传记佳话）。揭幕时大师先亮出裂纹版试探，见枢机虽难掩失望仍宽厚安慰，随即潇洒掀开绿布献上完美新像，令枢机大喜过望。",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Bust_of_Cardinal_Scipione_Borghese" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/portrait-of-cardinal-scipione-borghese" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z5",
+      num: "⑤",
+      name: "2F 巴洛克与提香特展压轴（15–20号厅）",
+      shortName: "15–20号厅 提香压轴",
+      it: "Sale XV–XX · 威尼斯色彩之王与 20 号厅收官",
+      floor: "Primo Piano · 二楼绘画层（Sala XX 20号厅）",
+      timeFast: "12分钟",
+      timeFull: "18分钟",
+      keywords: "titian 提香 圣爱与俗爱 圣母领报 特展 r20 sala 20 暂未展 避坑",
+      specialBanner: "<strong>✨ 20 号厅限时特展彩蛋：</strong>至 <strong>2027-01-10</strong> 前，Sala XX 展出从<strong>特雷维索主教座堂（Duomo di Treviso）</strong>借展的提香祭坛巨作<strong>《圣母领报》（Annunciazione，约 1520 年）</strong>，与镇馆之宝《圣爱与俗爱》同厅辉映！（展讯核查日：2026-12-23，以现场展签为准）",
+      specialTone: "gold",
+      origin: "穿过二楼西翼 15 至 19 号厅鲁本斯、多梅尼基诺与柯雷乔交相辉映的巴洛克画廊，整趟限时两小时的博尔盖塞之旅将在最后一间 20 号威尼斯画派厅（Sala XX）迎来最绚烂的色彩终章。如果说罗马与佛罗伦萨大师靠严谨素描与解剖塑形统治画坛，威尼斯宗师提香则以层层罩染的饱满油彩与金色光线彻底解放了感官。这里不仅坐镇着曾被欧洲银行巨擘天价求购的《圣爱与俗爱》，更在特展档期内汇聚威尼斯教堂重宝，让你带着满眼流光溢彩从容离场。",
+      arts: [
+        {
+          title: "《圣爱与俗爱》（Amor Sacro e Amor Profano）",
+          meta: "1514 年 · 提香（Tiziano Vecellio）· 布面油画",
+          must: true,
+          img: "assets/art/sacred_profane_love.jpg",
+          keywords: "titian sacred profane love 提香 圣爱与俗爱 维纳斯 结婚礼 r20",
+          relations: ["💰金主：威尼斯名门奥雷利奥（新婚贺礼）", "🎨作者：提香（25 岁成名巅峰）"],
+          finder: "Primo Piano 二楼绘画层最后一间 Sala XX（20号厅）正墙中央。",
+          looks: [
+            "反转常识：别被名字骗了！穿华丽婚纱的是「俗爱（人间婚姻）」，全裸托圣火的才是纯洁无瑕的「圣爱」。",
+            "看中间的小丘比特：正把小手伸进古罗马石棺水池里搅水，把两种爱意调和在一起。",
+            "细看左右背景风景暗喻：左侧上坡城堡配兔子（多子多福），右侧平缓牧场与教堂（宁静永恒）。"
+          ],
+          story: "1514 年，威尼斯共和国十人委员会秘书长尼科洛·奥雷利奥迎娶帕多瓦名门年轻寡妇劳拉·巴加罗托——极具宿命感的是，新娘生父五年前刚因叛国罪被威尼斯执政团处决，这桩政治联姻承载着化解世仇的微妙深意。二十五岁左右的提香受聘绘成这幅横幅婚庆杰作：左侧白缎华服、头戴爱神桃金娘花冠的新娘手按珠宝盆，象征开枝散叶的人间婚姻之爱（俗爱）；右侧不着寸缕、高举长明火炬的女神则化身新柏拉图主义哲学中纯粹永恒的天界真美（圣爱）。1899 年博尔盖塞家族濒临破产时，罗斯柴尔德银行家族曾豪掷 400 万里拉欲单买此画——出价竟超过整座别墅及全部馆藏的评估总值！幸亏意大利政府严禁国宝出境并于 1902 年整体买断全馆，才保住这件无价之宝。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E7%88%B1%E4%B8%8E%E4%BF%97%E7%88%B1" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/sacred-and-profane-love" }
+          ]
+        },
+        {
+          title: "提香特展：《圣母领报》及可能外借/调整作品提示",
+          meta: "展讯动态核查（核查日：2026-12-23）",
+          must: true,
+          img: "assets/art/titian_annunciation.jpg",
+          imgContain: true,
+          keepInFast: true,
+          alert: "⚠️ 找画避坑提醒：馆藏部分作品因特展轮换、修复或外借可能暂离原厅（如贝尔尼尼《真理》、拉斐尔《抱独角兽的女子》、卡拉瓦乔《圣母圣子与圣安妮》或《圣杰罗姆》偶发外借/调整），现场若空位不必反复绕厅寻找！",
+          keywords: "提香 圣母领报 特展 2027 避坑 暂未展 借展 真理 独角兽",
+          relations: ["📅特展展期：至 2027-01-10（Sala XX）", "🔍建议：入场前可快速看大堂借展公告板"],
+          finder: "Sala XX（20号厅）提香专区内，出 20 厅即顺楼梯下回地下室取包离场。",
+          looks: [
+            "特展看点：细看提香《圣母领报》中大天使降临时破云而出的金光笔触，感受晚年威尼斯画派的奔放油彩。",
+            "时间管理：距 2 小时清场铃声前 10 分钟从 20 厅下楼，留足时间逛地下室商店与取寄存包。",
+            "避坑心态：博尔盖塞常年与全球大馆互借名作，若遇某幅画标注 On Loan 实属常态，把时间留给眼前真迹。"
+          ],
+          story: "这幅难得离开原址、自威尼斯近郊特雷维索主教座堂借展而来的祭坛画《圣母领报》（约 1520 年），展现了盛年提香颠覆传统的戏剧导演功力：他大胆打破了文艺复兴「天使居左、圣母居右」的平铺构图，让圣母玛利亚跪立于前景黑白透视方砖最前端骤然侧身，大天使加百列则背沐撕裂阴云的炽烈圣光自景深处飞扑而至；若凑近右侧暗部廊柱，还能逮住出资赞助人马尔基奥尼神父偷偷探头见证神迹的写实肖像！作为全球馆藏密度最高的小型殿堂，博尔盖塞常与欧美顶级大馆互借国宝级名作或轮换养护，现场偶遇某件常设画作标注外借不必焦虑折返，细品当季同堂特展正是行家之乐。",
+          links: [
+            { label: "🏛️ 官网最新展览公告", url: "https://galleriaborghese.beniculturali.it/en/mostre/" }
+          ]
+        }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

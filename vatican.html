@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>圣彼得大教堂 · 梵蒂冈博物馆 · 西斯廷礼拜堂 | 口袋带图导览</title>
+<script>
+(function(){try{var s=localStorage.getItem("italy-color-scheme");if(s==="dark"||s==="light"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <a class="back-hub" href="index.html">← 总目录</a>
+      <div class="brand">⛪ 圣彼得大教堂 · 梵蒂冈博物馆</div>
+      <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换深浅色主题">☀️</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜拉奥孔 / 雅典学院 / 创世纪 / 圣殇 / 西斯廷...">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清除搜索">✕</button>
+    </div>
+    <div class="mode-bar">
+      <button class="seg-btn" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（150分钟）</button>
+      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（240分钟）</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card hero">
+    <h1>圣彼得大教堂 · 梵蒂冈博物馆 · 西斯廷礼拜堂</h1>
+    <p class="hero-sub">Basilica di San Pietro · Musei Vaticani · Cappella Sistina · 文艺复兴巅峰对决现场</p>
+    <div class="rule-banner">
+      <strong>🚫 两处独立入口 + 着装/禁拍铁律：</strong>① <strong>圣彼得大教堂</strong>免费入内但安检队极长，与<strong>梵蒂冈博物馆</strong>入口相距步行约 12–15 分钟，请务必分开规划时间；② 全域<strong>严禁露肩与膝上短裤/短裙</strong>；③ <strong>西斯廷礼拜堂内绝对禁止拍照、录像及亮屏看手机！</strong>
+    </div>
+    <div class="grid-2">
+      <div class="stat-box"><b>🪪 实名核验</b>梵蒂冈博物馆门票严格实名，须带护照原件；预约时段提前 20 分钟到北墙入口</div>
+      <div class="stat-box"><b>🎒 存包与禁带</b>大件背包、长柄伞、三脚架及现场工作人员判定不适宜带入的物品须免费寄存；大教堂与博物馆存包不互通</div>
+      <div class="stat-box"><b>🚪 团体快捷通道</b>西斯廷右下侧直通大教堂的通道仅限官方导游团开放，散客须走双螺旋楼梯出馆</div>
+      <div class="stat-box"><b>📱 西斯廷预习法</b>切记在展区⑤门外走廊先看清本页真迹图，记准 3 个观察点再收起手机进门！</div>
+    </div>
+    <div class="quick-entries">
+      <button class="q-btn primary" onclick="selectZone(0,true)"><span>▶</span><span>直接按展区看展</span></button>
+      <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
+      <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
+    </div>
+  </section>
+
+  <details id="originDetails" style="margin:12px 0;background:var(--surface);box-shadow:var(--shadow);border-radius:var(--radius);">
+    <summary>🏛️ 梵蒂冈怎么建成的 & 两大天才世纪死磕（点开秒变同行导游）</summary>
+    <div class="det-body">
+      <ul class="timeline-list">
+        <li><strong>使徒殉道与千年老教堂（公元 64–326 年）：</strong>耶稣首席门徒圣彼得在罗马尼禄竞技场殉道后葬于一旁的梵蒂冈墓园；公元 4 世纪君士坦丁大帝削平山坡，在圣彼得墓穴正上方筑起第一代老圣彼得大教堂，屹立近一千二百年。</li>
+        <li><strong>1506 奇迹元年：建新堂与开博物馆（1506 年）：</strong>雄才大略的「战神教宗」儒略二世在同一年干了两件改写西方文明的大事——1 月将刚挖出的古雕《拉奥孔》迎入美景宫庭院展示，奠定<strong>梵蒂冈博物馆</strong>基石；4 月果断拆毁危旧老教堂，命布拉曼特奠基重建世界最大圣殿（教廷为筹巨资发行赎罪券，更在日后意外引爆马丁·路德宗教改革）。</li>
+        <li><strong>120 年巨匠接力赛（1506–1667 年）：</strong>圣彼得大教堂历经布拉曼特、拉斐尔、桑加洛接力，71 岁的米开朗基罗临危受命重设恢宏双层大穹顶（逝后由德拉·波尔塔与丰塔纳完工），马代尔诺扩建正立面并于 1626 年祝圣；贝尔尼尼随后耗时数十年铸造殿内十层楼高青铜华盖，并在殿外用 284 根巨柱围合出圣彼得广场。</li>
+        <li><strong>从教宗私藏到国中之国（18 世纪–1929 年）：</strong>18 世纪启蒙浪潮下，教宗克莱门特十四世与庇护六世兴建「庇护-克莱门特馆」向公众开放古典雕塑；1929 年《拉特兰条约》确立世界最小主权国家梵蒂冈城国，绵延逾 7 公里的展廊凝聚了历代教宗五百年的顶级艺术收藏。</li>
+        <li><strong>世界文明坐标意义：</strong>全球唯一能在半天之内串联起「激发文艺复兴的古希腊雕塑母本」「米开朗基罗与拉斐尔一墙之隔同台竞技」与「巴洛克巅峰建筑剧场」的人类艺术终极圣殿。</li>
+      </ul>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-head">💰 教宗儒略二世 × 倔脾气米开朗基罗：火花四溅的君臣拉锯</div>
+          一个是以铁血扩张教宗国版图的暴烈统帅，一个是只认大理石锤凿的孤傲奇才：儒略二世搁置自己的巨型陵墓工程，硬逼 33 岁的米开朗基罗登上 20 米高脚手架仰绘西斯廷天顶四年，多次争吵对峙却逼出了人类绘画史的至高神迹。
+        </div>
+        <div class="char-card">
+          <div class="char-head">⚔️ 米开朗基罗 × 拉斐尔：一墙之隔的巅峰擂台</div>
+          1509–1511 年间，34 岁的米开朗基罗在西斯廷封门孤军苦战，26 岁八面玲珑的拉斐尔就在几十米外的签字厅绘《雅典学院》！拉斐尔目睹西斯廷天顶阶段揭幕大受震撼，特意在《雅典学院》前景台阶下临时凿灰补画了借用米开朗基罗容貌的孤傲哲人赫拉克利特，留下跨越五百年的英雄相惜。
+        </div>
+        <div class="char-card">
+          <div class="char-head">🏛️ 贝尔尼尼：给圣彼得大教堂装上「拥抱世界的双臂」</div>
+          17 世纪巴洛克全才贝尔尼尼侍奉八任教宗，在圣彼得大教堂内外留下不朽印记：殿内以万神殿熔铸青铜立起 29 米螺旋巨型华盖镇住中心气场，殿外以四排弧形多立克柱廊化作教会张开的双臂，将建筑变成了震撼人心的空间戏剧。
+        </div>
+      </div>
+      <div class="ext-links" style="margin-top:10px;">
+        <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E6%A2%B5%E8%92%82%E5%86%88%E5%8D%9A%E7%89%A9%E9%A6%86" target="_blank" rel="noopener noreferrer">📚 梵蒂冈博物馆维基 ↗</a>
+        <a class="ext-btn" href="https://www.museivaticani.va/content/museivaticani/en.html" target="_blank" rel="noopener noreferrer">🏛️ 梵蒂冈博物馆官网 ↗</a>
+      </div>
+    </div>
+  </details>
+
+  <section class="card" id="mapCard">
+    <div style="font-weight:800;font-size:16px;margin-bottom:4px;">🗺️ 圣彼得大教堂 + 梵蒂冈博物馆六区动线图</div>
+    <div class="map-hint">👆 点击图中任意展区，下方立即切换（金框 = 📍当前选择展区｜绿底 = ✓已逛）</div>
+    <div class="svg-box">
+      <svg class="floor-svg" viewBox="0 0 600 300" role="img" aria-label="圣彼得大教堂与梵蒂冈博物馆六区动线图">
+        <defs>
+          <marker id="arrowGoldV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
+          </marker>
+        </defs>
+        <!-- Area 1: Basilica -->
+        <rect x="8" y="8" width="584" height="82" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <text x="20" y="24" font-size="10.5" fill="var(--text-muted)" font-weight="700">独立免费区：圣彼得广场与大教堂（与博物馆入口隔墙步行约 15 分钟）</text>
+        <!-- Area 2: Museums -->
+        <rect x="8" y="102" width="584" height="190" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+        <text x="20" y="118" font-size="10.5" fill="var(--text-muted)" font-weight="700">梵蒂冈博物馆单向长廊（Piano Terra 庭院 → Primo Piano 长廊/拉斐尔 → 西斯廷 → 双螺旋出口）</text>
+
+        <!-- Z1 Basilica -->
+        <rect x="18" y="34" width="66" height="44" rx="10" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="51" y="53" font-size="10.5" font-weight="700" fill="var(--olive)" text-anchor="middle">🟢 教堂</text>
+        <text x="51" y="68" font-size="9" fill="var(--text-muted)" text-anchor="middle">免费安检</text>
+        <path d="M 84 56 L 108 56" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+        <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+          <rect x="112" y="31" width="466" height="50"/>
+          <text x="345" y="53">① 圣彼得广场 · 米开朗基罗《圣殇》· 贝尔尼尼青铜华盖</text>
+          <text class="subt" x="345" y="70">独立片区 · 建议早间或错峰前往（约 45–60 分钟）</text>
+        </g>
+
+        <!-- Museum Entry -->
+        <rect x="18" y="138" width="60" height="50" rx="10" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.5"/>
+        <text x="48" y="159" font-size="10.5" font-weight="700" fill="var(--olive)" text-anchor="middle">🟢 入口</text>
+        <text x="48" y="175" font-size="9" fill="var(--text-muted)" text-anchor="middle">博物馆检票</text>
+
+        <!-- Museum Arrows -->
+        <path d="M 78 163 L 96 163" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+        <path d="M 248 163 L 268 163" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+        <path d="M 424 163 L 444 163" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+        <path d="M 514 198 L 514 212 L 154 212 L 154 220" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+        <path d="M 280 252 L 306 252" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+        <path d="M 480 252 L 502 252" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldV)"/>
+
+        <!-- Z2 -->
+        <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+          <rect x="98" y="130" width="150" height="66"/>
+          <text x="173" y="154">② 松果/八角庭院</text>
+          <text class="subt" x="173" y="170">拉奥孔 · 贝尔维德雷残躯</text>
+          <text class="subt" x="173" y="185">1F · 约 25–35 分钟</text>
+        </g>
+        <!-- Z3 -->
+        <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+          <rect x="270" y="130" width="154" height="66"/>
+          <text x="347" y="154">③ 三大黄金长廊</text>
+          <text class="subt" x="347" y="170">烛台 · 挂毯 · 地图长廊</text>
+          <text class="subt" x="347" y="185">2F · 约 20–30 分钟</text>
+        </g>
+        <!-- Z4 -->
+        <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+          <rect x="446" y="130" width="136" height="66"/>
+          <text x="514" y="154">④ 拉斐尔四室</text>
+          <text class="subt" x="514" y="170">雅典学院 · 签字厅</text>
+          <text class="subt" x="514" y="185">2F · 约 20–35 分钟</text>
+        </g>
+        <!-- Z5 -->
+        <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+          <rect x="24" y="222" width="256" height="60"/>
+          <text x="152" y="246">⑤ 🚪 西斯廷前90秒记忆卡</text>
+          <text class="subt" x="152" y="264">严禁拍照看手机！门外看图背3点</text>
+        </g>
+        <!-- Z6 -->
+        <g class="svg-zone" data-zone="z6" onclick="selectZoneById('z6')">
+          <rect x="308" y="222" width="172" height="60"/>
+          <text x="394" y="246">⑥ 双螺旋楼梯出口</text>
+          <text class="subt" x="394" y="264">俯拍蜗牛旋涡 · 离馆</text>
+        </g>
+        <!-- Exit -->
+        <rect x="506" y="226" width="76" height="52" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
+        <text x="544" y="248" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">🏁 出口</text>
+        <text x="544" y="265" font-size="9" fill="var(--text-muted)" text-anchor="middle">取包/地铁</text>
+      </svg>
+    </div>
+  </section>
+
+  <div id="zoneTabsAnchor" style="scroll-margin-top:148px;"></div>
+  <div class="zone-tabs-wrap" id="zoneTabs"></div>
+  <div id="zonesContainer"></div>
+</main>
+
+<nav class="bottom-nav" aria-label="展区快捷导航">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn" onclick="stepZone(-1)"><span>‹</span><span>上一展区</span></button>
+    <button class="bnav-btn" onclick="toggleMapCard()"><span>🗺️</span><span>动线图</span></button>
+    <button class="bnav-btn" id="bnavDone" onclick="toggleDone()"><span>○</span><span>打卡本区</span></button>
+    <button class="bnav-btn primary" onclick="stepZone(1)"><span>›</span><span>下一展区</span></button>
+  </div>
+</nav>
+
+<script src="assets/guide.js"></script>
+<script>
+initVenueGuide({
+  id: "vatican",
+  shortTitle: "圣彼得与梵蒂冈博物馆",
+  file: "vatican.html",
+  zones: [
+    {
+      id: "z1",
+      num: "①",
+      name: "圣彼得广场与大教堂",
+      shortName: "圣彼得大教堂",
+      it: "Piazza e Basilica di San Pietro · 天主教世界中心",
+      floor: "独立免费安检入口（与博物馆分处城墙两端）",
+      timeFast: "45分钟",
+      timeFull: "65分钟",
+      keywords: "st peter 圣彼得 广场 圣殇 哀悼基督 华盖 贝尔尼尼 米开朗基罗 穹顶",
+      origin: "跨过圣彼得广场地面那条白线便一步踏进了主权独立的梵蒂冈城国，眼前这座室内面积逾两万平方米、可同时容纳六万信众的圣彼得大教堂，是天主教世界的精神中枢与人类耗时 120 年筑成的建筑奇迹。从公元 64 年渔夫使徒彼得倒钉十字架葬身于此，到儒略二世力排众议拆旧建新，布拉曼特、拉斐尔、米开朗基罗与贝尔尼尼等十余位巨匠接力奉献了毕生绝学。进堂前切记先在广场喷泉旁踩一踩贝尔尼尼的透视圆石机关，迈过殿门后立刻右转，直奔 24 岁米开朗基罗惊艳全欧的成名神作《哀悼基督》。",
+      arts: [
+        {
+          title: "圣彼得广场与贝尔尼尼双臂列柱",
+          meta: "1656–1667 年 · 贝尔尼尼 · 284 根多立克巨柱",
+          must: true,
+          img: "assets/art/st_peters_square.jpg",
+          keywords: "square 圣彼得广场 列柱 方尖碑 视觉错觉 贝尔尼尼",
+          relations: ["💰金主：教宗亚历山大七世", "🎨设计师：贝尔尼尼"],
+          finder: "圣彼得大教堂正前方开阔广场，左右两侧半圆列柱廊之间。",
+          looks: [
+            "【必玩彩蛋】找方尖碑与喷泉之间的地面圆石（Centro del Colonnato）：站上去看 4 排巨柱瞬间重叠成 1 排！",
+            "仰望列柱廊顶：140 尊圣人雕像面向广场张开双臂，象征教会拥抱世人。",
+            "看广场中央无字方尖碑：公元 37 年从埃及运来，曾矗立在圣彼得殉道的尼禄竞技场中。"
+          ],
+          story: "1656 年教宗亚历山大七世命 58 岁的贝尔尼尼规划圣彼得广场时，现场留着两大难题：一是前任建筑师马代尔诺加宽的教堂正立面显得矮胖呆板，从近处遮挡了米开朗基罗的大穹顶；二是广场中央早已被立起三百余吨重的古埃及方尖碑。贝尔尼尼挥洒巴洛克空间魔术，用 284 根巨柱排成四列椭圆弧廊，化作「母教会伸出双臂拥抱四海信徒与异见者」；更神的是他将紧接教堂台阶的第二段广场设计为向内收拢的正梯形，借反向透视错觉在视觉上收窄并抬高了教堂立面！当你站上方尖碑与喷泉间的白色圆心石环顾，原本错综复杂的四排石柱会在精密放射轴线上瞬间对齐成单排通透柱廊。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E5%BD%BC%E5%BE%97%E5%B9%BF%E5%9C%BA" }
+          ]
+        },
+        {
+          title: "《哀悼基督 / 圣殇》（Pietà）",
+          meta: "1498–1499 年 · 米开朗基罗（24 岁）· 白色大理石",
+          must: true,
+          img: "assets/art/pieta_michelangelo.jpg",
+          imgContain: true,
+          keywords: "pieta 圣殇 哀悼基督 米开朗基罗 签名 圣彼得",
+          relations: ["💰金主：法国枢机让·德·比莱尔", "🎨作者：24 岁米开朗基罗一生唯一签名作品"],
+          finder: "进入圣彼得大教堂正门后，立刻看向右侧第一座小礼拜堂（防弹玻璃保护内）。",
+          looks: [
+            "找米开朗基罗唯一签名：斜跨圣母胸前的肩带上，刻着拉丁文「佛罗伦萨人米开朗基罗作」。",
+            "看圣母年轻得不可思议的脸庞：比怀中 33 岁的耶稣还年轻，象征神圣纯洁的永恒。",
+            "留意超自然比例：圣母膝盖被厚重衣褶刻意放宽，才能稳稳托住成年男子的沉重身躯。"
+          ],
+          story: "1498 年，法国枢机主教比莱尔向年仅 23 岁、初闯罗马的佛罗伦萨青年米开朗基罗定制这尊葬礼雕塑，中间人更在契约里立下豪言：「这将是当今世上最杰出的大理石之作。」米开朗基罗亲赴卡拉拉矿山选石九个月，巧妙把圣母衣袍雕成宏大稳固的金字塔底座，化解了少女膝头横抱成年男子遗体的解剖比例死结，更以圣母贞洁无瑕的青春容颜超越了凡俗哀嚎。据瓦萨里《名人传》记载的著名掌故，作品展出后大师微服旁听，竟听见一帮伦巴第游客将其盛赞为某位米兰驼背雕塑家之手；傲气冲天的青年当夜提灯潜入教堂，在圣母斜挎胸带上凿下「佛罗伦萨人米开朗基罗·博那罗蒂作」，天亮后悔恨虚荣，立誓余生再不在任何雕塑上签名。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%93%80%E6%82%BC%E5%9F%BA%E7%9D%A3_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" }
+          ]
+        },
+        {
+          title: "圣彼得青铜华盖（Baldacchino）与米开朗基罗穹顶",
+          meta: "1624–1633 年 · 贝尔尼尼 · 高 29 米深色青铜",
+          must: true,
+          img: "assets/art/baldachin_bernini.jpg",
+          imgContain: true,
+          keywords: "baldachin 华盖 青铜 贝尔尼尼 蜜蜂 穹顶 圣彼得墓",
+          relations: ["💰金主：教宗乌尔班八世（巴贝里尼家族）", "🎨作者：贝尔尼尼（与宿敌博罗米尼早期合作）"],
+          finder: "大教堂十字交叉正中央、米开朗基罗巨型穹顶正下方，下方直通圣彼得圣墓。",
+          looks: [
+            "找扭曲螺旋柱上的「小蜜蜂」：蜜蜂是教宗巴贝里尼家族徽章，爬满了整座十层楼高的华盖。",
+            "绕看四根石基座纹章：隐藏着「女人怀孕分娩」的八张微表情连续剧，是罗马最著名八卦雕刻。",
+            "顺着华盖直直仰望：136 米高的米开朗基罗穹顶天光洒下，气势震撼到让人失语。"
+          ],
+          story: "1624 年，刚即位的教宗乌尔班八世把填补大教堂十字中心空旷感的重任交给 25 岁的宠臣贝尔尼尼（当时日后成为他一生死敌的建筑奇才博罗米尼也在团队中协力计算结构）：他们必须在地下圣彼得墓穴与头顶 136 米高的米开朗基罗大穹顶之间，树起一座既雄浑镇场又不遮挡纵深视线的视觉锚点。贝尔尼尼熔建筑与雕塑于一炉，以四根致敬所罗门圣殿的螺旋铜柱托起高达 29 米的流苏帷幔顶盖。为筹集数十吨青铜，教宗不惜下令拆熔古罗马万神殿门廊留存千年的青铜天花梁，引得罗马百姓贴出千古名句痛骂：「蛮族（Barbari）没干的暴行，巴贝里尼家族（Barberini）干绝了！」而柱础大理石盾徽上从痛苦咬牙到婴儿微笑的组雕，更流传着祈愿家族女子顺产的罗马奇闻。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E5%BD%BC%E5%BE%97%E5%8D%8E%E7%9B%96" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z2",
+      num: "②",
+      name: "地面层松果/八角庭院与残躯",
+      shortName: "松果&八角庭院",
+      it: "Cortile della Pigna · Cortile Ottagono · Sala delle Muse",
+      floor: "Piano Terra · 梵蒂冈博物馆地面层（庇护-克莱门特馆）",
+      timeFast: "25分钟",
+      timeFull: "35分钟",
+      keywords: "laocoon 拉奥孔 belvedere torso 残躯 贝尔维德雷 八角庭院 松果 阿波罗",
+      origin: "穿过立着古罗马四米高青铜大松果的开阔草坪，踏入庇护-克莱门特馆的「八角庭院（Cortile Ottagono）」，你就站到了整座梵蒂冈博物馆五百年历史的真正起点！1506 年教宗儒略二世命建筑师布拉曼特在此辟出种满香橙树的露天雕像院，把刚出土的《拉奥孔》与《贝尔维德雷的阿波罗》《残躯》汇聚陈列。在尚未发明现代美术学院的 16 世纪初，这间小院就是米开朗基罗与拉斐尔揣摩人体极限的秘密练功房，直接点燃了罗马盛期文艺复兴的熊熊烈火。",
+      arts: [
+        {
+          title: "《拉奥孔与儿子们》（Gruppo del Laocoonte）",
+          meta: "约公元前 1 世纪 · 古希腊罗德岛三雕塑家 · 白色大理石",
+          must: true,
+          img: "assets/art/laocoon.jpg",
+          imgContain: true,
+          keywords: "laocoon 拉奥孔 海蛇 特洛伊木马 八角庭院",
+          relations: ["🏺出土：1506 年罗马葡萄园（米开朗基罗亲临现场）", "💰收藏：教宗儒略二世"],
+          finder: "进入博物馆后穿过松果庭院，步入庇护-克莱门特馆「八角庭院（Cortile Ottagono）」转角壁龛。",
+          looks: [
+            "盯紧拉奥孔的右臂：它是弯向脑后的！20 世纪初在罗马古玩店奇迹找回原装断臂才换回正确姿势。",
+            "对比三人的死亡阶段：小儿子已垂危、父亲肌肉暴起抗争、大儿子正惊恐回头试图挣脱蛇尾。",
+            "看拉奥孔紧锁的眉头与张开的嘴：把肉体极痛与灵魂不屈凝结到极致，深刻影响了西斯廷画风。"
+          ],
+          story: "1506 年 1 月 14 日，罗马市民在埃斯奎利诺山葡萄园翻土时意外刨开一座古罗马密室，教宗儒略二世闻讯火速派建筑师桑加洛携 30 岁的米开朗基罗赶赴深坑查验。泥土扫开瞬间，桑加洛激动大喊：「这就是古罗马学者老普林尼盛赞安置在提图斯皇宫里、凌驾世间一切绘画与青铜之上的《拉奥孔》！」群雕定格了特洛伊祭司因警告同胞勿收希腊木马，遭神罚巨蛇连同两子绞杀的极痛刹那。出土时父亲右臂缺失，16 世纪修复师无视米开朗基罗「按肩肌发力原臂必向脑后弯折」的断言，强行接上一条高举直臂；谁料整整四百年后的 1905 年，考古学家波拉克竟在罗马石匠旧货铺奇迹淘回原装断臂，1957 年复位后分毫不差向脑后折曲，令世人惊叹米开朗基罗穿越时空的解剖神眼！",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8B%89%E5%A5%A5%E5%AD%94%E4%B8%8E%E5%84%BF%E5%AD%90%E4%BB%AC" },
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-delle-Statue/laocoonte.html" }
+          ]
+        },
+        {
+          title: "《贝尔维德雷的残躯》（Torso del Belvedere）",
+          meta: "公元前 1 世纪 · 雅典阿波罗尼奥斯署名 · 白色大理石",
+          must: true,
+          img: "assets/art/belvedere_torso.jpg",
+          imgContain: true,
+          keywords: "belvedere torso 残躯 肌肉 米开朗基罗 缪斯厅",
+          relations: ["🎨头号粉丝：米开朗基罗（拒绝为它补头和四肢）", "🏛️影响：西斯廷《最后的审判》耶稣原型"],
+          finder: "离开八角庭院进入动物厅后，直抵「缪斯厅（Sala delle Muse）」正中央玻璃旋转台。",
+          looks: [
+            "绕到背后看惊人背阔肌：即便没头没手没腿，躯干强烈扭转产生的爆发力依然震撼全场。",
+            "看他坐着的兽皮：学者推测他可能是正准备自尽的特洛伊英雄大埃阿斯，或大力神赫拉克勒斯。",
+            "记住这道「S 型扭身曲线」：半小时后走进西斯廷礼拜堂，你会在米开朗基罗笔下反复认出它！"
+          ],
+          story: "在完好神像云集的梵蒂冈，为何一尊没头、断臂、连膝盖以下都摔碎的残石能稳坐缪斯厅正中央？因为这块正面石座刻着公元前 1 世纪雅典名匠阿波罗尼奥斯签名的大理石躯干，曾让目空一切的米开朗基罗俯首自称「我是这尊残躯的学生」！英雄跨坐兽皮之上（学界考据多认为是披狮皮的大力神赫拉克勒斯，或受辱后欲伏剑自尽的特洛伊猛将大埃阿斯），仅凭胸腹与背阔肌如拧紧缆绳般的剧烈扭转，便迸发出超越完整四肢的雄浑生命张力。艺史传记相传教宗儒略二世曾请米开朗基罗出手补全残躯的头手，大师断然推辞称其已臻化境、增补一凿皆是破坏；乃至晚年双目几近失明，仍让人搀扶至此，用双手反复摩挲石头上起伏如浪的肌肉线条。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E8%B4%9D%E5%B0%94%E7%BB%B4%E5%BE%B7%E9%9B%B7%E7%9A%84%E6%AE%8B%E8%BA%AF" },
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/sala-delle-muse/torso-del-belvedere.html" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z3",
+      num: "③",
+      name: "上层三大黄金长廊",
+      shortName: "三大长廊",
+      it: "Galleria dei Candelabri · Arazzi · Carte Geografiche",
+      floor: "Primo Piano · 博物馆二楼单向长廊（长逾 300 米）",
+      timeFast: "20分钟",
+      timeFull: "30分钟",
+      keywords: "gallery maps 地图长廊 挂毯长廊 烛台长廊 黄金穹顶",
+      origin: "登临二楼（Primo Piano）后，一条全长逾三百米、笔直通往教宗内宫的单向皇家礼宾大道豁然展开，依次由大理石「烛台长廊」、拉斐尔门徒画稿并送布鲁塞尔混入金银丝织就的「挂毯长廊」，以及全场最金碧辉煌的 120 米「地图长廊」无缝衔接。四百多年前各国使节觐见教宗前，必须徒步穿行这条恢宏长廊——头顶是闪耀夺目的宗教奇迹穹顶，两侧是精细入微的亚平宁全境江山，教宗借此向来访者无声宣示统摄信仰与知识世界的最高威仪。",
+      arts: [
+        {
+          title: "地图长廊（Galleria delle Carte Geografiche）",
+          meta: "1580–1585 年 · 地理学家丹蒂主持绘制 · 全长 120 米",
+          must: true,
+          img: "assets/art/gallery_maps.jpg",
+          keywords: "maps 地图长廊 意大利地图 威尼斯 佛罗伦萨 罗马 天顶",
+          relations: ["💰金主：教宗格里高利十三世（现行公历制定者）", "🧭策划：数学家兼地理学家伊尼亚齐奥·丹蒂"],
+          finder: "穿过挂毯长廊后直行即入，抬头满眼金箔浮雕天顶、两侧共 40 幅巨幅彩色意大利全图。",
+          looks: [
+            "边走边按「靴子地理」找城市：左墙是第勒尼安海侧（罗马/佛罗伦萨），右墙是亚得里亚海侧（威尼斯）。",
+            "看长廊尽头的威尼斯与罗马古地图：连 440 年前威尼斯运河岛屿与圣彼得大教堂的轮廓都精准得吓人！",
+            "别忘了顺手拍一张黄金透视长廊：中段窗边逆光俯拍人群，是梵蒂冈最出片的黄金机位。"
+          ],
+          story: "1580 年，改革并颁行当今世界通用公历「格里高利历」的科学迷教宗格里高利十三世，聘请多明我会天文学家兼测绘大师伊尼亚齐奥·丹蒂，耗时五年将这条 120 米长廊打造成 16 世纪的「全彩 3D 意大利全景导航图」！丹蒂绝妙地将走廊通道本身想象成纵贯意大利靴子的亚平宁山脉脊梁：漫步其中，左手墙面展开第勒尼安海一侧诸邦，右手墙面铺陈亚得里亚海沿岸疆土，40 幅巨型湿壁画把当时尚未统一的意大利城邦与威尼斯、热那亚四大海港尽收教宗眼底。抬头细看满天镀金灰泥拱顶，里面许多看似立体凸出的「白色石膏雕像」，其实是画师用神级明暗法画在平墙上的裸眼 3D 视觉骗局；而在前一段挂毯长廊路过《基督复活》时，记得边走边盯耶稣双眼与膝盖——精密透视织法会让祂全程跟着你的脚步转动！",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%B0%E5%9B%BE%E9%95%BF%E5%BB%8A" },
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/galleria-delle-carte-geografiche.html" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z4",
+      num: "④",
+      name: "拉斐尔四室（Stanze di Raffaello）",
+      shortName: "拉斐尔四室",
+      it: "Stanze di Raffaello · 签字厅（Stanza della Segnatura）",
+      floor: "Primo Piano · 教宗儒略二世私人寓所",
+      timeFast: "20分钟",
+      timeFull: "35分钟",
+      keywords: "raphael 拉斐尔 雅典学院 签字厅 柏拉图 亚里士多德 达芬奇 米开朗基罗",
+      origin: "1507 年脾气火爆的教宗儒略二世极度厌恶政治宿敌、前任博尔吉亚教宗亚历山大六世住过的楼下豪华寓所，赌气搬上二楼四间旧厅办公，并听从同乡建筑师布拉曼特推荐，召来刚满 25 岁的乌尔比诺青年拉斐尔试笔。原本四室云集了佩鲁吉诺、索多玛等一众画坛前辈，谁料拉斐尔在书房「签字厅」一落笔便令教宗惊为天人——儒略二世当即霸气下令停工清场、铲掉部分名宿旧作，将整套教宗私人套房交由这位天才少年总揽，铸就了盛期文艺复兴和谐理性美学的最高丰碑。",
+      arts: [
+        {
+          title: "《雅典学院》（Scuola di Atene）",
+          meta: "1509–1511 年 · 拉斐尔（26 岁）· 湿壁画",
+          must: true,
+          img: "assets/art/school_of_athens.jpg",
+          keywords: "school of athens 雅典学院 拉斐尔 柏拉图 亚里士多德 达芬奇 米开朗基罗 赫拉克利特 第欧根尼 自画像",
+          relations: ["💰金主：教宗儒略二世", "🎨作者：26 岁拉斐尔（将文艺复兴巨匠化入古希腊哲人）"],
+          finder: "顺指示牌进入拉斐尔四室（切勿走错直通西斯廷的捷径楼梯！），第二间「签字厅」正墙。",
+          looks: [
+            "认准正中双雄：左手指天是柏拉图（经典艺史观点认作达·芬奇面容），右手掌心向下是亚里士多德。",
+            "切勿混淆台阶上下两人：前景靠大理石块托腮执笔、穿皮靴的是赫拉克利特（米开朗基罗容貌，拉斐尔临时补画）；中层台阶斜躺敞怀的老者才是犬儒派第欧根尼！",
+            "【必找自画像】看向右侧学者群像（非最右边缘白帽长者，而在其左紧邻处）：戴黑软帽、回眸直视观众的清秀青年正是拉斐尔本人！"
+          ],
+          story: "1509 年，26 岁的拉斐尔在儒略二世私人图书室「签字厅」绘下这幅浓缩人类理性精神的古希腊群星盛会，而仅隔一堵院墙的西斯廷礼拜堂里，34 岁的米开朗基罗正闭门孤战《创世纪》。拉斐尔将当代巨匠巧妙融进哲人五官：拱门正中指天论道的柏拉图，在经典艺术史传统中被广泛认作借用了达·芬奇的长髯睿智容颜；最动人的一笔在前景台阶下方——那个孤身倚靠大理石块托腮疾书、脚蹬牛皮靴的忧郁哲人赫拉克利特，经现代壁画灰泥接缝检测证实原草图并无此人，是拉斐尔目睹西斯廷天顶阶段揭幕大受震撼后，特意凿掉干灰泥临时补画上去致敬米开朗基罗的肖像（现场切勿与后方中层台阶上懒散斜躺的老者第欧根尼认混）！再看右侧学者群像偏右处（最边缘白帽画家索多玛/佩鲁吉诺身旁），那位戴黑软帽、温柔回望你的青年正是拉斐尔自画像。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E9%9B%85%E5%85%B8%E5%AD%A6%E9%99%A2" },
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z5",
+      num: "⑤",
+      name: "🚪 进西斯廷前最后90秒记忆卡",
+      shortName: "🚪西斯廷90秒记忆",
+      it: "Cappella Sistina · 门外看完图 → 收起手机再进门！",
+      floor: "下楼梯进西斯廷礼拜堂前（教宗选举圣地）",
+      timeFast: "20分钟",
+      timeFull: "35分钟",
+      keywords: "sistine 西斯廷 创世纪 创造亚当 最后的审判 米开朗基罗 人皮 禁拍",
+      specialBanner: "<strong>🚨 西斯廷礼拜堂｜进门前记住三处，然后立刻锁屏！</strong><br>① 抬头看天顶（从祭坛墙往入口数第 4 幅）：两根差一点碰到的手指；<br>② 正对祭坛大墙中央：年轻、没有胡须的耶稣；<br>③ 耶稣右下方：圣巴多罗买手里提着的空人皮。<br><strong>堂内严禁拍照与使用手机，请保持安静。</strong>",
+      specialTone: "",
+      origin: "这座严格依照《旧约》所罗门圣殿长宽高比例建造、因教宗西斯笃四世于 15 世纪重修而得名的教廷大礼拜堂，既是全球枢机主教锁门秘密投票选举新教宗、向全世界升起黑白烟信号的权力圣坛，更是米开朗基罗跨越三十三年孤身铸就的人类绘画巅峰。1508 至 1512 年，壮年的他独登高架绘完逾五百平方米天顶《创世纪》；二十四年后饱经沧桑的花甲大师重返故地，又耗时五年在祭坛西墙绘出雷霆万钧的《最后的审判》。踏入大门前请先记熟下方两张真迹看点，进堂后收起手机静心仰望。",
+      arts: [
+        {
+          title: "天顶正中：《创世纪 · 创造亚当》（Creazione di Adamo）",
+          meta: "1508–1512 年 · 米开朗基罗 · 湿壁画（仰头 20 米）",
+          must: true,
+          img: "assets/art/creation_of_adam.jpg",
+          alert: "📵 仅限入堂前阅读，堂内严禁使用手机与拍照！进门走到礼拜堂中轴线抬头，从祭坛墙往入口数第 4 幅即《创造亚当》。",
+          keywords: "creation of adam 创世纪 创造亚当 上帝 脑剖面 天顶",
+          relations: ["💰金主：教宗儒略二世", "🎨作者：米开朗基罗（33–37 岁仰头苦画 4 年）"],
+          finder: "进门后向礼拜堂中轴线多走几步（切忌堵在门口），抬头望向从祭坛墙往入口数第 4 幅天顶画框。",
+          looks: [
+            "找两根指尖的「生命缝隙」：上帝手指蓄满力量前伸，亚当手指慵懒微垂，仿佛正等待通电瞬间。",
+            "细看上帝身后暗红披风轮廓：有研究者认为其外形酷似人类大脑矢状剖面，暗喻赋予智慧。",
+            "看上帝左臂揽着的女子：常被解读为尚未诞生却已在上帝构想中的夏娃。"
+          ],
+          story: "1508 年，毕生自认「我是雕塑家而非画家」的 33 岁米开朗基罗被强势的儒略二世逼上西斯廷天顶工程——他甚至怀疑是宿敌布拉曼特暗中怂恿教宗，想看从未画过巨型湿壁画的自己当众出丑。米开朗基罗索性辞退从佛罗伦萨叫来的帮手，亲自设计架设在窗台高处的阶梯式木脚手架，站立在距地近 20 米高空全程后仰着脖子孤军苦干四年（绝非民间误传的躺着作画）！长期极度后仰令他颈椎劳损、眼眶发花，写诗自嘲「颜料滴滴答答把我的脸涂成了花地板」，连看信都得高举过头顶。在这幅天顶灵魂之作里，他抛弃传统上帝吹气造人的图式，首创毫厘之间即将通电火花迸射的「双指交接」；1990 年美国医师梅什伯格更提出著名跨界假说，指出上帝身后紫红斗篷轮廓酷似人脑矢状解剖面，似暗喻神将理性智慧注入尘土之躯。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%88%9B%E9%80%A0%E4%BA%9A%E5%BD%93" },
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta.html" }
+          ]
+        },
+        {
+          title: "祭坛整面西墙：《最后的审判》（Giudizio Universale）",
+          meta: "1536–1541 年 · 米开朗基罗（61–66 岁）· 湿壁画",
+          must: true,
+          img: "assets/art/last_judgment.jpg",
+          imgContain: true,
+          alert: "📵 仅限入堂前阅读，堂内严禁使用手机与拍照！面对祭坛整面蓝墙，盯住中央无胡须耶稣与右下方圣巴多罗买手里的人皮。",
+          keywords: "last judgment 最后的审判 人皮 自画像 巴多罗买 驴耳 遮羞布",
+          relations: ["💰金主：教宗保禄三世", "⚔️宿敌：礼仪官切塞纳（传统说法画成地狱驴耳判官）"],
+          finder: "西斯廷礼拜堂尽头正对入口的整面祭坛大墙，深邃青金石蓝背景极易辨认。",
+          looks: [
+            "【必找彩蛋①】看耶稣右下方坐云端的圣巴多罗买：他左手拎着一张皱巴巴的空人皮，学界常将其解读为老年米开朗基罗的自画像。",
+            "【必找彩蛋②】看最右下角地狱入口：传统说法称那个长着驴耳朵的冥王，讽刺的是当年批评壁画太裸露的教廷礼仪官。",
+            "看顺时针漩涡构图：左侧善人上升、右侧恶人坠落，画面里不少「遮羞布」是大师去世后由后人补画的。"
+          ],
+          story: "1536 年，61 岁的米开朗基罗重返西斯廷面对整堵祭坛巨墙时，1527 年神圣罗马帝国洗劫罗马的浩劫与宗教分裂已彻底粉碎了文艺复兴早期的明朗自信。大师用昂贵阿富汗青金石磨出深邃苍穹，绘出近四百具无框翻涌的赤裸躯体：中心酷似阿波罗的无须青年基督高举右臂带动生死漩涡，而祂右下方遭剥皮殉道的圣巴多罗买手中提着的那张松弛痛苦的空人皮，自近代起被艺史界广泛认作老年米开朗基罗剖白灵魂的悲怆自画像。据瓦萨里《名人传》记载的传世趣闻，教宗礼仪官比亚焦·达·切塞纳提前窥见半成品后怒斥满墙裸体「丢人现眼，只配画在公共澡堂与酒馆」，大师当即把切塞纳的脸画成右下角地狱里长着蠢驴耳朵、被巨蛇死死咬住下体的冥界判官米诺斯；礼仪官跑去向教宗保禄三世哭诉，教宗莞尔一笑：「倘若画家把你丢进炼狱我尚能救赎，可地狱不在本教宗的管辖权内啊！」",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%9C%80%E5%90%8E%E7%9A%84%E5%AE%A1%E5%88%A4_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/giudizio-universale.html" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z6",
+      num: "⑥",
+      name: "双螺旋楼梯出口",
+      shortName: "双螺旋楼梯",
+      it: "Scala di Momo · 上下永不交错的蜗牛几何奇迹",
+      floor: "离开西斯廷后顺出口长廊直达",
+      timeFast: "10分钟",
+      timeFull: "15分钟",
+      keywords: "bramante staircase momo 双螺旋楼梯 出口 蜗牛 拍照",
+      origin: "散客从西斯廷礼拜堂左后侧常规大门走出后，沿着陈列历代教宗珍礼的幽长图书馆走廊一路向前，在离馆取包前的最后一站，便会与这座刷屏全球建筑摄影榜的「莫莫双螺旋楼梯（Scala di Momo）」撞个满怀。它是 1929 年《拉特兰条约》确立梵蒂冈主权建国后，教宗庇护十一世于 1932 年专为迎接现代公众大潮落成的门户杰作；如今由早年的双向迎宾门厅改为单向散场坡道，趴在顶层圆环护栏边俯拍一张黄金鹦鹉螺漩涡，便是梵蒂冈之旅最完美的谢幕仪式。",
+      arts: [
+        {
+          title: "梵蒂冈双螺旋楼梯（Scala di Momo）",
+          meta: "1932 年 · 朱塞佩·莫莫（Giuseppe Momo）· 青铜扶手与大理石坡道",
+          must: true,
+          img: "assets/art/bramante_staircase.jpg",
+          keywords: "bramante momo 双螺旋 楼梯 俯拍 出口",
+          relations: ["🏛️灵感致敬：1505 年布拉曼特原始螺旋坡道", "🎨设计师：朱塞佩·莫莫"],
+          finder: "跟随绿色「EXIT / USCITA」标牌走到出口前，先在顶层护栏边俯拍再顺坡道下楼。",
+          looks: [
+            "先在最顶层俯拍：玻璃穹顶天光打在青铜扶手上，构成宛如黄金鹦鹉螺的经典漩涡构图。",
+            "观察 DNA 般的双螺旋结构：两条坡道相互缠绕，一条专供上楼、一条专供下楼，人流永不迎面相撞。",
+            "注意脚下缓坡：极矮的宽台阶设计，让走累几个小时的游客能轻松滑步下楼取包离馆。"
+          ],
+          story: "网上十有八九的打卡攻略都会把这座网红漩涡楼梯误标成 16 世纪大师杰作「布拉曼特楼梯」——站在顶层护栏边，你大可给同行伙伴揭开这桩流传最广的美丽误会！真正的 1505 年原版布拉曼特螺旋坡道其实深锁在美景宫非普通开放区，当年儒略二世是为了能骑着骏马或骡车免下鞍直登三楼寝宫，才命布拉曼特用多立克石柱围出一条无台阶的「单螺旋」斜坡。而眼前这座建于 1932 年的摩登杰作，实出自教廷御用建筑师兼工程师朱塞佩·莫莫之手：他借鉴了犹如生命 DNA 链般的「双螺旋（Double Helix）」空间几何，让一上一下两条独立大理石缓坡共享同一圆井盘旋交织却绝不碰头，辅以雕满庇护十一世教宗徽章的华美青铜围栏与穹顶天窗柔光，用几何智慧优雅化解了万人博物馆的人流对冲。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%B8%83%E6%8B%89%E6%9B%BC%E7%89%B9%E6%A5%BC%E6%A2%AF" }
+          ]
+        }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

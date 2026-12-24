@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const s = localStorage.getItem("italy-color-scheme");
+  if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+} catch (e) {}
+</script>
+<title>意大利语点单 &amp; 救命发音卡 · 30句真人原声+中文谐音</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/guide.css">
+<style>
+.phrase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 14px 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 162px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.phrase-card.sos-card { border-top: 3px solid var(--ruby); }
+.phrase-card.hot-card { border-top: 3px solid var(--gold); }
+.phrase-card.flash-target {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft), var(--shadow);
+}
+.p-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.p-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.phrase-card.sos-card .p-num {
+  color: var(--ruby);
+  background: var(--ruby-soft);
+  border-color: color-mix(in srgb, var(--ruby) 40%, transparent);
+}
+.p-cat-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.p-it {
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--text);
+  margin: 2px 0 8px;
+  letter-spacing: -0.01em;
+}
+.p-phonetic {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+  border-radius: 10px;
+  padding: 7px 11px;
+  margin-bottom: 9px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.p-phonetic-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.p-phonetic-text {
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.p-zh {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 7px;
+  line-height: 1.42;
+}
+.p-tip {
+  background: var(--surface-2);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 9px 9px 0;
+  padding: 8px 11px;
+  font-size: 13.8px;
+  color: var(--text-muted);
+  line-height: 1.52;
+  margin-bottom: 11px;
+}
+.p-tip strong { color: var(--text); }
+.phrase-card.sos-card .p-tip { border-left-color: var(--ruby); }
+
+.p-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.p-btn {
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+.p-btn:active { transform: scale(0.975); }
+.p-btn.play-normal {
+  background: var(--gold-soft);
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--border));
+  color: var(--gold);
+}
+.p-btn.play-slow {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.p-btn.show-staff {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  background: var(--blue-soft);
+  border-color: color-mix(in srgb, var(--blue) 48%, var(--border));
+  color: var(--blue);
+}
+.p-btn.is-playing {
+  background: var(--olive-soft) !important;
+  border-color: var(--olive) !important;
+  color: var(--olive) !important;
+}
+
+/* Fullscreen Show-to-Staff Modal (<dialog>) */
+dialog.staff-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  border: none;
+  background: var(--bg);
+  color: var(--text);
+  z-index: 95;
+  overflow-y: auto;
+}
+dialog.staff-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+dialog.staff-dialog::backdrop {
+  background: rgba(12, 10, 8, 0.86);
+}
+.sd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+.sd-hint {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.sd-close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sd-card {
+  max-width: 640px;
+  width: 100%;
+  margin: auto;
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 26px 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.sd-greeting {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+.sd-it {
+  font-size: clamp(1.85rem, 6.8vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--text);
+  margin: 0 0 18px;
+  word-break: break-word;
+}
+.sd-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+.sd-zh {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.sd-phonetic {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.sd-bottom {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sd-audio-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sd-nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 8px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <a class="back-hub" href="index.html">← 总目录</a>
+      <div class="brand">🗣️ 意大利语点单 &amp; 救命发音卡</div>
+      <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换深浅色">☀️</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="phraseSearch" type="search" placeholder="🔍 搜咖啡 / 牛肚包 / 买单 / 退税 / 洗手间...">
+      <button class="search-clear" id="phraseClear" onclick="clearPhraseSearch()" aria-label="清空搜索">✕</button>
+    </div>
+    <div class="zone-tabs-wrap" id="catPills" style="padding:2px 2px 4px;" role="tablist" aria-label="场景分类"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card hero" id="phraseHero">
+    <h1>🗣️ 意大利语点单 &amp; 救命发音卡</h1>
+    <p class="hero-sub">30 句本地真人原声（离线可用）· 接地气中文谐音 · 一键全屏放大指给店员看</p>
+    <div class="rule-banner gold" style="margin-bottom:0;">
+      <strong>💡 现场怎么用最顺手：</strong>先点 <strong>🐢 0.75x 慢速</strong> 照着中文谐音跟读一遍；吧台太吵或店员听不清时，直接点 <strong>📱 全屏出示</strong> 或 <strong>🔊 听真人发音</strong> 递过去秒懂！
+    </div>
+  </section>
+
+  <div id="phraseStatusBanner"></div>
+  <section id="phrasesList" aria-live="polite"></section>
+</main>
+
+<dialog class="staff-dialog" id="staffDialog" aria-labelledby="sdIt">
+  <div class="sd-top">
+    <span class="sd-hint" id="sdBadge">📱 请直接把屏幕出示给店员</span>
+    <button class="sd-close" type="button" onclick="closeStaffModal()" aria-label="关闭全屏卡片">✕</button>
+  </div>
+  <div class="sd-card">
+    <div class="sd-greeting">Per favore · Grazie mille 🇮🇹</div>
+    <div class="sd-it" id="sdIt"></div>
+    <div class="sd-divider"></div>
+    <div class="sd-zh" id="sdZh"></div>
+    <div class="sd-phonetic" id="sdPhonetic"></div>
+  </div>
+  <div class="sd-bottom">
+    <div class="sd-audio-row">
+      <button class="p-btn play-normal" type="button" id="sdBtnNormal" onclick="playModalCurrent(1.0)">🔊 听真人发音</button>
+      <button class="p-btn play-slow" type="button" id="sdBtnSlow" onclick="playModalCurrent(0.75)">🐢 0.75x 慢速跟读</button>
+    </div>
+    <div class="sd-nav-row">
+      <button class="p-btn" type="button" id="sdPrev" onclick="stepModal(-1)">‹ 上一句</button>
+      <button class="p-btn show-staff" style="grid-column:auto;" type="button" onclick="closeStaffModal()">✕ 收起返回列表</button>
+      <button class="p-btn" type="button" id="sdNext" onclick="stepModal(1)">下一句 ›</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/guide.js"></script>
+<script>
+const CATEGORIES = [
+  { id: "all", label: "全部 (30)" },
+  { id: "polite", label: "👋 礼貌万能" },
+  { id: "cafe", label: "☕ 咖啡与冰淇淋" },
+  { id: "dining", label: "🍝 餐厅点菜&分食" },
+  { id: "shopping", label: "🛍️ 退税与问路" },
+  { id: "sos", label: "🆘 防坑与急救" }
+];
+
+const PHRASES = [
+  {
+    id: "p01", num: "01", cat: "polite", catName: "👋 礼貌万能", hot: true,
+    file: "01_buongiorno.m4a",
+    it: "Buongiorno!",
+    phonetic: "波恩·乔尔诺",
+    zh: "早上好 / 你好！（白天至下午4点前通用）",
+    tip: "进任何咖啡馆、买手店、餐厅开口第一句必说！先打招呼再点单，当地店员态度会立刻热情一倍。",
+    keys: "早上好 你好 打招呼 白天 早安"
+  },
+  {
+    id: "p02", num: "02", cat: "polite", catName: "👋 礼貌万能",
+    file: "02_buonasera.m4a",
+    it: "Buonasera!",
+    phonetic: "波娜·塞拉",
+    zh: "晚上好！（下午4点半以后至夜间通用）",
+    tip: "意大利冬天天黑早，下午四五点进餐厅、酒吧或买冰淇淋就可以改口说 Buonasera 啦。",
+    keys: "晚上好 傍晚 晚餐 打招呼"
+  },
+  {
+    id: "p03", num: "03", cat: "polite", catName: "👋 礼貌万能", hot: true,
+    file: "03_grazie.m4a",
+    it: "Grazie mille!",
+    phonetic: "格拉齐耶 · 米勒",
+    zh: "万分感谢 / 多谢！",
+    tip: "注意别念成西班牙语的“格拉西”——意大利语 zie 发“齐耶”两个音，接过咖啡或问完路说这句超地道。",
+    keys: "谢谢 多谢 感谢"
+  },
+  {
+    id: "p04", num: "04", cat: "polite", catName: "👋 礼貌万能",
+    file: "04_mi_scusi.m4a",
+    it: "Mi scusi.",
+    phonetic: "米 · 斯库兹",
+    zh: "打扰一下 / 不好意思（礼貌尊称）",
+    tip: "在餐厅召唤服务员、街头问路开口前必用（切记不要对意大利服务员打响指或大声挥手喊叫）。",
+    keys: "打扰 劳驾 不好意思 对不起 叫服务员"
+  },
+  {
+    id: "p05", num: "05", cat: "polite", catName: "👋 礼貌万能",
+    file: "05_permesso.m4a",
+    it: "Permesso!",
+    phonetic: "佩尔·梅索",
+    zh: "借过一下 / 请让一让！",
+    tip: "地铁准备下车、高铁走廊推箱子、或在许愿池和乌菲兹人群里想挤出去时喊一声，大家都会自动让道。",
+    keys: "借过 让一下 挤地铁 下车"
+  },
+  {
+    id: "p06", num: "06", cat: "polite", catName: "👋 礼貌万能",
+    file: "06_non_capisco.m4a",
+    it: "Non capisco, può parlare più lentamente?",
+    phonetic: "农·卡皮斯口，普奥·帕拉雷·皮乌·伦塔门特？",
+    zh: "我听不懂，您能说慢一点吗？",
+    tip: "遇到语速飞快的检票员或柜台大叔，点一下真人发音或全屏出示，对方会立刻放慢速度配合手势比划。",
+    keys: "听不懂 慢一点 不会意大利语"
+  },
+  {
+    id: "p07", num: "07", cat: "polite", catName: "👋 礼貌万能",
+    file: "07_inglese.m4a",
+    it: "Parla inglese?",
+    phonetic: "帕拉 · 英格莱泽？",
+    zh: "请问您会说英语吗？",
+    tip: "先说一句 Buongiorno + Parla inglese? 比直接开口飙英语礼貌得多，四大城市景区的店员基本都能英语沟通。",
+    keys: "英语 英文 会说英语吗 english"
+  },
+  {
+    id: "p08", num: "08", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
+    file: "08_al_banco.m4a",
+    it: "Prendo al banco, grazie.",
+    phonetic: "普伦多 · 阿尔·班口，格拉齐耶",
+    zh: "我站在吧台喝，谢谢。",
+    tip: "省钱神句！老字号咖啡馆站吧喝（Al banco）浓缩仅 €1.2–€1.8，坐桌（Al tavolo）加收桌位服务费可能贵 3 倍以上！通常先去收银台（Cassa）买单拿小票，再递给吧台师。",
+    keys: "站吧 吧台 站着喝 咖啡 省钱 banco"
+  },
+  {
+    id: "p09", num: "09", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
+    file: "09_un_caffe.m4a",
+    it: "Un caffè, per favore.",
+    phonetic: "乌恩·卡费，佩尔·法沃雷",
+    zh: "请来一杯意式浓缩咖啡（Espresso）。",
+    tip: "在意大利点 Caffè 默认就是一小杯浓缩，两三口喝完超提神；如果想喝美式，要说 Un caffè americano。",
+    keys: "浓缩 咖啡 espresso 美式 点咖啡"
+  },
+  {
+    id: "p10", num: "10", cat: "cafe", catName: "☕ 咖啡与冰淇淋",
+    file: "10_cappuccino.m4a",
+    it: "Un cappuccino e un cornetto, per favore.",
+    phonetic: "乌恩·卡普奇诺 · 埃 · 乌恩·科尔内托，佩尔·法沃雷",
+    zh: "请来一杯卡布奇诺和一个牛角包。",
+    tip: "意大利国民早餐标配！意式牛角包叫 Cornetto（米兰北意也叫 Brioche），有原味、开心果酱或卡仕达内馅可选。",
+    keys: "卡布奇诺 牛角包 可颂 早餐 奶咖"
+  },
+  {
+    id: "p11", num: "11", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
+    file: "11_senza_zucchero.m4a",
+    it: "Senza zucchero, per favore.",
+    phonetic: "森扎 · 祖克罗，佩尔·法沃雷",
+    zh: "请不要放糖（无糖）。",
+    tip: "罗马万神殿旁名店 Sant'Eustachio Il Caffè 点招牌咖啡前必说！他们默认会在浓缩里打入厚厚一层甜糖浆，不爱甜必须提前声明。",
+    keys: "无糖 不要糖 少糖 鹿角咖啡 万神殿咖啡"
+  },
+  {
+    id: "p12", num: "12", cat: "cafe", catName: "☕ 咖啡与冰淇淋",
+    file: "12_granita.m4a",
+    it: "Una granita di caffè con panna, per favore.",
+    phonetic: "乌娜·格拉尼塔 · 迪·卡费 · 孔·潘娜，佩尔·法沃雷",
+    zh: "请来一杯加鲜奶油的咖啡冰沙。",
+    tip: "罗马金杯咖啡（Tazza d'Oro，万神殿旁）封神招牌！上下两层无糖鲜奶油夹着浓郁浓缩咖啡冰沙，一口惊艳。",
+    keys: "金杯咖啡 咖啡冰沙 奶油冰沙 tazza d'oro"
+  },
+  {
+    id: "p13", num: "13", cat: "cafe", catName: "☕ 咖啡与冰淇淋",
+    file: "13_affogato.m4a",
+    it: "Un affogato al caffè, per favore.",
+    phonetic: "乌恩·阿佛加朵 · 阿尔·卡费，佩尔·法沃雷",
+    zh: "请来一份阿芙佳朵（热浓缩浇冰淇淋）。",
+    tip: "佛罗伦萨 Vivoli 等百年冰淇淋名店必打卡！滚烫浓缩咖啡浇在冰凉绵密的蛋奶冰淇淋上，苦甜冷热交融。",
+    keys: "阿芙佳朵 咖啡冰淇淋 vivoli 甜品"
+  },
+  {
+    id: "p14", num: "14", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
+    file: "14_gelato.m4a",
+    it: "Una coppetta piccola, pistacchio e crema, per favore.",
+    phonetic: "乌娜·科佩塔·皮口拉，皮斯塔奇奥 · 埃 · 克雷玛，佩尔·法沃雷",
+    zh: "请来一个小纸杯冰淇淋，要开心果味和蛋奶味。",
+    tip: "Coppetta 是纸杯（不怕化手），Cono 是甜筒；小杯（Piccola）通常就能拼 2 种口味。认准盖着平口铁盖桶、开心果呈暗灰绿色的手工真 Gelato！",
+    keys: "冰淇淋 雪糕 开心果 纸杯 甜筒 gelato"
+  },
+  {
+    id: "p15", num: "15", cat: "dining", catName: "🍝 餐厅点菜&分食",
+    file: "15_tavolo_due.m4a",
+    it: "Un tavolo per due, per favore.",
+    phonetic: "乌恩·塔沃洛 · 佩尔·杜埃，佩尔·法沃雷",
+    zh: "您好，请安排一张两位的桌子。",
+    tip: "进意大利正餐厅记得在门口等服务员领位，不要自己径直入座；3位把 due 换成 tre（特雷），4位换成 quattro（夸特罗）。",
+    keys: "两位 桌子 餐厅入座 订位 几个人"
+  },
+  {
+    id: "p16", num: "16", cat: "dining", catName: "🍝 餐厅点菜&分食",
+    file: "16_acqua_naturale.m4a",
+    it: "Acqua naturale, per favore.",
+    phonetic: "阿夸 · 娜图拉莱，佩尔·法沃雷",
+    zh: "请来一瓶无气矿泉水（普通纯净水）。",
+    tip: "意大利餐厅不流行端免费自来水，入座必问喝无气水（Naturale）还是气泡水（Frizzante），一大瓶 750ml 约 €2–€4。",
+    keys: "水 矿泉水 无气水 纯净水 不带气"
+  },
+  {
+    id: "p17", num: "17", cat: "dining", catName: "🍝 餐厅点菜&分食",
+    file: "17_acqua_frizzante.m4a",
+    it: "Acqua frizzante, per favore.",
+    phonetic: "阿夸 · 弗里赞特，佩尔·法沃雷",
+    zh: "请来一瓶气泡矿泉水。",
+    tip: "吃佛罗伦萨大牛排、罗马培根蛋面（Carbonara）或炸海鲜时配冰镇气泡水超级解腻！部分地区也叫 Acqua gassata。",
+    keys: "气泡水 带气矿泉水 苏打水 有气水"
+  },
+  {
+    id: "p18", num: "18", cat: "dining", catName: "🍝 餐厅点菜&分食", hot: true,
+    file: "18_dividiamo.m4a",
+    it: "Dividiamo questo piatto, grazie.",
+    phonetic: "迪维迪亚莫 · 奎斯托·皮亚托，格拉齐耶",
+    zh: "这道菜我们分着吃，谢谢。",
+    tip: "中国胃防撑救星！不必每人硬点满头盘+主菜，点一份意面加一份大肉菜时说这句，讲究的餐厅还会主动帮你在后厨分装成两盘端上来。",
+    keys: "分食 分着吃 共享 分享 空盘 share"
+  },
+  {
+    id: "p19", num: "19", cat: "dining", catName: "🍝 餐厅点菜&分食", hot: true,
+    file: "19_lampredotto.m4a",
+    it: "Un panino al lampredotto con salsa verde, per favore.",
+    phonetic: "乌恩·帕尼诺 · 阿尔·兰普雷多托 · 孔·萨尔萨·维尔德，佩尔·法沃雷",
+    zh: "请来一个牛肚包，加欧芹绿酱。",
+    tip: "佛罗伦萨中央市场（Da Nerbone）与街头餐车灵魂美食！Salsa verde（欧芹酸豆绿酱）解腻必加；爱吃辣可补一句 e piccante（加辣油）！",
+    keys: "牛肚包 佛罗伦萨 绿酱 中央市场 小吃"
+  },
+  {
+    id: "p20", num: "20", cat: "dining", catName: "🍝 餐厅点菜&分食",
+    file: "20_al_sangue.m4a",
+    it: "Cottura al sangue, per favore.",
+    phonetic: "科图拉 · 阿尔·桑圭，佩尔·法沃雷",
+    zh: "牛排请烤三分熟（正宗外焦里嫩火候）。",
+    tip: "佛罗伦萨 T 骨大牛排（Bistecca alla Fiorentina）专属行话！当地奇亚尼娜牛瘦肉紧实，超过五分熟会变柴，老派主厨只推荐 Al sangue。",
+    keys: "牛排 三分熟 T骨 佛罗伦萨牛排 火候"
+  },
+  {
+    id: "p21", num: "21", cat: "dining", catName: "🍝 餐厅点菜&分食",
+    file: "21_senza_glutine_allergia.m4a",
+    it: "Sono allergico ai frutti di mare e alle noci.",
+    phonetic: "索诺·阿莱尔吉口 · 阿伊·弗鲁蒂·迪·玛雷 · 埃 · 阿莱·诺奇",
+    zh: "我对海鲜（贝壳类）和坚果过敏。",
+    tip: "意大利罗勒青酱（含松子）、开心果意面及海鲜料理极多；女生可把 allergico 尾音读作 allergica，有严重忌口直接「全屏出示」给服务员核对最安全。",
+    keys: "过敏 忌口 海鲜 坚果 花生 无麸质"
+  },
+  {
+    id: "p22", num: "22", cat: "shopping", catName: "🛍️ 退税与问路", hot: true,
+    file: "22_il_conto.m4a",
+    it: "Il conto, per favore.",
+    phonetic: "伊尔 · 孔托，佩尔·法沃雷",
+    zh: "请买单（结账）。",
+    tip: "意大利餐厅默认不催客，你不喊买单服务员绝不会主动递账单；账单上的 Coperto（€2–€4/人）是合法桌布面包餐位费，无需再额外付小费。",
+    keys: "买单 结账 账单 付钱 小费 bill check"
+  },
+  {
+    id: "p23", num: "23", cat: "shopping", catName: "🛍️ 退税与问路",
+    file: "23_carta.m4a",
+    it: "Posso pagare con la carta?",
+    phonetic: "波索 · 帕嘎雷 · 孔·拉·卡尔塔？",
+    zh: "请问可以刷卡（或 Apple Pay）付款吗？",
+    tip: "意大利法律规定商户须支持刷卡，连 1 欧多咖啡都能拍感应卡；刷卡机若弹出币种选择，务必选当地欧元（EUR），别选转本币（DCC 汇率巨亏）！",
+    keys: "刷卡 信用卡 付款 支付 apple pay pos机"
+  },
+  {
+    id: "p24", num: "24", cat: "shopping", catName: "🛍️ 退税与问路", hot: true,
+    file: "24_tax_free.m4a",
+    it: "Posso fare il Tax Free?",
+    phonetic: "波索 · 法雷 · 伊尔 · 塔克斯·弗里？",
+    zh: "请问可以开退税单（Tax Free）吗？",
+    tip: "意大利退税门槛已降至同店单张含税小票满 €70.01（退税率约 11%–15.5%）！付款时出示护照信息开 Global Blue / Planet 电子退税单，离境海关盖章前商品保持全新未拆用。",
+    keys: "退税 免税 购物 机场退税 global blue 70欧"
+  },
+  {
+    id: "p25", num: "25", cat: "shopping", catName: "🛍️ 退税与问路",
+    file: "25_quanto_costa.m4a",
+    it: "Quanto costa questo?",
+    phonetic: "款托 · 科斯塔 · 奎斯托？",
+    zh: "请问这个多少钱？",
+    tip: "逛佛罗伦萨皮具集市、威尼斯纪念品店或按克称重的熟食披萨柜台前，先指着问清价格再让切，避免称完才发现超预算。",
+    keys: "多少钱 价格 问价 购物 砍价"
+  },
+  {
+    id: "p26", num: "26", cat: "shopping", catName: "🛍️ 退税与问路", hot: true,
+    file: "26_bagno.m4a",
+    it: "Dov'è il bagno, per favore?",
+    phonetic: "多维 · 伊尔 · 巴尼奥，佩尔·法沃雷？",
+    zh: "请问洗手间在哪里？",
+    tip: "意大利街头公厕极少（火车站收费公厕约 €1–€1.5）；最地道救急法是进路边咖啡馆花 €1.3 站喝一杯浓缩，顺便免费借用店内洗手间！男厕标 Signori/Uomini，女厕标 Signore/Donne。",
+    keys: "洗手间 厕所 卫生间 WC 尿急"
+  },
+  {
+    id: "p27", num: "27", cat: "shopping", catName: "🛍️ 退税与问路",
+    file: "27_binario.m4a",
+    it: "Scusi, da quale binario parte il treno?",
+    phonetic: "斯库兹，达·夸莱·比纳里奥 · 帕尔特·伊尔·特雷诺？",
+    zh: "打扰一下，这趟火车从哪个站台发车？",
+    tip: "意大利高铁（Frecciarossa / Italo）常在开车前 10–15 分钟才在大屏刷出站台号（Binario）；搭区域慢车（Regionale）若是纸质票，上车前切记在站台打票机打孔校验！",
+    keys: "火车 站台 高铁 检票 binario trenitalia italo"
+  },
+  {
+    id: "p28", num: "28", cat: "shopping", catName: "🛍️ 退税与问路",
+    file: "28_foto.m4a",
+    it: "Può farci una foto, per favore?",
+    phonetic: "普奥 · 法尔奇 · 乌娜·佛托，佩尔·法沃雷？",
+    zh: "能麻烦帮我们拍张照吗？",
+    tip: "防盗铁律：在斗兽场、许愿池、圣马可广场请人拍照时，优先找同样背着相机的家庭游客或情侣互拍，切勿把手机交给主动凑上来的闲散人员。",
+    keys: "拍照 合影 帮拍 照片"
+  },
+  {
+    id: "p29", num: "29", cat: "sos", catName: "🆘 防坑与急救", hot: true,
+    file: "29_no_grazie.m4a",
+    it: "No, grazie! Basta così!",
+    phonetic: "诺，格拉齐耶！巴斯塔 · 科兹！",
+    zh: "不用了，谢谢！够了，到此为止！",
+    tip: "斗兽场外、米兰大教堂广场防坑第一神句！遇到硬往手腕套彩绳、往掌心塞玉米鸽粮或玫瑰花的人，双手插兜严肃大声说 Basta così（够了！）径直走开，绝不接任何“免费”物品。",
+    keys: "防坑 拒绝 不要 手绳 鸽子粮 骗子 走开 basta"
+  },
+  {
+    id: "p30", num: "30", cat: "sos", catName: "🆘 防坑与急救", hot: true,
+    file: "30_aiuto.m4a",
+    it: "Aiuto! Chiami la polizia!",
+    phonetic: "阿尤托！基亚米 · 拉·波利齐亚！",
+    zh: "救命！请帮忙报警叫警察！",
+    tip: "紧急求助保命句！意大利及欧盟统一免费报警/急救总机为 112（宪兵 Carabinieri 112 / 国家警察 113 / 医疗救护 118）；在地铁关门瞬间和扶梯口最需紧护随身包。",
+    keys: "救命 报警 警察 扒手 小偷 急救 SOS 112"
+  }
+];
+
+let currentCat = "all";
+let currentModalIdx = 0;
+let activePlayId = null;
+let activePlayRate = 1.0;
+let playToken = 0;
+const sharedAudio = new Audio();
+sharedAudio.preload = "none";
+
+function escHtml(s) {
+  return (s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normStr(s) {
+  return (s || "")
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function setPlayingIndicator(phraseId, rate) {
+  activePlayId = phraseId;
+  activePlayRate = rate;
+  document.querySelectorAll(".p-btn[data-pid]").forEach((btn) => {
+    const match = btn.getAttribute("data-pid") === phraseId && Number(btn.getAttribute("data-rate")) === rate;
+    btn.classList.toggle("is-playing", match);
+    const isSlow = Number(btn.getAttribute("data-rate")) < 1;
+    if (match) {
+      btn.textContent = isSlow ? "🔊 慢速播音中…" : "🔊 原声播音中…";
+    } else {
+      btn.textContent = isSlow ? "🐢 0.75x 慢速跟读" : "🔊 听真人发音";
+    }
+  });
+  const mNorm = document.getElementById("sdBtnNormal");
+  const mSlow = document.getElementById("sdBtnSlow");
+  const curModalItem = PHRASES[currentModalIdx];
+  if (mNorm && curModalItem) {
+    const hitN = curModalItem.id === phraseId && rate === 1.0;
+    mNorm.classList.toggle("is-playing", hitN);
+    mNorm.textContent = hitN ? "🔊 原声播音中…" : "🔊 听真人发音";
+  }
+  if (mSlow && curModalItem) {
+    const hitS = curModalItem.id === phraseId && rate === 0.75;
+    mSlow.classList.toggle("is-playing", hitS);
+    mSlow.textContent = hitS ? "🔊 慢速播音中…" : "🐢 0.75x 慢速跟读";
+  }
+}
+
+function speakFallback(item, rate, token) {
+  if (!("speechSynthesis" in window)) {
+    setPlayingIndicator(null, 1.0);
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(item.it);
+    u.lang = "it-IT";
+    u.rate = rate < 1 ? 0.72 : 0.96;
+    u.onend = () => { if (token === playToken) setPlayingIndicator(null, 1.0); };
+    u.onerror = () => { if (token === playToken) setPlayingIndicator(null, 1.0); };
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    setPlayingIndicator(null, 1.0);
+  }
+}
+
+function playPhrase(phraseId, rate) {
+  const item = PHRASES.find((p) => p.id === phraseId);
+  if (!item) return;
+
+  // Tapping the currently playing button stops it cleanly
+  if (activePlayId === phraseId && activePlayRate === rate && !sharedAudio.paused) {
+    playToken++;
+    sharedAudio.pause();
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    setPlayingIndicator(null, 1.0);
+    return;
+  }
+
+  const token = ++playToken;
+  try {
+    sharedAudio.pause();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  } catch (e) {}
+
+  setPlayingIndicator(phraseId, rate);
+
+  sharedAudio.src = "assets/audio/" + item.file;
+  sharedAudio.currentTime = 0;
+  if ("preservesPitch" in sharedAudio) sharedAudio.preservesPitch = true;
+  if ("webkitPreservesPitch" in sharedAudio) sharedAudio.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in sharedAudio) sharedAudio.mozPreservesPitch = true;
+  sharedAudio.defaultPlaybackRate = rate;
+  sharedAudio.playbackRate = rate;
+
+  sharedAudio.onloadedmetadata = () => {
+    if (token !== playToken) return;
+    sharedAudio.playbackRate = rate;
+  };
+  sharedAudio.onended = () => {
+    if (token === playToken) setPlayingIndicator(null, 1.0);
+  };
+  sharedAudio.onerror = () => {
+    if (token !== playToken) return;
+    speakFallback(item, rate, token);
+  };
+
+  const p = sharedAudio.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      if (token === playToken) sharedAudio.playbackRate = rate;
+    }).catch((err) => {
+      if (token !== playToken) return;
+      if (err && err.name === "AbortError") return;
+      speakFallback(item, rate, token);
+    });
+  }
+}
+
+function renderCatPills() {
+  const box = document.getElementById("catPills");
+  box.innerHTML = CATEGORIES.map((c) => {
+    const active = c.id === currentCat;
+    return `<button class="zone-tab ${active ? "active" : ""}" type="button" role="tab" aria-selected="${active ? "true" : "false"}" onclick="selectCat('${c.id}')">${escHtml(c.label)}</button>`;
+  }).join("");
+}
+
+function selectCat(catId) {
+  currentCat = catId;
+  renderCatPills();
+  renderPhrases();
+  const activeBtn = document.querySelector("#catPills .zone-tab.active");
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+
+function renderPhrases() {
+  const q = document.getElementById("phraseSearch").value.trim();
+  document.getElementById("phraseClear").classList.toggle("show", q.length > 0);
+  const hero = document.getElementById("phraseHero");
+  const banner = document.getElementById("phraseStatusBanner");
+  const list = document.getElementById("phrasesList");
+
+  const nq = normStr(q);
+  const filtered = PHRASES.filter((p) => {
+    if (!nq && currentCat !== "all" && p.cat !== currentCat) return false;
+    if (!nq) return true;
+    const hay = normStr(p.num + " " + p.it + " " + p.phonetic + " " + p.zh + " " + p.tip + " " + p.catName + " " + p.keys);
+    return hay.includes(nq);
+  });
+
+  if (hero) hero.style.display = q ? "none" : "block";
+
+  if (q) {
+    banner.innerHTML = `<div class="search-banner"><span>🔍 全库找到 <strong>${filtered.length}</strong> 句匹配「${escHtml(q)}」</span><button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;" type="button" onclick="clearPhraseSearch()">清空搜索</button></div>`;
+  } else {
+    banner.innerHTML = "";
+  }
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-box">未找到对应短语，试试搜「咖啡」「牛肚包」「买单」「退税」「洗手间」或「防坑」。</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((p) => {
+    const toneClass = p.cat === "sos" ? "sos-card" : (p.hot ? "hot-card" : "");
+    const isNormPlaying = activePlayId === p.id && activePlayRate === 1.0;
+    const isSlowPlaying = activePlayId === p.id && activePlayRate === 0.75;
+    return `
+      <article class="phrase-card ${toneClass}" id="${p.id}">
+        <div class="p-top">
+          <span class="p-num">#${p.num}${p.hot ? " · 高频必用" : ""}</span>
+          <span class="p-cat-tag">${escHtml(p.catName)}</span>
+        </div>
+        <div class="p-it" lang="it">${escHtml(p.it)}</div>
+        <div class="p-phonetic">
+          <span class="p-phonetic-label">🗣️ 中文谐音</span>
+          <span class="p-phonetic-text">${escHtml(p.phonetic)}</span>
+        </div>
+        <div class="p-zh">${escHtml(p.zh)}</div>
+        <div class="p-tip"><strong>💡 场景贴士：</strong>${escHtml(p.tip)}</div>
+        <div class="p-actions">
+          <button class="p-btn play-normal ${isNormPlaying ? "is-playing" : ""}" type="button" data-pid="${p.id}" data-rate="1" onclick="playPhrase('${p.id}', 1.0)">${isNormPlaying ? "🔊 原声播音中…" : "🔊 听真人发音"}</button>
+          <button class="p-btn play-slow ${isSlowPlaying ? "is-playing" : ""}" type="button" data-pid="${p.id}" data-rate="0.75" onclick="playPhrase('${p.id}', 0.75)">${isSlowPlaying ? "🔊 慢速播音中…" : "🐢 0.75x 慢速跟读"}</button>
+          <button class="p-btn show-staff" type="button" onclick="openStaffModal('${p.id}')">📱 全屏放大出示给店员看</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function clearPhraseSearch() {
+  document.getElementById("phraseSearch").value = "";
+  renderPhrases();
+}
+
+/* Fullscreen Show-to-Staff Dialog */
+let modalHistoryPushed = false;
+function syncModalContent() {
+  const item = PHRASES[currentModalIdx];
+  if (!item) return;
+  document.getElementById("sdBadge").textContent = `#${item.num} · 📱 请直接把屏幕出示给店员`;
+  document.getElementById("sdIt").textContent = item.it;
+  document.getElementById("sdZh").textContent = item.zh;
+  document.getElementById("sdPhonetic").textContent = "🗣️ 中文谐音：" + item.phonetic;
+  document.getElementById("sdPrev").disabled = currentModalIdx <= 0;
+  document.getElementById("sdNext").disabled = currentModalIdx >= PHRASES.length - 1;
+  setPlayingIndicator(activePlayId, activePlayRate);
+}
+
+function openStaffModal(phraseId) {
+  const idx = PHRASES.findIndex((p) => p.id === phraseId);
+  currentModalIdx = idx >= 0 ? idx : 0;
+  syncModalContent();
+  const dlg = document.getElementById("staffDialog");
+  if (!dlg.open) {
+    if (typeof dlg.showModal === "function") {
+      dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+    try {
+      history.pushState({ _italyPhraseModal: true }, "");
+      modalHistoryPushed = true;
+    } catch (e) {}
+  }
+}
+
+function closeStaffModalDom() {
+  const dlg = document.getElementById("staffDialog");
+  if (dlg && dlg.open) {
+    if (typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+  }
+  modalHistoryPushed = false;
+}
+
+function closeStaffModal() {
+  if (modalHistoryPushed && history.state && history.state._italyPhraseModal) {
+    history.back();
+  } else {
+    closeStaffModalDom();
+  }
+}
+
+function stepModal(delta) {
+  const next = currentModalIdx + delta;
+  if (next < 0 || next >= PHRASES.length) return;
+  currentModalIdx = next;
+  syncModalContent();
+}
+
+function playModalCurrent(rate) {
+  const item = PHRASES[currentModalIdx];
+  if (item) playPhrase(item.id, rate);
+}
+
+document.getElementById("staffDialog").addEventListener("click", (ev) => {
+  if (ev.target.id === "staffDialog") closeStaffModal();
+});
+document.getElementById("staffDialog").addEventListener("cancel", (ev) => {
+  ev.preventDefault();
+  closeStaffModal();
+});
+window.addEventListener("popstate", () => {
+  const dlg = document.getElementById("staffDialog");
+  if (dlg && dlg.open) closeStaffModalDom();
+});
+
+document.getElementById("phraseSearch").addEventListener("input", renderPhrases);
+
+// Record in last-venue resume slot & handle deep links (#p01..#p30 or #search=...)
+(function initPage() {
+  try {
+    const ns = window.ITALY_GUIDE_NS || "";
+    localStorage.setItem(ns + "last-venue", JSON.stringify({
+      id: "phrases",
+      title: "🗣️ 意大利语点单 & 救命发音卡（30句原声）",
+      href: "phrases.html"
+    }));
+  } catch (e) {}
+
+  const hash = decodeURIComponent(location.hash || "");
+  if (hash.startsWith("#search=")) {
+    document.getElementById("phraseSearch").value = hash.slice(8);
+  }
+  renderCatPills();
+  renderPhrases();
+
+  if (/^#p\d{2}$/.test(hash)) {
+    setTimeout(() => {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("flash-target");
+        setTimeout(() => target.classList.remove("flash-target"), 2400);
+      }
+    }, 80);
+  }
+})();
+</script>
+</body>
+</html>

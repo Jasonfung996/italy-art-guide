@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>米兰：大教堂登顶 · 圣贝纳迪诺骸骨室 · 达芬奇《最后的晚餐》 | 口袋带图导览</title>
+  <script>
+    try {
+      var s = localStorage.getItem("italy-color-scheme");
+      if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <a class="back-hub" href="index.html">← 总目录</a>
+        <span class="brand">米兰 · 大教堂与最后的晚餐</span>
+        <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换明暗主题">🌙</button>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜展区 / 屋顶露台 / 剥皮圣人 / 骸骨室 / 12门徒...">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清空搜索">✕</button>
+      </div>
+      <div class="mode-bar">
+        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（三地约 2.5h）</button>
+        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（三地约 3.5h）</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <h1>米兰大教堂 · 骸骨室 · 达芬奇《最后的晚餐》</h1>
+      <p class="hero-sub">Duomo di Milano · San Bernardino alle Ossa · Cenacolo Vinciano · 三处独立空间一站串讲</p>
+
+      <div class="rule-banner">
+        <strong>📍 三处独立空间提醒：</strong>本攻略分 <strong>①② 米兰大教堂（屋顶+主殿）</strong>、<strong>③ 二世长廊 &amp; 圣贝纳迪诺骸骨室（距大教堂步行约 5 分钟，周日骸骨室关闭！）</strong>、<strong>④ 感恩圣母堂《最后的晚餐》（距大教堂约 1.8 公里，地铁 M1 至 Conciliazione/Cadorna 或电车 16 路约 15 分钟）</strong>，请预留充足换场时间。
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-box">
+          <b>🎫 最后的晚餐提前 30 分钟换票</b>
+          须提前 30 分钟到主入口左侧 <code>Via Fratelli Ruffini</code> 售票处出示电子票或纸票及有效身份证件（护照）核验存包，并提前 15 分钟到博物馆入口候场。
+        </div>
+        <div class="stat-box">
+          <b>⏱️ 15 分钟限时观画</b>
+          每批仅放行约 30–35 人、恒温恒湿气闸门进出，全场仅 15 分钟；可无闪光灯拍照，禁录像与自拍杆。
+        </div>
+        <div class="stat-box">
+          <b>🦴 骸骨室周日关闭</b>
+          圣贝纳迪诺骸骨室免费入内，但<strong>周日不开放</strong>（周一至周五 8:00–18:00，周六 9:30–18:00，以现场为准）。
+        </div>
+        <div class="stat-box">
+          <b>⛪ 大教堂安检与着装</b>
+          进主殿须遮肩遮膝；禁带大件行李、玻璃瓶与刀具；普通电梯在北侧外墙（North Lift），Fast-Track 快速电梯在南侧外墙（South Lift），以票面与现场围挡为准。
+        </div>
+      </div>
+
+      <div class="quick-entries">
+        <button class="q-btn primary" onclick="selectZone(0, true)"><span>▶</span><span>直接按展区看展</span></button>
+        <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
+        <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="originDetails">
+        <summary>🏛️ 三座地标怎么来的？3句前世今生 &amp; 人物江湖</summary>
+        <div class="det-body">
+          <ul class="timeline-list">
+            <li><strong>1386–1965 · 盖了近六百年的大理石森林：</strong>米兰公爵维斯孔蒂下令用坎多利亚粉白大理石兴建大教堂，历经哥特、文艺复兴、拿破仑催工加冕直到 1965 年才装完最后一扇青铜门，意大利俗语用“建大教堂（Fabbrica del Duomo）”形容永远干不完的大工程。</li>
+            <li><strong>1495–1498 · 食堂墙上的实验性神作：</strong>米兰公爵卢多维科·斯福尔扎（人称“摩尔人”）把感恩圣母堂当作家族陵墓，命御用全才达·芬奇在修道院食堂北墙画下《最后的晚餐》——达·芬奇弃用传统湿壁画改试蛋彩油画干墙技法，成就史上最细腻表情，却也导致颜料早早剥落。</li>
+            <li><strong>1210 / 1865 · 骸骨巴洛克与现代玻璃穹顶：</strong>大教堂东侧的圣贝纳迪诺礼拜堂因旧墓地满员，13 世纪起把人骨整齐砌成洛可可几何墙面；而北侧的埃马努埃莱二世长廊建于意大利统一后，成为欧洲最华丽的“米兰客厅”。</li>
+          </ul>
+
+          <div class="char-grid">
+            <div class="char-card">
+              <div class="char-head">💰 顶级金主：米兰公爵卢多维科·斯福尔扎</div>
+              外号“摩尔人”，慧眼识珠把 30 岁的达·芬奇留在米兰 17 年，不仅让他画《最后的晚餐》，还请他设计宫廷舞台机关、运河水闸与攻城战车，亲手把米兰推上文艺复兴北方巅峰。
+            </div>
+            <div class="char-card">
+              <div class="char-head">🎨 拖延症天才：达·芬奇 vs 修道院院长</div>
+              达·芬奇画《最后的晚餐》经常一整天站在脚手架前发呆不动笔，院长向公爵告状。达·芬奇气定神闲回复：“我正在找犹大那张奸诈的脸，如果实在找不到，拿院长阁下的脸凑合也行！”院长从此再不敢催稿。
+            </div>
+            <div class="char-card">
+              <div class="char-head">⚔️ 战火奇迹：1943 年二战轰炸与沙袋墙</div>
+              1943 年盟军空袭炸塌了感恩圣母堂食堂的屋顶与东墙，唯独被修道士提前用木架与厚沙袋死死护住的《最后的晚餐》北墙奇迹般屹立不倒，今天你看到的每一寸颜料都是死里逃生的国宝。
+            </div>
+          </div>
+
+          <div class="ext-links" style="margin-top:10px;">
+            <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E7%B1%B3%E5%85%B0%E4%B8%BB%E6%95%99%E5%BA%A7%E5%A0%82" target="_blank" rel="noopener noreferrer">📚 维基：米兰大教堂 ↗</a>
+            <a class="ext-btn" href="https://zh.wikipedia.org/wiki/%E6%9C%80%E5%90%8E%E7%9A%84%E6%99%9A%E9%A4%90_(%E8%BE%BE%C2%B7%E8%8A%AC%E5%A5%87)" target="_blank" rel="noopener noreferrer">📚 维基：最后的晚餐 ↗</a>
+            <a class="ext-btn" href="https://www.duomomilano.it/en/" target="_blank" rel="noopener noreferrer">🏛️ 米兰大教堂官网 ↗</a>
+            <a class="ext-btn" href="https://cenacolovinciano.org/en/" target="_blank" rel="noopener noreferrer">🏛️ 最后的晚餐官网 ↗</a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="mapCard">
+      <div class="map-hint">🗺️ 米兰三地联动路线图：点任意圆角展区块直接切换（大教堂 / 长廊与骸骨室 / 最后的晚餐）</div>
+      <div class="svg-box">
+        <svg class="floor-svg" viewBox="0 0 360 286" role="img" aria-label="米兰大教堂、骸骨室与最后的晚餐三地动线图">
+          <defs>
+            <marker id="arrowMilan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
+            </marker>
+          </defs>
+
+          <!-- Space 1: Duomo -->
+          <rect x="8" y="8" width="344" height="92" rx="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+          <text x="20" y="25" fill="var(--gold)" font-size="10.5" font-weight="700">空间 A · 米兰大教堂（Piazza del Duomo）</text>
+
+          <circle cx="28" cy="64" r="6.5" fill="var(--olive)"/>
+          <text x="28" y="82" fill="var(--olive)" font-size="8.8" font-weight="700" text-anchor="middle">外侧登顶</text>
+          <path d="M 36 64 L 52 64" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowMilan)"/>
+
+          <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+            <rect x="56" y="38" width="132" height="50" rx="9"/>
+            <text x="122" y="58">① 屋顶露台尖塔森林</text>
+            <text x="122" y="73" class="subt">135座尖塔 · 金圣母像</text>
+          </g>
+
+          <path d="M 190 64 L 208 64" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowMilan)"/>
+
+          <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+            <rect x="212" y="38" width="130" height="50" rx="9"/>
+            <text x="277" y="58">② 大教堂内部奇观</text>
+            <text x="277" y="73" class="subt">圣巴托罗缪 · 彩窗子午线</text>
+          </g>
+
+          <!-- Walk 5 min -->
+          <path d="M 180 102 L 180 124" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMilan)"/>
+          <rect x="92" y="103" width="176" height="17" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1"/>
+          <text x="180" y="114.5" fill="var(--blue)" font-size="9.2" font-weight="700" text-anchor="middle">🚶 广场周边步行约 5 分钟</text>
+
+          <!-- Space 2: Galleria & San Bernardino -->
+          <rect x="8" y="126" width="344" height="66" rx="12" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+          <text x="20" y="142" fill="var(--blue)" font-size="10.2" font-weight="700">空间 B · 周边双奇景（注意：骸骨室周日关闭！）</text>
+
+          <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+            <rect x="22" y="149" width="316" height="36" rx="9"/>
+            <text x="180" y="165">③ 埃马努埃莱二世长廊 &amp; 圣贝纳迪诺骸骨室</text>
+            <text x="180" y="178" class="subt">金牛马赛克转圈 · 巴洛克人骨墙礼拜堂</text>
+          </g>
+
+          <!-- Metro / Tram 15 min -->
+          <path d="M 180 194 L 180 216" stroke="var(--ruby)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMilan)"/>
+          <rect x="64" y="195" width="232" height="17" rx="8" fill="var(--surface)" stroke="var(--ruby)" stroke-width="1"/>
+          <text x="180" y="206.5" fill="var(--ruby)" font-size="9.2" font-weight="700" text-anchor="middle">🚇 地铁 M1 / 电车 16 路约 15 分钟（提前30分到！）</text>
+
+          <!-- Space 3: Last Supper -->
+          <rect x="8" y="218" width="344" height="62" rx="12" fill="none" stroke="var(--ruby)" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.8"/>
+          <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+            <rect x="22" y="226" width="316" height="46" rx="9"/>
+            <text x="180" y="246">④ 感恩圣母堂 · 达芬奇《最后的晚餐》</text>
+            <text x="180" y="261" class="subt">Via Ruffini 换票存包 · 15分钟限时 · 含12门徒SVG图 · 🏁</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div id="zoneTabsAnchor" style="scroll-margin-top:155px;"></div>
+    <div class="zone-tabs-wrap" id="zoneTabs"></div>
+    <div id="zonesContainer"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn" onclick="stepZone(-1)"><span>‹</span><span>上一展区</span></button>
+      <button class="bnav-btn" onclick="toggleMapCard()"><span>🗺️</span><span>动线图</span></button>
+      <button class="bnav-btn" id="bnavDone" onclick="toggleDone()"><span>○</span><span>打卡本区</span></button>
+      <button class="bnav-btn primary" onclick="stepZone(1)"><span>›</span><span>下一展区</span></button>
+    </div>
+  </nav>
+
+  <script src="assets/guide.js"></script>
+  <script>
+    initVenueGuide({
+      id: "milan",
+      file: "milan.html",
+      shortTitle: "米兰大教堂与最后的晚餐",
+      zones: [
+        {
+          id: "z1",
+          num: "①",
+          name: "【空间A】米兰大教堂屋顶露台（尖塔森林）",
+          shortName: "①大教堂登顶",
+          it: "Terrazze del Duomo di Milano",
+          floor: "米兰大教堂 · 屋顶下层步道 + 中央脊背露台",
+          timeFast: "35 分钟",
+          timeFull: "50 分钟",
+          keywords: "米兰大教堂 Duomo 登顶 屋顶 露台 尖塔 飞扶壁 圣母像 电梯",
+          specialBanner: "<strong>🛗 登顶动线贴士：</strong>普通电梯从教堂<strong>北侧外墙（North Lift）</strong>、Fast-Track 从<strong>南侧外墙（South Lift）</strong>进入（以票面为准）；上到侧翼飞扶壁步道后，再爬约 70 级宽石阶登最高中央脊背露台。持含主殿的联票可按现场通道下行参观教堂内部（纯屋顶单票不含主殿）。",
+          specialTone: "gold",
+          origin: "这是全世界极少数允许游客直接踩在哥特式大理石屋顶上散步的主教座堂：135 座大理石尖塔、3400 尊雕像与密密麻麻的滴水兽，让屋顶比地面还华丽十倍。",
+          arts: [
+            {
+              must: true,
+              title: "大理石尖塔森林 & 108.5米镀金圣母像（Madonnina）",
+              meta: "Terrazze & La Madonnina · 1386–1965 · 坎多利亚粉白大理石",
+              keywords: "尖塔 飞扶壁 金圣母像 Madonnina 拳击手 坎多利亚大理石",
+              img: "assets/art/milan_duomo.jpg",
+              relations: ["💰 发起人：米兰公爵维斯孔蒂", "👑 催工者：拿破仑（1805在此加冕）"],
+              finder: "乘电梯或爬楼登上第一层露台沿侧翼前行，再登中央屋脊抬头仰望最高主塔尖。",
+              looks: [
+                "穿行在 135 座火焰哥特式尖塔之间：近看每根飞扶壁都雕满蕾丝般镂空石花与圣人像。",
+                "抬头锁定 108.5 米主塔尖的镀金圣母像：米兰传统曾规定全城建筑不许高于她。",
+                "彩蛋寻找：在尖塔与雕像群中藏着 20 世纪新增的拳击手、网球拍与墨索里尼时期现代雕塑。"
+              ],
+              story: "1386 年米兰霸主吉安·加莱亚佐·维斯孔蒂为向阿尔卑斯山以北的王室炫耀国力，特批免税开采马焦雷湖畔珍稀的坎多利亚粉白大理石，开挖运河船队日夜运石进城（年轻时的达·芬奇都曾帮米兰改良过运石水闸！）。然而历代法、德、意总建筑师天天为结构吵翻天，导致工期一拖五百年，连米兰方言都把永远干不完的烂尾活戏称为「大教堂工程（Fabbrica del Duomo）」。直到 1805 年拿破仑宣布要在殿内加冕为「意大利国王」，霸气下令法国国库垫资限时完工正立面（工匠还偷偷在屋顶尖塔雕了一尊拿破仑像拍马屁！），而最后一扇青铜大门直到 1965 年才正式落成。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E7%B1%B3%E5%85%B0%E4%B8%BB%E6%95%99%E5%BA%A7%E5%A0%82" },
+                { label: "🏛️ 官网露台页", url: "https://www.duomomilano.it/en/discover/the-terraces/" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z2",
+          num: "②",
+          name: "【空间A】米兰大教堂内部奇观与《剥皮圣巴托罗缪》",
+          shortName: "②大教堂主殿",
+          it: "Interno del Duomo · San Bartolomeo Scorticato",
+          floor: "米兰大教堂 · 地面主殿层",
+          timeFast: "25 分钟",
+          timeFull: "40 分钟",
+          keywords: "圣巴托罗缪 剥皮 St Bartholomew 彩绘玻璃窗 太阳子午线 圣钉 大教堂内部",
+          origin: "从屋顶下到主殿内部，52 根高达 24 米的巨型石柱象征一年 52 周，阳光穿透欧洲最大的三扇哥特式彩绘玻璃窗，瞬间把喧嚣广场隔绝成幽暗庄严的石林圣殿。",
+          arts: [
+            {
+              must: true,
+              title: "马尔科·达格拉泰《被剥皮的圣巴托罗缪》",
+              meta: "San Bartolomeo Scorticato · Marco d'Agrate · 1562 · 大理石 · 祭坛右侧",
+              keywords: "圣巴托罗缪 剥皮 解剖 人皮 披肩 达格拉泰",
+              img: "assets/art/st_bartholomew.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：马尔科·达格拉泰", "✍️ 底座宣言：“不是菲狄亚斯雕的，是马尔科雕的！”"],
+              finder: "走到主祭坛右侧耳堂（右手边转角），一座披着长袍的白色雕像——走近细看才发现那根本不是披肩！",
+              looks: [
+                "第一眼以为披着风衣，凑近倒吸冷气：披在肩上垂到脚踝的竟然是他自己整张被剥下的人皮！",
+                "顺着腰际往下看：人皮的脸、双手与双脚软塌塌垂在身后，甚至能看清空洞眼窝。",
+                "全身暴露在外的每一束肌腱与静脉纤毫毕现，堪比 16 世纪最硬核的大理石解剖图谱。"
+              ],
+              story: "初看以为这是一位披着厚重古典长袍沉思的圣徒，走近两步看清细节的人无不倒吸一口凉气：圣巴托罗缪（耶稣十二门徒之一，传教时惨遭活剥人皮殉道）肩上搭着、绕过臂弯一直垂到脚踝的根本不是布料，而是他自己整张连着空洞五官、手掌与脚皮的真实人皮！1562 年文艺复兴晚期雕塑家马尔科·达格拉泰为展现登峰造极的人体解剖学功底，把剥皮后暴露在外的每一束胸锁乳突肌、肌腱、肋骨与凸起静脉凿得纤毫毕现。他对自己的杰作得意到了极点，生怕后人误以为是出土的古希腊神作，干脆在底座高调刻下拉丁铭文：「别认错了，这不是古希腊雕塑之神菲狄亚斯雕的，是我马尔科·达格拉泰雕的！」",
+              links: [
+                { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Saint_Bartholomew_Flayed" }
+              ]
+            },
+            {
+              must: false,
+              keepInFast: true,
+              title: "地面黄铜太阳子午线 & 祭坛上方“红灯圣钉”",
+              meta: "Meridiana Solare (1786) & Santo Chiodo（耶稣受难圣钉）",
+              keywords: "子午线 十二星座 圣钉 红灯 达芬奇 升降机 彩窗",
+              img: "assets/art/milan_duomo_interior.jpg",
+              relations: ["🔭 设计：布雷拉天文台天文学家", "💡 彩蛋：40米高空亮着一盏恒明小红灯"],
+              finder: "一进教堂正门地面有一条横贯东西的黄铜十二星座线；再走到主祭坛正前方抬头仰望 40 米高拱顶。",
+              looks: [
+                "脚下黄铜子午线：正午阳光会从南墙一个小孔射下，光斑精准落在当天对应的黄道星座上。",
+                "抬头找主祭坛高处拱顶中央那颗微弱的“小红灯”：那里封存着相传钉死耶稣的圣钉。",
+                "回头看祭坛后方三扇高达 20 米的彩绘玻璃窗：全手工绘制旧约、新约与启示录连环画。"
+              ],
+              story: "一进米兰大教堂正门先别急着往前冲，低头看脚下横跨整座大殿的黄铜嵌条与十二星座大理石砖：1786 年奥地利统治时期，布雷拉天文台的天文学家把大教堂直接改造成了一台巨型「日晷天文仪」——每天正午阳光从南侧高拱顶的小圆孔射入，光斑落在哪块星座砖上就能精准校准米兰全城钟表与冬至夏至！再走到主祭坛前仰望 40 米高空穹顶中央那盏常年不灭的微弱红灯，里面供奉着相传海伦娜太后寻回的「耶稣受难圣钉」。每年 9 月圣十字架节，米兰总主教都会坐进一架名为「云朵（Nivola）」的 17 世纪彩绘木升降舱缓缓升上 40 米高空取下圣钉祈福，相传这套高空滑轮机构的灵感最早就源自达·芬奇！",
+              links: [
+                { label: "🏛️ 官网主殿页", url: "https://www.duomomilano.it/en/discover/the-cathedral/" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z3",
+          num: "③",
+          name: "【空间B】二世长廊 & 圣贝纳迪诺骸骨室",
+          shortName: "③长廊与骸骨室",
+          it: "Galleria Vittorio Emanuele II & San Bernardino alle Ossa",
+          floor: "大教堂北侧（长廊）& 东侧步行 5 分钟（骸骨室）",
+          timeFast: "25 分钟",
+          timeFull: "40 分钟",
+          keywords: "埃马努埃莱二世长廊 Galleria 金牛 马赛克 圣贝纳迪诺 骸骨室 人骨教堂 周日关闭",
+          specialBanner: "<strong>🦴 骸骨室开放硬规：</strong>圣贝纳迪诺骸骨室（<code>Piazza Santo Stefano</code>）免费参观，<strong>周日全天关闭</strong>！进入主教堂后往<strong>右手边偏门走廊</strong>走进去才是真正的人骨礼拜堂，请保持安静。",
+          specialTone: "",
+          origin: "大教堂一北一东藏着米兰最魔幻的反差：北侧是 1865 年用铁艺玻璃穹顶打造的“世界最早现代购物中心”，东侧 400 米外则是用数千具中世纪人骨装饰成优雅洛可可墙面的隐秘礼拜堂。",
+          arts: [
+            {
+              must: true,
+              title: "圣贝纳迪诺骸骨室（巴洛克人骨墙礼拜堂）",
+              meta: "Ossario di San Bernardino alle Ossa · 1210 始建 · 1695 巴洛克重建 · 免费",
+              keywords: "圣贝纳迪诺 骸骨室 人骨 骷髅 洛可可 偏门",
+              img: "assets/art/san_bernardino_ossa.jpg",
+              relations: ["🏛️ 起源：中世纪毗邻麻风病院墓地迁骨", "🎨 穹顶壁画：塞巴斯蒂亚诺·里奇"],
+              finder: "从大教堂东侧步行约 5 分钟到 Piazza Santo Stefano，进小教堂后别直走祭坛，立刻向右拐进狭长走廊尽头的方形礼拜堂。",
+              looks: [
+                "四面墙龛、门楣与立柱全用真实头骨与股骨严丝合缝拼成对称几何图案，毫无杂乱感。",
+                "抬头看巴洛克彩绘穹顶《灵魂凯旋》：云端天使与脚下森森白骨形成极度震撼的生死对白。",
+                "静心体会意大利人对待死亡的独特审美：用秩序与华丽直面“终有一死（Memento Mori）”。"
+              ],
+              story: "13 世纪这座小教堂紧邻一所中世纪医院，因为墓地实在塞不下，修道士在 1210 年建起纳骨堂安置无主遗骨。1695 年重修时，建筑师干脆顺应华丽的巴洛克审美，把数千具人骨和头骨按大小严丝合缝地拼进墙龛、门楣与立柱，连十字架都是股骨拼成的！后来葡萄牙国王若昂五世路过米兰看到这间诡异又庄严的礼拜堂大受震撼，回国照抄建起了更著名的埃武拉人骨教堂。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E8%B4%9D%E7%BA%B3%E8%BF%AA%E8%AF%BA%E9%AA%B8%E9%AA%A8%E5%A0%82" }
+              ]
+            },
+            {
+              must: true,
+              title: "埃马努埃莱二世长廊（米兰客厅 & 踩金牛转圈）",
+              meta: "Galleria Vittorio Emanuele II · Giuseppe Mengoni · 1865–1877",
+              keywords: "二世长廊 玻璃穹顶 金牛 马赛克 普拉达 斯卡拉",
+              img: "assets/art/galleria_vittorio.jpg",
+              relations: ["🏛️ 建筑师：朱塞佩·门戈尼", "👑 命名：意大利首任国王埃马努埃莱二世"],
+              finder: "大教堂广场北侧（面对教堂左手边）宏伟凯旋门入口直入，正中八角星玻璃穹顶下。",
+              looks: [
+                "仰头看 47 米高铁艺玻璃穹顶：四个半圆形壁画分别代表欧洲、亚洲、非洲、美洲。",
+                "在八角中心地面找代表都灵的“公牛马赛克”：游客都排着队用右脚跟踩在金牛关键部位转三圈祈福。",
+                "穿过长廊另一头就是著名的斯卡拉歌剧院广场与达·芬奇雕像。"
+              ],
+              story: "1861 年意大利王国刚刚统一，米兰市政府雄心勃勃拆掉大教堂北侧杂乱旧街区，请建筑师朱塞佩·门戈尼用最时髦的铸铁与弧形玻璃盖起这座连通大教堂与斯卡拉歌剧院的十字拱廊，并以开国国王埃马努埃莱二世命名——它不仅自带煤气自动点火灯，更被公认为现代大型购物中心（Shopping Mall）的鼻祖！令人唏嘘的是，1877 年 12 月 30 日正式竣工揭幕前夕，门戈尼亲自爬上 47 米高玻璃穹顶检查最后几块装饰砖时不幸失足坠落身亡，没能亲眼看到两天后的盛大典礼。走到中央八角大厅低头找代表都灵的公牛马赛克，用右脚跟踩住公牛关键部位转三圈祈求好运，如今已成了全世界游客来米兰的保留仪式。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9F%83%E9%A9%AC%E5%8A%AA%E5%9F%83%E8%8E%B1%E4%BA%8C%E4%B8%96%E9%95%BF%E5%BB%8A" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z4",
+          num: "④",
+          name: "【空间C】感恩圣母堂 · 达芬奇《最后的晚餐》",
+          shortName: "④最后的晚餐",
+          it: "Cenacolo Vinciano · Santa Maria delle Grazie",
+          floor: "感恩圣母堂修道院旧食堂（限时 15 分钟）",
+          timeFast: "45 分钟（含提前30分换票+15分看画）",
+          timeFull: "55 分钟（含逛隔壁感恩圣母堂主堂）",
+          keywords: "最后的晚餐 Last Supper Cenacolo 达芬奇 12门徒 犹大 彼得 盐罐 钉孔 Via Ruffini 换票",
+          specialBanner: `
+            <strong>⚠️ 入场三节点铁律：</strong>① <strong>T−30 分钟</strong>：到主入口左侧约 10 米 <code>Via Fratelli Ruffini</code> 售票处出示电子票或纸票及有效身份证件核验，并免费存大包；② <strong>T−15 分钟</strong>：到博物馆主入口候场；③ <strong>T 准点</strong>：经气闸舱入内观画 <strong>15 分钟</strong>！<br>
+            <strong>🧠 候场 2 分钟先背熟这张《左→右 4组×3人 = 12门徒座位与手势图》：</strong>
+            <div style="margin-top:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px;overflow-x:auto;">
+              <svg viewBox="0 0 680 188" style="width:100%;min-width:520px;height:auto;display:block;" role="img" aria-label="最后的晚餐12门徒从左到右4组3人座位与手势对照图">
+                <!-- Background table -->
+                <rect x="10" y="132" width="660" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
+                <text x="340" y="150" fill="var(--text-muted)" font-size="11" font-weight="700" text-anchor="middle">长餐桌视角（你站在食堂地面面向北墙 · 从左到右共 4 组 × 3 人 + 中央耶稣）</text>
+                <text x="340" y="167" fill="var(--gold)" font-size="10.5" font-weight="700" text-anchor="middle">🔍 核心锚点：先找正中三角形耶稣 → 左边第2组穿蓝衣暗影里拿钱袋/打翻盐罐的就是犹大！</text>
+
+                <!-- Group 1 -->
+                <rect x="12" y="10" width="136" height="114" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.2"/>
+                <text x="80" y="26" fill="var(--blue)" font-size="10.5" font-weight="700" text-anchor="middle">第1组 · 震惊三连</text>
+                <text x="20" y="47" fill="var(--text)" font-size="10.5" font-weight="700">1. 巴多罗买</text>
+                <text x="20" y="60" fill="var(--text-muted)" font-size="9.5">最左站起·双手撑桌前倾</text>
+                <text x="20" y="78" fill="var(--text)" font-size="10.5" font-weight="700">2. 小雅各</text>
+                <text x="20" y="91" fill="var(--text-muted)" font-size="9.5">侧身伸手触碰安德烈肩膀</text>
+                <text x="20" y="109" fill="var(--text)" font-size="10.5" font-weight="700">3. 安德烈</text>
+                <text x="20" y="120" fill="var(--text-muted)" font-size="9.5">高举双手掌心朝外表无辜</text>
+
+                <!-- Group 2 (Judas!) -->
+                <rect x="156" y="10" width="142" height="114" rx="9" fill="var(--ruby-soft)" stroke="var(--ruby)" stroke-width="1.6"/>
+                <text x="227" y="26" fill="var(--ruby)" font-size="10.5" font-weight="700" text-anchor="middle">第2组 · 叛徒与暗刃⭐</text>
+                <text x="164" y="47" fill="var(--ruby)" font-size="10.5" font-weight="800">4. 犹大（必找！）</text>
+                <text x="164" y="60" fill="var(--text)" font-size="9.5">脸陷阴影·攥钱袋·肘倒盐罐</text>
+                <text x="164" y="78" fill="var(--text)" font-size="10.5" font-weight="700">5. 彼得（必找！）</text>
+                <text x="164" y="91" fill="var(--text-muted)" font-size="9.5">俯身逼问约翰·右手暗握小刀</text>
+                <text x="164" y="109" fill="var(--text)" font-size="10.5" font-weight="700">6. 约翰</text>
+                <text x="164" y="120" fill="var(--text-muted)" font-size="9.5">闭眼侧倾·与耶稣呈V形空隙</text>
+
+                <!-- Center: Jesus -->
+                <polygon points="340,14 304,122 376,122" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.8"/>
+                <circle cx="340" cy="46" r="4" fill="var(--ruby)"/>
+                <text x="340" y="36" fill="var(--ruby)" font-size="8.8" font-weight="700" text-anchor="middle">单点透视钉孔</text>
+                <text x="340" y="69" fill="var(--gold)" font-size="12" font-weight="800" text-anchor="middle">耶稣</text>
+                <text x="340" y="85" fill="var(--text)" font-size="9.3" text-anchor="middle">等边三角形</text>
+                <text x="340" y="98" fill="var(--text)" font-size="9.3" text-anchor="middle">摊手平静</text>
+                <text x="340" y="112" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">后窗自然光环</text>
+
+                <!-- Group 3 -->
+                <rect x="382" y="10" width="142" height="114" rx="9" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.2"/>
+                <text x="453" y="26" fill="var(--gold)" font-size="10.5" font-weight="700" text-anchor="middle">第3组 · 质疑与自辩</text>
+                <text x="390" y="47" fill="var(--text)" font-size="10.5" font-weight="700">7. 多马</text>
+                <text x="390" y="60" fill="var(--text-muted)" font-size="9.5">高竖一根食指质疑“是我？”</text>
+                <text x="390" y="78" fill="var(--text)" font-size="10.5" font-weight="700">8. 大雅各</text>
+                <text x="390" y="91" fill="var(--text-muted)" font-size="9.5">双臂大张惊愕后仰</text>
+                <text x="390" y="109" fill="var(--text)" font-size="10.5" font-weight="700">9. 腓力</text>
+                <text x="390" y="120" fill="var(--text-muted)" font-size="9.5">起身双手按胸口急切表忠心</text>
+
+                <!-- Group 4 -->
+                <rect x="532" y="10" width="136" height="114" rx="9" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.2"/>
+                <text x="600" y="26" fill="var(--olive)" font-size="10.5" font-weight="700" text-anchor="middle">第4组 · 交头接耳</text>
+                <text x="540" y="47" fill="var(--text)" font-size="10.5" font-weight="700">10. 马太</text>
+                <text x="540" y="60" fill="var(--text-muted)" font-size="9.5">双手指向耶稣转头问右侧</text>
+                <text x="540" y="78" fill="var(--text)" font-size="10.5" font-weight="700">11. 达太</text>
+                <text x="540" y="91" fill="var(--text-muted)" font-size="9.5">侧身摊手热烈议论</text>
+                <text x="540" y="109" fill="var(--text)" font-size="10.5" font-weight="700">12. 西门</text>
+                <text x="540" y="120" fill="var(--text-muted)" font-size="9.5">最右长者·稳坐凝神倾听</text>
+              </svg>
+            </div>
+          `,
+          specialTone: "gold",
+          origin: "这里本是多明我会修道士每天沉默进餐的食堂。达·芬奇把餐桌画得和当年修道士真实餐桌一样宽、桌布花纹也一模一样，让修道士吃饭时仿佛正与耶稣和十二门徒同桌共餐。",
+          arts: [
+            {
+              must: true,
+              title: "达·芬奇《最后的晚餐》（15 分钟终极现场观察）",
+              meta: "Il Cenacolo / L'Ultima Cena · Leonardo da Vinci · 1495–1498 · 460×880 cm · 食堂北墙",
+              keywords: "最后的晚餐 达芬奇 犹大 盐罐 钱袋 彼得 小刀 单点透视 钉孔 感恩圣母堂",
+              img: "assets/art/last_supper.jpg",
+              relations: ["💰 金主：米兰公爵卢多维科·斯福尔扎", "🎨 作者：列奥纳多·达·芬奇", "🏛️ 空间：感恩圣母堂旧食堂北墙"],
+              finder: "穿过两道防尘恒温玻璃气闸门，正对面整面高大北墙即是真迹；前 10 分钟专注看这面墙，最后 3 分钟转身看对面南墙《受难图》。",
+              looks: [
+                "锁定单点透视钉孔：天花板格子与两侧挂毯延长线全汇集在耶稣右太阳穴——达·芬奇当年真在墙上钉过一根铁钉拉线！",
+                "左二组揪出叛徒犹大：全员情绪爆发只有他猛然退进阴影，右手紧攥装 30 枚银币的钱袋，手肘撞翻桌上的盐罐（西方寓意厄运与背叛）。",
+                "找彼得腰后神秘小刀：白胡子彼得俯身向约翰打听叛徒，右手却在腰后暗暗反握一把尖刀，伏笔后来他挥刀砍伤抓捕者耳朵。"
+              ],
+              story: "达·芬奇作画出了名的「强迫症+拖延症」：为了能像画油画一样慢条斯理地反复修改光影渐变，他大胆放弃了必须趁灰泥未干抢时间画完的传统湿壁画技法，改在干墙上自制蛋彩与油画混合颜料。修道院长嫌他画太慢天天去向米兰公爵告状，达·芬奇气得放话：「再催我，我就拿院长的脸当叛徒犹大的模特！」结果这幅神作刚完工 20 年就开始剥落；后来修道士嫌端菜绕远路，直接从耶稣脚下掏出一扇厨房小门把双脚凿掉；二战时盟军一颗炸弹炸塌食堂三面墙，唯独垒满沙袋保护的这面北墙奇迹幸存！",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%9C%80%E5%90%8E%E7%9A%84%E6%99%9A%E9%A4%90_(%E8%BE%BE%C2%B7%E8%8A%AC%E5%A5%87)" },
+                { label: "🏛️ 官网介绍", url: "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/" }
+              ]
+            },
+            {
+              must: false,
+              keepInFast: true,
+              title: "别忘了转身看对面南墙：蒙托法诺《耶稣受难图》",
+              meta: "Crocifissione · Giovanni Donato da Montorfano · 1495 · 传统湿壁画 · 食堂南墙",
+              keywords: "受难图 蒙托法诺 对面南墙 湿壁画 斯福尔扎 对比",
+              img: "assets/art/montorfano_crucifixion.jpg",
+              relations: ["🎨 作者：蒙托法诺", "🤝 彩蛋：两侧跪姿金主夫妇像曾由达·芬奇补画（已几乎褪尽）"],
+              finder: "在 15 分钟倒计时剩最后 3 分钟时，180° 转身看入口上方的南墙整幅壁画。",
+              looks: [
+                "一眼看懂“传统湿壁画 vs 达芬奇实验画”的差距：同时期画的南墙色彩至今鲜亮如新！",
+                "画面下方左右角落有模糊人影：那是达·芬奇用同款干墙技法补画的公爵夫妇，如今几乎只剩轮廓。",
+                "构图对比：南墙人物密密麻麻像中世纪连环画，转身再看北墙达·芬奇，瞬间体会什么叫降维打击。"
+              ],
+              story: "在 15 分钟观画倒计时还剩最后 3 分钟时，千万记得 180° 转身看一眼入口正上方的南墙——米兰本土画家蒙托法诺在 1495 年（正好是达·芬奇在北墙动笔同一年！）画完的这幅巨型《耶稣受难图》，堪称世界美术史上最残酷也最直观的「同场 AB 对照实验」！老实本分的蒙托法诺严格遵循传统湿壁画（Buon fresco）工艺，趁湿灰泥未干迅速上色，结果五百多年过去依然色彩鲜亮、人物衣褶清晰如初；但仔细看南墙左下角与右下角，原本由达·芬奇亲手用干墙油彩补画上去的斯福尔扎公爵夫妇与小王子跪像，如今早已褪得只剩一团浅浅幽灵轮廓。一边是稳妥保守换来的五百年不褪色，一边是冒死创新换来的旷世神作，两面墙隔空对望令人感慨万千。",
+              links: [
+                { label: "🏛️ 官网介绍", url: "https://cenacolovinciano.org/en/museum/the-works/the-crucifixion-giovanni-donato-da-montorfano-1460-1502-3/" }
+              ]
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
