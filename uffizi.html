@@ -11,7 +11,7 @@
       if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="stylesheet" href="assets/guide.css?v=7">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -108,66 +108,58 @@
     <section class="card" id="mapCard">
       <div class="map-hint">🗺️ U 型单向动线图：先逛顶层（三楼）①→②→③，再下楼梯逛二楼 ④→⑤（点击圆角展区切换）</div>
       <div class="svg-box">
-        <svg class="floor-svg" viewBox="0 0 360 280" role="img" aria-label="乌菲兹美术馆U型楼层动线图">
-          <defs>
-            <marker id="arrowUffizi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
-            </marker>
-          </defs>
-
-          <!-- Top Floor: Secondo Piano -->
-          <rect x="8" y="8" width="344" height="148" rx="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
-          <text x="20" y="25" fill="var(--gold)" font-size="10.5" font-weight="700">Secondo Piano · 顶层（中国三楼）U 型东→南→西廊</text>
-
-          <circle cx="28" cy="60" r="6.5" fill="var(--olive)"/>
-          <text x="28" y="78" fill="var(--olive)" font-size="8.8" font-weight="700" text-anchor="middle">上楼起点</text>
-          <path d="M 36 60 L 52 60" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
-
-          <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
-            <rect x="56" y="36" width="132" height="48" rx="9"/>
-            <text x="122" y="56">① 东廊·中世纪破局</text>
-            <text x="122" y="71" class="subt">2厅乔托 · 8厅利皮</text>
-          </g>
-
-          <path d="M 190 60 L 208 60" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
-
-          <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
-            <rect x="212" y="36" width="130" height="48" rx="9"/>
-            <text x="277" y="56">② 波提切利双神作</text>
-            <text x="277" y="71" class="subt">10–14厅 春 &amp; 维纳斯</text>
-          </g>
-
-          <path d="M 277 86 L 277 98" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
-
-          <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
-            <rect x="56" y="102" width="286" height="44" rx="9"/>
-            <text x="199" y="121">③ 南廊老桥窗 · 达芬奇 A35 &amp; 米爷/拉斐尔 A38</text>
-            <text x="199" y="136" class="subt">圣母领报 A35 · 多尼圣家族 &amp; 金翅雀圣母 A38</text>
-          </g>
-
-          <!-- Stairs down -->
-          <path d="M 180 156 L 180 184" stroke="var(--blue)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowUffizi)"/>
-          <rect x="92" y="160" width="176" height="19" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1"/>
-          <text x="180" y="173" fill="var(--blue)" font-size="9.5" font-weight="700" text-anchor="middle">⬇ 下到二楼（部分区域限折返）</text>
-
-          <!-- Lower Floor: Primo Piano -->
-          <rect x="8" y="186" width="344" height="86" rx="12" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
-          <text x="20" y="203" fill="var(--blue)" font-size="10.5" font-weight="700">Primo Piano · 二楼（中国二楼）D22 与 E4 厅</text>
-
-          <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
-            <rect x="20" y="213" width="152" height="48" rx="9"/>
-            <text x="96" y="233">④ 威尼斯画派 D22</text>
-            <text x="96" y="248" class="subt">提香《乌尔比诺的维纳斯》</text>
-          </g>
-
-          <path d="M 174 237 L 194 237" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowUffizi)"/>
-
-          <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
-            <rect x="198" y="213" width="144" height="48" rx="9"/>
-            <text x="270" y="233">⑤ 卡拉瓦乔 E4 压轴</text>
-            <text x="270" y="248" class="subt">美杜莎 &amp; 酒神 · 🏁出口</text>
-          </g>
-        </svg>
+        <div class="route-map" role="region" aria-label="乌菲兹美术馆U型楼层动线图">
+          <div class="route-stage tone-gold">
+            <div class="route-stage-hd">Secondo Piano · 顶层（中国三楼）U 型东→南→西廊</div>
+            <div class="route-io entry">🟢 上楼起点 · 顶层东廊</div>
+            <div class="route-flow">
+              <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+                <span class="route-step">①</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">东廊 · 中世纪破局</span></div>
+                  <div class="route-node-sub">2厅乔托 · 8厅利皮</div>
+                </div>
+              </div>
+              <div class="route-arrow">↓</div>
+              <div class="route-node svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+                <span class="route-step">②</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">波提切利双神作</span></div>
+                  <div class="route-node-sub">10–14厅 春 &amp; 维纳斯</div>
+                </div>
+              </div>
+              <div class="route-arrow">↓</div>
+              <div class="route-node svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+                <span class="route-step">③</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">南廊老桥窗 · 达芬奇 A35 &amp; 米爷/拉斐尔 A38</span></div>
+                  <div class="route-node-sub">圣母领报 A35 · 多尼圣家族 &amp; 金翅雀圣母 A38</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="route-bridge tone-blue">⬇ 下到二楼（部分区域限折返）</div>
+          <div class="route-stage tone-blue">
+            <div class="route-stage-hd">Primo Piano · 二楼（中国二楼）D22 与 E4 厅</div>
+            <div class="route-flow">
+              <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+                <span class="route-step">④</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">威尼斯画派 D22</span></div>
+                  <div class="route-node-sub">提香《乌尔比诺的维纳斯》</div>
+                </div>
+              </div>
+              <div class="route-arrow">↓</div>
+              <div class="route-node svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+                <span class="route-step">⑤</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">卡拉瓦乔 E4 压轴</span></div>
+                  <div class="route-node-sub">美杜莎 &amp; 酒神 · 🏁 出口</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

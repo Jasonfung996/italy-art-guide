@@ -8,7 +8,7 @@
 <script>
 (function(){try{var s=localStorage.getItem("italy-color-scheme");if(s==="dark"||s==="light"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}})();
 </script>
-<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/guide.css?v=7">
 <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -87,73 +87,59 @@
     <div style="font-weight:800;font-size:16px;margin-bottom:4px;">🗺️ 1F 雕塑 → 2F 绘画 黄金不回头动线图</div>
     <div class="map-hint">👆 点击图中任意展区，下方立即切换（金框 = 📍当前选择展区｜绿底 = ✓已逛）</div>
     <div class="svg-box">
-      <svg class="floor-svg" viewBox="0 0 600 295" role="img" aria-label="博尔盖塞美术馆两层动线图">
-        <defs>
-          <marker id="arrowGoldB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
-          </marker>
-        </defs>
-        <!-- Piano Terra -->
-        <rect x="8" y="8" width="584" height="128" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
-        <text x="20" y="25" font-size="10.5" fill="var(--text-muted)" font-weight="700">地面一层 · Piano Terra（1–8 号厅：雕塑与卡拉瓦乔，先从这里逛）</text>
-        <!-- Primo Piano -->
-        <rect x="8" y="152" width="584" height="134" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
-        <text x="20" y="169" font-size="10.5" fill="var(--text-muted)" font-weight="700">二楼绘画层 · Primo Piano（9–20 号厅：拉斐尔与提香压轴）</text>
-
-        <!-- Start -->
-        <rect x="18" y="50" width="60" height="46" rx="10" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.5"/>
-        <text x="48" y="70" font-size="10.5" font-weight="700" fill="var(--olive)" text-anchor="middle">🟢 入口</text>
-        <text x="48" y="85" font-size="9" fill="var(--text-muted)" text-anchor="middle">地下存包上</text>
-
-        <!-- Arrows -->
-        <path d="M 78 73 L 98 73" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
-        <path d="M 244 73 L 266 73" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
-        <path d="M 418 73 L 440 73" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
-        <!-- Stairs down/up arrow -->
-        <path d="M 512 114 L 512 144 L 155 144 L 155 182" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
-        <path d="M 262 222 L 292 222" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
-        <path d="M 476 222 L 502 222" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldB)"/>
-
-        <!-- Z1 -->
-        <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
-          <rect x="100" y="38" width="144" height="74"/>
-          <text x="172" y="63">① 大厅与 1 号厅</text>
-          <text class="subt" x="172" y="80">卡诺瓦维纳斯卧像</text>
-          <text class="subt" x="172" y="96">约 8–12 分钟</text>
-        </g>
-        <!-- Z2 -->
-        <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
-          <rect x="268" y="38" width="150" height="74"/>
-          <text x="343" y="63">② 2–6 号厅贝尔尼尼</text>
-          <text class="subt" x="343" y="80">大卫 · 阿波罗 · 冥王 · 埃涅阿斯</text>
-          <text class="subt" x="343" y="96">约 20–30 分钟</text>
-        </g>
-        <!-- Z3 -->
-        <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
-          <rect x="442" y="38" width="140" height="74"/>
-          <text x="512" y="63">③ 7–8 号厅卡拉瓦乔</text>
-          <text class="subt" x="512" y="80">歌利亚大卫 · 捧果篮男孩</text>
-          <text class="subt" x="512" y="96">约 10–15 分钟</text>
-        </g>
-        <!-- Z4 -->
-        <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
-          <rect x="42" y="185" width="220" height="76"/>
-          <text x="152" y="210">④ 9–14 号厅拉斐尔 &amp; 胸像</text>
-          <text class="subt" x="152" y="228">基督下葬 · 枢机大理石裂缝</text>
-          <text class="subt" x="152" y="244">约 10–18 分钟</text>
-        </g>
-        <!-- Z5 -->
-        <g class="svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
-          <rect x="294" y="185" width="182" height="76"/>
-          <text x="385" y="210">⑤ 15–20 号厅提香压轴</text>
-          <text class="subt" x="385" y="228">圣爱与俗爱 · 20厅特展</text>
-          <text class="subt" x="385" y="244">约 10–15 分钟</text>
-        </g>
-        <!-- Exit -->
-        <rect x="506" y="196" width="76" height="54" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
-        <text x="544" y="218" font-size="11" font-weight="700" fill="var(--gold)" text-anchor="middle">🏁 出口</text>
-        <text x="544" y="235" font-size="9" fill="var(--text-muted)" text-anchor="middle">回地下取包</text>
-      </svg>
+      <div class="route-map" role="region" aria-label="博尔盖塞美术馆两层动线图">
+        <div class="route-stage tone-gold">
+          <div class="route-stage-hd">地面一层 · Piano Terra（1–8 号厅：雕塑与卡拉瓦乔，先从这里逛）</div>
+          <div class="route-io entry">🟢 入口 · 地下存包上</div>
+          <div class="route-flow">
+            <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+              <span class="route-step">①</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">大厅与 1 号厅</span><span class="route-node-time">约 8–12 分钟</span></div>
+                <div class="route-node-sub">卡诺瓦维纳斯卧像</div>
+              </div>
+            </div>
+            <div class="route-arrow">↓</div>
+            <div class="route-node svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+              <span class="route-step">②</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">2–6 号厅贝尔尼尼</span><span class="route-node-time">约 20–30 分钟</span></div>
+                <div class="route-node-sub">大卫 · 阿波罗 · 冥王 · 埃涅阿斯</div>
+              </div>
+            </div>
+            <div class="route-arrow">↓</div>
+            <div class="route-node svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+              <span class="route-step">③</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">7–8 号厅卡拉瓦乔</span><span class="route-node-time">约 10–15 分钟</span></div>
+                <div class="route-node-sub">歌利亚大卫 · 捧果篮男孩</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-bridge tone-blue">⬆ 乘楼梯上二楼绘画层</div>
+        <div class="route-stage tone-blue">
+          <div class="route-stage-hd">二楼绘画层 · Primo Piano（9–20 号厅：拉斐尔与提香压轴）</div>
+          <div class="route-flow">
+            <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+              <span class="route-step">④</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">9–14 号厅拉斐尔 &amp; 胸像</span><span class="route-node-time">约 10–18 分钟</span></div>
+                <div class="route-node-sub">基督下葬 · 枢机大理石裂缝</div>
+              </div>
+            </div>
+            <div class="route-arrow">↓</div>
+            <div class="route-node svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+              <span class="route-step">⑤</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">15–20 号厅提香压轴</span><span class="route-node-time">约 10–15 分钟</span></div>
+                <div class="route-node-sub">圣爱与俗爱 · 20厅特展</div>
+              </div>
+            </div>
+          </div>
+          <div class="route-io exit">🏁 出口 · 回地下取包</div>
+        </div>
+      </div>
     </div>
   </section>
 

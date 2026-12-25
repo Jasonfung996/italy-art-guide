@@ -12,7 +12,7 @@ try {
 </script>
 <title>意大利六大艺术殿堂 · 口袋带图自导览</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/guide.css?v=7">
 <style>
 .venue-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
 .venue-card {
@@ -361,7 +361,7 @@ async function runOfflineVerify() {
     return;
   }
 
-  const cacheKey = `italy-art-guide:${reg.scope}:v6`;
+  const cacheKey = `italy-art-guide:${reg.scope}:v7`;
   const cache = await caches.open(cacheKey);
   btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 

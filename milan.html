@@ -11,7 +11,7 @@
       if (s === "dark" || s === "light") document.querySelector('meta[name="color-scheme"]').content = s;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="stylesheet" href="assets/guide.css?v=7">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -107,63 +107,55 @@
     <section class="card" id="mapCard">
       <div class="map-hint">🗺️ 米兰三地联动路线图：点任意圆角展区块直接切换（大教堂 / 长廊与骸骨室 / 最后的晚餐）</div>
       <div class="svg-box">
-        <svg class="floor-svg" viewBox="0 0 360 286" role="img" aria-label="米兰大教堂、骸骨室与最后的晚餐三地动线图">
-          <defs>
-            <marker id="arrowMilan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
-            </marker>
-          </defs>
-
-          <!-- Space 1: Duomo -->
-          <rect x="8" y="8" width="344" height="92" rx="12" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
-          <text x="20" y="25" fill="var(--gold)" font-size="10.5" font-weight="700">空间 A · 米兰大教堂（Piazza del Duomo）</text>
-
-          <circle cx="28" cy="64" r="6.5" fill="var(--olive)"/>
-          <text x="28" y="82" fill="var(--olive)" font-size="8.8" font-weight="700" text-anchor="middle">外侧登顶</text>
-          <path d="M 36 64 L 52 64" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowMilan)"/>
-
-          <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
-            <rect x="56" y="38" width="132" height="50" rx="9"/>
-            <text x="122" y="58">① 屋顶露台尖塔森林</text>
-            <text x="122" y="73" class="subt">135座尖塔 · 金圣母像</text>
-          </g>
-
-          <path d="M 190 64 L 208 64" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrowMilan)"/>
-
-          <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
-            <rect x="212" y="38" width="130" height="50" rx="9"/>
-            <text x="277" y="58">② 大教堂内部奇观</text>
-            <text x="277" y="73" class="subt">圣巴托罗缪 · 彩窗子午线</text>
-          </g>
-
-          <!-- Walk 5 min -->
-          <path d="M 180 102 L 180 124" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMilan)"/>
-          <rect x="92" y="103" width="176" height="17" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1"/>
-          <text x="180" y="114.5" fill="var(--blue)" font-size="9.2" font-weight="700" text-anchor="middle">🚶 广场周边步行约 5 分钟</text>
-
-          <!-- Space 2: Galleria & San Bernardino -->
-          <rect x="8" y="126" width="344" height="66" rx="12" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
-          <text x="20" y="142" fill="var(--blue)" font-size="10.2" font-weight="700">空间 B · 周边双奇景（注意：骸骨室周日关闭！）</text>
-
-          <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
-            <rect x="22" y="149" width="316" height="36" rx="9"/>
-            <text x="180" y="165">③ 埃马努埃莱二世长廊 &amp; 圣贝纳迪诺骸骨室</text>
-            <text x="180" y="178" class="subt">金牛马赛克转圈 · 巴洛克人骨墙礼拜堂</text>
-          </g>
-
-          <!-- Metro / Tram 15 min -->
-          <path d="M 180 194 L 180 216" stroke="var(--ruby)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMilan)"/>
-          <rect x="64" y="195" width="232" height="17" rx="8" fill="var(--surface)" stroke="var(--ruby)" stroke-width="1"/>
-          <text x="180" y="206.5" fill="var(--ruby)" font-size="9.2" font-weight="700" text-anchor="middle">🚇 地铁 M1 / 电车 16 路约 15 分钟（提前30分到！）</text>
-
-          <!-- Space 3: Last Supper -->
-          <rect x="8" y="218" width="344" height="62" rx="12" fill="none" stroke="var(--ruby)" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.8"/>
-          <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
-            <rect x="22" y="226" width="316" height="46" rx="9"/>
-            <text x="180" y="246">④ 感恩圣母堂 · 达芬奇《最后的晚餐》</text>
-            <text x="180" y="261" class="subt">Via Ruffini 换票存包 · 15分钟限时 · 含12门徒SVG图 · 🏁</text>
-          </g>
-        </svg>
+        <div class="route-map" role="region" aria-label="米兰大教堂、骸骨室与最后的晚餐三地动线图">
+          <div class="route-stage tone-gold">
+            <div class="route-stage-hd">空间 A · 米兰大教堂（Piazza del Duomo）</div>
+            <div class="route-io entry">🟢 外侧登顶入口</div>
+            <div class="route-flow">
+              <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+                <span class="route-step">①</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">屋顶露台尖塔森林</span></div>
+                  <div class="route-node-sub">135 座尖塔 · 金圣母像</div>
+                </div>
+              </div>
+              <div class="route-arrow">↓</div>
+              <div class="route-node svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+                <span class="route-step">②</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">大教堂内部奇观</span></div>
+                  <div class="route-node-sub">圣巴托罗缪 · 彩窗子午线</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="route-bridge tone-blue">🚶 广场周边步行约 5 分钟</div>
+          <div class="route-stage tone-blue">
+            <div class="route-stage-hd">空间 B · 周边双奇景（注意：骸骨室周日关闭！）</div>
+            <div class="route-flow">
+              <div class="route-node svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+                <span class="route-step">③</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">埃马努埃莱二世长廊 &amp; 圣贝纳迪诺骸骨室</span></div>
+                  <div class="route-node-sub">金牛马赛克转圈 · 巴洛克人骨墙礼拜堂</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="route-bridge tone-ruby">🚇 地铁 M1 / 电车 16 路约 15 分钟（提前 30 分到！）</div>
+          <div class="route-stage tone-ruby">
+            <div class="route-stage-hd">空间 C · 感恩圣母堂（限时 15 分钟进场）</div>
+            <div class="route-flow">
+              <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+                <span class="route-step">④</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">感恩圣母堂 · 达芬奇《最后的晚餐》</span></div>
+                  <div class="route-node-sub">Via Ruffini 换票存包 · 15分钟限时 · 含12门徒对照图 · 🏁</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -340,62 +332,50 @@
           specialBanner: `
             <strong>⚠️ 入场三节点铁律：</strong>① <strong>T−30 分钟</strong>：到主入口左侧约 10 米 <code>Via Fratelli Ruffini</code> 售票处出示电子票或纸票及有效身份证件核验，并免费存大包；② <strong>T−15 分钟</strong>：到博物馆主入口候场；③ <strong>T 准点</strong>：经气闸舱入内观画 <strong>15 分钟</strong>！<br>
             <strong>🧠 候场 2 分钟先背熟这张《左→右 4组×3人 = 12门徒座位与手势图》：</strong>
-            <div style="margin-top:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px;overflow-x:auto;">
-              <svg viewBox="0 0 680 188" style="width:100%;min-width:520px;height:auto;display:block;" role="img" aria-label="最后的晚餐12门徒从左到右4组3人座位与手势对照图">
-                <!-- Background table -->
-                <rect x="10" y="132" width="660" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.2"/>
-                <text x="340" y="150" fill="var(--text-muted)" font-size="11" font-weight="700" text-anchor="middle">长餐桌视角（你站在食堂地面面向北墙 · 从左到右共 4 组 × 3 人 + 中央耶稣）</text>
-                <text x="340" y="167" fill="var(--gold)" font-size="10.5" font-weight="700" text-anchor="middle">🔍 核心锚点：先找正中三角形耶稣 → 左边第2组穿蓝衣暗影里拿钱袋/打翻盐罐的就是犹大！</text>
-
-                <!-- Group 1 -->
-                <rect x="12" y="10" width="136" height="114" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.2"/>
-                <text x="80" y="26" fill="var(--blue)" font-size="10.5" font-weight="700" text-anchor="middle">第1组 · 震惊三连</text>
-                <text x="20" y="47" fill="var(--text)" font-size="10.5" font-weight="700">1. 巴多罗买</text>
-                <text x="20" y="60" fill="var(--text-muted)" font-size="9.5">最左站起·双手撑桌前倾</text>
-                <text x="20" y="78" fill="var(--text)" font-size="10.5" font-weight="700">2. 小雅各</text>
-                <text x="20" y="91" fill="var(--text-muted)" font-size="9.5">侧身伸手触碰安德烈肩膀</text>
-                <text x="20" y="109" fill="var(--text)" font-size="10.5" font-weight="700">3. 安德烈</text>
-                <text x="20" y="120" fill="var(--text-muted)" font-size="9.5">高举双手掌心朝外表无辜</text>
-
-                <!-- Group 2 (Judas!) -->
-                <rect x="156" y="10" width="142" height="114" rx="9" fill="var(--ruby-soft)" stroke="var(--ruby)" stroke-width="1.6"/>
-                <text x="227" y="26" fill="var(--ruby)" font-size="10.5" font-weight="700" text-anchor="middle">第2组 · 叛徒与暗刃⭐</text>
-                <text x="164" y="47" fill="var(--ruby)" font-size="10.5" font-weight="800">4. 犹大（必找！）</text>
-                <text x="164" y="60" fill="var(--text)" font-size="9.5">脸陷阴影·攥钱袋·肘倒盐罐</text>
-                <text x="164" y="78" fill="var(--text)" font-size="10.5" font-weight="700">5. 彼得（必找！）</text>
-                <text x="164" y="91" fill="var(--text-muted)" font-size="9.5">俯身逼问约翰·右手暗握小刀</text>
-                <text x="164" y="109" fill="var(--text)" font-size="10.5" font-weight="700">6. 约翰</text>
-                <text x="164" y="120" fill="var(--text-muted)" font-size="9.5">闭眼侧倾·与耶稣呈V形空隙</text>
-
-                <!-- Center: Jesus -->
-                <polygon points="340,14 304,122 376,122" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.8"/>
-                <circle cx="340" cy="46" r="4" fill="var(--ruby)"/>
-                <text x="340" y="36" fill="var(--ruby)" font-size="8.8" font-weight="700" text-anchor="middle">单点透视钉孔</text>
-                <text x="340" y="69" fill="var(--gold)" font-size="12" font-weight="800" text-anchor="middle">耶稣</text>
-                <text x="340" y="85" fill="var(--text)" font-size="9.3" text-anchor="middle">等边三角形</text>
-                <text x="340" y="98" fill="var(--text)" font-size="9.3" text-anchor="middle">摊手平静</text>
-                <text x="340" y="112" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">后窗自然光环</text>
-
-                <!-- Group 3 -->
-                <rect x="382" y="10" width="142" height="114" rx="9" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.2"/>
-                <text x="453" y="26" fill="var(--gold)" font-size="10.5" font-weight="700" text-anchor="middle">第3组 · 质疑与自辩</text>
-                <text x="390" y="47" fill="var(--text)" font-size="10.5" font-weight="700">7. 多马</text>
-                <text x="390" y="60" fill="var(--text-muted)" font-size="9.5">高竖一根食指质疑“是我？”</text>
-                <text x="390" y="78" fill="var(--text)" font-size="10.5" font-weight="700">8. 大雅各</text>
-                <text x="390" y="91" fill="var(--text-muted)" font-size="9.5">双臂大张惊愕后仰</text>
-                <text x="390" y="109" fill="var(--text)" font-size="10.5" font-weight="700">9. 腓力</text>
-                <text x="390" y="120" fill="var(--text-muted)" font-size="9.5">起身双手按胸口急切表忠心</text>
-
-                <!-- Group 4 -->
-                <rect x="532" y="10" width="136" height="114" rx="9" fill="var(--olive-soft)" stroke="var(--olive)" stroke-width="1.2"/>
-                <text x="600" y="26" fill="var(--olive)" font-size="10.5" font-weight="700" text-anchor="middle">第4组 · 交头接耳</text>
-                <text x="540" y="47" fill="var(--text)" font-size="10.5" font-weight="700">10. 马太</text>
-                <text x="540" y="60" fill="var(--text-muted)" font-size="9.5">双手指向耶稣转头问右侧</text>
-                <text x="540" y="78" fill="var(--text)" font-size="10.5" font-weight="700">11. 达太</text>
-                <text x="540" y="91" fill="var(--text-muted)" font-size="9.5">侧身摊手热烈议论</text>
-                <text x="540" y="109" fill="var(--text)" font-size="10.5" font-weight="700">12. 西门</text>
-                <text x="540" y="120" fill="var(--text-muted)" font-size="9.5">最右长者·稳坐凝神倾听</text>
-              </svg>
+            <div class="supper-map" role="region" aria-label="最后的晚餐12门徒从左到右4组3人座位与手势对照图">
+              <div class="supper-head">
+                <div><strong>长餐桌视角：</strong>你站在食堂地面面向北墙 · 从左到右共 4 组 × 3 人 + 正中耶稣</div>
+                <div class="supper-anchor">🔍 核心锚点：先找正中三角形耶稣 → 左边第2组穿蓝衣暗影里攥钱袋 / 肘倒盐罐的就是犹大！</div>
+              </div>
+              <div class="supper-groups">
+                <div class="supper-group g-blue">
+                  <div class="supper-g-hd"><span>第 1 组 · 震惊三连</span><span class="supper-pos">← 最左</span></div>
+                  <ul class="supper-list">
+                    <li><b>1. 巴多罗买</b>：最左站起 · 双手撑桌前倾</li>
+                    <li><b>2. 小雅各</b>：侧身伸手触碰安德烈肩膀</li>
+                    <li><b>3. 安德烈</b>：高举双手掌心朝外表无辜</li>
+                  </ul>
+                </div>
+                <div class="supper-group g-ruby">
+                  <div class="supper-g-hd"><span>第 2 组 · 叛徒与暗刃 ⭐</span><span class="supper-pos">左二 · 必找</span></div>
+                  <ul class="supper-list">
+                    <li class="judas"><b>4. 犹大（必找！）</b>：脸陷阴影 · 攥钱袋 · 肘倒盐罐</li>
+                    <li><b>5. 彼得（必找！）</b>：俯身逼问约翰 · 右手暗握小刀</li>
+                    <li><b>6. 约翰</b>：闭眼侧倾 · 与耶稣呈 V 形空隙</li>
+                  </ul>
+                </div>
+                <div class="supper-group g-center">
+                  <div class="supper-jesus-pin">🔴 单点透视钉孔（就在耶稣右太阳穴）</div>
+                  <div class="supper-g-hd"><span>▲ 正中 · 耶稣</span></div>
+                  <div style="font-size:13.5px;color:var(--text);line-height:1.5;">等边三角形稳定构图 · 摊手平静 · 背后三联窗自然光环</div>
+                </div>
+                <div class="supper-group g-gold">
+                  <div class="supper-g-hd"><span>第 3 组 · 质疑与自辩</span><span class="supper-pos">右二</span></div>
+                  <ul class="supper-list">
+                    <li><b>7. 多马</b>：高竖一根食指质疑“是我？”</li>
+                    <li><b>8. 大雅各</b>：双臂大张惊愕后仰</li>
+                    <li><b>9. 腓力</b>：起身双手按胸口急切表忠心</li>
+                  </ul>
+                </div>
+                <div class="supper-group g-olive">
+                  <div class="supper-g-hd"><span>第 4 组 · 交头接耳</span><span class="supper-pos">最右 →</span></div>
+                  <ul class="supper-list">
+                    <li><b>10. 马太</b>：双手指向耶稣转头问右侧</li>
+                    <li><b>11. 达太</b>：侧身摊手热烈议论</li>
+                    <li><b>12. 西门</b>：最右长者 · 稳坐凝神倾听</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           `,
           specialTone: "gold",

@@ -12,7 +12,7 @@ try {
 </script>
 <title>意大利四城露天名胜与城市地标 · 带图故事导览</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/guide.css?v=7">
 </head>
 <body>
 
@@ -78,40 +78,24 @@ try {
     <div style="font-weight:800;font-size:16px;margin-bottom:4px;">🗺️ 四城露天名胜导航图</div>
     <div class="map-hint">👆 点击任意城市，直接切换该城全部带图露天景点</div>
     <div class="svg-box">
-      <svg class="floor-svg" viewBox="0 0 600 130" role="img" aria-label="意大利四城露天名胜切换图">
-        <defs>
-          <marker id="arrowGoldL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--gold)"/>
-          </marker>
-        </defs>
-        <path d="M 142 65 L 160 65" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldL)"/>
-        <path d="M 292 65 L 310 65" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldL)"/>
-        <path d="M 442 65 L 460 65" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowGoldL)"/>
-        <g class="svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
-          <rect x="12" y="24" width="130" height="82"/>
-          <text x="77" y="54">① 🏛️ 罗马老城</text>
-          <text class="subt" x="77" y="72">万神殿·四河·许愿池</text>
-          <text class="subt" x="77" y="89">9 处露天名胜</text>
-        </g>
-        <g class="svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
-          <rect x="162" y="24" width="130" height="82"/>
-          <text x="227" y="54">② 🎨 佛罗伦萨&amp;比萨</text>
-          <text class="subt" x="227" y="72">老桥·领主广场·斜塔</text>
-          <text class="subt" x="227" y="89">5 处露天名胜</text>
-        </g>
-        <g class="svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
-          <rect x="312" y="24" width="130" height="82"/>
-          <text x="377" y="54">③ 🎭 威尼斯&amp;外岛</text>
-          <text class="subt" x="377" y="72">里亚托·叹息桥·彩虹岛</text>
-          <text class="subt" x="377" y="89">7 处水城地标</text>
-        </g>
-        <g class="svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
-          <rect x="462" y="24" width="126" height="82"/>
-          <text x="525" y="54">④ 👠 米兰地标</text>
-          <text class="subt" x="525" y="72">城堡·竖中指·和平之门</text>
-          <text class="subt" x="525" y="89">3 处城市地标</text>
-        </g>
-      </svg>
+      <div class="route-grid-2" role="region" aria-label="意大利四城露天名胜切换图">
+        <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+          <div class="route-node-head" style="width:100%;"><span class="route-node-title">① 🏛️ 罗马老城</span><span class="route-node-time">9 处</span></div>
+          <div class="route-node-sub">万神殿 · 四河 · 许愿池</div>
+        </div>
+        <div class="route-node svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
+          <div class="route-node-head" style="width:100%;"><span class="route-node-title">② 🎨 佛罗伦萨&amp;比萨</span><span class="route-node-time">5 处</span></div>
+          <div class="route-node-sub">老桥 · 领主广场 · 斜塔</div>
+        </div>
+        <div class="route-node svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
+          <div class="route-node-head" style="width:100%;"><span class="route-node-title">③ 🎭 威尼斯&amp;外岛</span><span class="route-node-time">7 处</span></div>
+          <div class="route-node-sub">里亚托 · 叹息桥 · 彩虹岛</div>
+        </div>
+        <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
+          <div class="route-node-head" style="width:100%;"><span class="route-node-title">④ 👠 米兰地标</span><span class="route-node-time">3 处</span></div>
+          <div class="route-node-sub">城堡 · 竖中指 · 和平之门</div>
+        </div>
+      </div>
     </div>
   </section>
 
