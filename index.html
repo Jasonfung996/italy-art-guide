@@ -73,7 +73,7 @@ try {
       <h2 style="font-size:17px;margin:16px 2px 6px;">🏛️ 美食人文菜单 + 露天名胜 + 6 大核心场馆</h2>
       <div class="venue-grid">
         <a class="venue-card" href="food.html" style="border-color:var(--gold);background:linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);">
-          <img class="venue-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%2327231E'/%3E%3Crect x='0' y='0' width='40' height='6' fill='%2329783E'/%3E%3Crect x='40' y='0' width='40' height='6' fill='%23F6F1E8'/%3E%3Crect x='80' y='0' width='40' height='6' fill='%23B53737'/%3E%3Ccircle cx='60' cy='50' r='26' fill='%23DCA94E' fill-opacity='0.2' stroke='%23DCA94E' stroke-width='2'/%3E%3Ctext x='60' y='59' text-anchor='middle' font-size='28'%3E%F0%9F%8D%9D%3C/text%3E%3Ctext x='60' y='96' text-anchor='middle' fill='%23F3EDE2' font-family='sans-serif' font-size='12' font-weight='800'%3E%E4%BA%BA%E6%96%87%20%2B%20%E8%8F%9C%E5%8D%95%3C/text%3E%3C/svg%3E" alt="意大利饮食人文解剖与四城餐厅菜单" loading="eager">
+          <img class="venue-thumb" src="assets/landmarks/italy_food_cover.jpg" alt="意大利饮食人文解剖与四城餐厅菜单" loading="eager">
           <div class="venue-info">
             <div class="venue-city">🍝 吃懂当地人文 · 进店直接点菜</div>
             <div class="venue-name">意大利饮食人文解剖 &amp; 四城 28 家精选餐厅真实菜单</div>
@@ -151,7 +151,7 @@ try {
         </a>
 
         <a class="venue-card" href="phrases.html">
-          <img class="venue-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%2327231E'/%3E%3Ccircle cx='60' cy='52' r='24' fill='%23DCA94E' fill-opacity='0.15' stroke='%23DCA94E' stroke-width='2'/%3E%3Ctext x='60' y='60' text-anchor='middle' font-size='26'%3E%F0%9F%97%A3%EF%B8%8F%3C/text%3E%3Ctext x='60' y='96' text-anchor='middle' fill='%23B5A896' font-family='sans-serif' font-size='11.5' font-weight='700'%3E%E6%9A%97%E8%AF%AD%20%2F%20%E6%80%A5%E6%95%91%3C/text%3E%3C/svg%3E" alt="意语本地暗语与急救发声卡" loading="lazy">
+          <img class="venue-thumb" src="assets/landmarks/italy_cafe_cover.jpg" alt="意语本地暗语与急救发声卡" loading="lazy">
           <div class="venue-info">
             <div class="venue-city">🔊 按需备用 · 英语搞不定时再用</div>
             <div class="venue-name">意语本地暗语 &amp; 急救发声卡（站吧/无糖/退税/报警）</div>
@@ -218,12 +218,12 @@ try {
         <span id="offlineBadge" style="font-size:12.5px;font-weight:700;color:var(--gold);">点击下方一键预下载</span>
       </div>
       <p style="font-size:13.5px;color:var(--text-muted);margin:6px 0 10px;">
-        全站 8 大导览与发音页 + 86 幅高清实景真迹图 + 30 段意大利语真人原声合计仅约 <strong>4.0 MB</strong>。出发前连 Wi-Fi 点一次，进厚墙展厅或地下餐厅断网也能秒开看图听发音。
+        全站 9 大导览与美食菜单页 + 88 幅高清实景真迹图 + 30 段意大利语真人原声合计仅约 <strong>4.1 MB</strong>。出发前连 Wi-Fi 点一次，进厚墙展厅或地下餐厅断网也能秒开看图听发音。
       </p>
       <button class="seg-btn active" id="btnPrecache" style="width:100%;min-height:44px;font-size:14.5px;" onclick="runOfflineVerify()">⚡ 一键预下载并核验真实离线缓存</button>
       <div id="offlineList" style="margin-top:10px;"></div>
       <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-muted);">
-        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（86张） ↗</a>
+        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（88张） ↗</a>
         <button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;font-size:12px;" onclick="clearLocalProgress()">重置本机打卡</button>
       </div>
     </section>
@@ -298,7 +298,7 @@ const GLOBAL_INDEX = [
 ];
 
 const VENUE_ASSETS = [
-  { page: "food.html", name: "饮食人文解剖与全餐厅菜单", imgs: [] },
+  { page: "food.html", name: "饮食人文解剖与全餐厅菜单", imgs: ["assets/landmarks/italy_food_cover.jpg", "assets/landmarks/italy_cafe_cover.jpg"] },
   { page: "phrases.html", name: "意语本地暗语与急救发声卡", imgs: ["assets/audio/01_buongiorno.m4a", "assets/audio/02_buonasera.m4a", "assets/audio/03_grazie.m4a", "assets/audio/04_mi_scusi.m4a", "assets/audio/05_permesso.m4a", "assets/audio/06_non_capisco.m4a", "assets/audio/07_inglese.m4a", "assets/audio/08_al_banco.m4a", "assets/audio/09_un_caffe.m4a", "assets/audio/10_cappuccino.m4a", "assets/audio/11_senza_zucchero.m4a", "assets/audio/12_granita.m4a", "assets/audio/13_affogato.m4a", "assets/audio/14_gelato.m4a", "assets/audio/15_tavolo_due.m4a", "assets/audio/16_acqua_naturale.m4a", "assets/audio/17_acqua_frizzante.m4a", "assets/audio/18_dividiamo.m4a", "assets/audio/19_lampredotto.m4a", "assets/audio/20_al_sangue.m4a", "assets/audio/21_senza_glutine_allergia.m4a", "assets/audio/22_il_conto.m4a", "assets/audio/23_carta.m4a", "assets/audio/24_tax_free.m4a", "assets/audio/25_quanto_costa.m4a", "assets/audio/26_bagno.m4a", "assets/audio/27_binario.m4a", "assets/audio/28_foto.m4a", "assets/audio/29_no_grazie.m4a", "assets/audio/30_aiuto.m4a"] },
   { page: "landmarks.html", name: "四城户外必逛地标", imgs: ["assets/landmarks/accademia_bridge.jpg", "assets/landmarks/acqua_alta.jpg", "assets/landmarks/arco_della_pace.jpg", "assets/landmarks/bocca_verita.jpg", "assets/landmarks/bridge_of_sighs.jpg", "assets/landmarks/burano_island.jpg", "assets/landmarks/castel_sant_angelo.jpg", "assets/landmarks/love_sculpture.jpg", "assets/landmarks/murano_island.jpg", "assets/landmarks/pantheon_rome.jpg", "assets/landmarks/piazza_navona.jpg", "assets/landmarks/piazza_signoria.jpg", "assets/landmarks/piazza_venezia.jpg", "assets/landmarks/piazzale_michelangelo.jpg", "assets/landmarks/pincio_sunset.jpg", "assets/landmarks/pisa_tower.jpg", "assets/landmarks/ponte_vecchio.jpg", "assets/landmarks/rialto_bridge.jpg", "assets/landmarks/san_marco_square.jpg", "assets/landmarks/sant_ignazio.jpg", "assets/landmarks/santa_croce.jpg", "assets/landmarks/sforza_castle.jpg", "assets/landmarks/spanish_steps.jpg", "assets/landmarks/trevi_fountain.jpg"] },
   { page: "colosseum.html", name: "斗兽场与广场", imgs: ["assets/art/arch_constantine.jpg", "assets/art/arch_titus.jpg", "assets/art/basilica_maxentius.jpg", "assets/art/colosseum_attic.jpg", "assets/art/colosseum_ext.jpg", "assets/art/colosseum_hypogeum.jpg", "assets/art/house_of_augustus.jpg", "assets/art/palatine_hill.jpg", "assets/art/roman_forum.jpg", "assets/art/temple_caesar.jpg"] },
@@ -384,7 +384,7 @@ async function runOfflineVerify() {
     return;
   }
 
-  const cacheKey = `italy-art-guide:${reg.scope}:v9`;
+  const cacheKey = `italy-art-guide:${reg.scope}:v10`;
   const cache = await caches.open(cacheKey);
   btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 

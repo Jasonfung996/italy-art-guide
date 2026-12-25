@@ -1,6 +1,6 @@
-/* Scoped Service Worker v9 — Safe for GitHub Pages Multi-Repo Origins + Food Culture & Real Menus */
+/* Scoped Service Worker v10 — Safe for GitHub Pages Multi-Repo Origins + Editorial Cover Photos */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v9`;
+const CACHE_NAME = `${SCOPE_PREFIX}v10`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -90,6 +90,8 @@ const ART_IMAGES = [
   "./assets/landmarks/bridge_of_sighs.jpg",
   "./assets/landmarks/burano_island.jpg",
   "./assets/landmarks/castel_sant_angelo.jpg",
+  "./assets/landmarks/italy_cafe_cover.jpg",
+  "./assets/landmarks/italy_food_cover.jpg",
   "./assets/landmarks/love_sculpture.jpg",
   "./assets/landmarks/murano_island.jpg",
   "./assets/landmarks/pantheon_rome.jpg",
