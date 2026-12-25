@@ -153,8 +153,18 @@ try {
     </section>
 
     <section class="card" id="historyPrep" style="scroll-margin-top:118px;margin-top:16px;">
-      <h2 style="font-size:17.5px;margin:0 0 4px;">📖 四城历史脉络 & 大师恩怨 3 分钟速读</h2>
-      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 10px;">候机、坐高铁或排队时翻两眼，进馆立刻看懂谁是金主、谁跟谁较劲。</p>
+      <h2 style="font-size:17.5px;margin:0 0 4px;">📖 行前导读：四大时代风格 & 四城历史脉络（3 分钟剧透后面看什么）</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 10px;">候机、坐高铁或排队时翻两眼，进上方 6 大场馆与露天名胜立刻看懂时代密码、金主与大师恩怨。</p>
+
+      <details>
+        <summary>🏛️ 先懂 4 个时代风格：3 秒认出你后面要进的每座殿堂</summary>
+        <div class="det-body">
+          <p><strong>1. 古罗马帝国（公元前–4世纪）：</strong>半圆拱券 + 巨型混凝土穹顶 + 柱式叠层 → 对应 <a href="colosseum.html" style="color:var(--gold);font-weight:700;">斗兽场&amp;广场</a>、<a href="landmarks.html#z1" style="color:var(--gold);font-weight:700;">万神殿</a>。</p>
+          <p><strong>2. 哥特式（12–15世纪）：</strong>尖拱 + 满屋顶飞扶壁尖塔 + 巨型彩绘玻璃 → 对应 <a href="milan.html" style="color:var(--gold);font-weight:700;">米兰大教堂 135 座尖塔</a>。</p>
+          <p><strong>3. 文艺复兴（15–16世纪）：</strong>绝对对称 + 几何比例 + 古典人体美与科学透视 → 对应 <a href="florence.html" style="color:var(--gold);font-weight:700;">大卫&amp;百花穹顶</a>、<a href="uffizi.html" style="color:var(--gold);font-weight:700;">乌菲兹</a>、<a href="vatican.html" style="color:var(--gold);font-weight:700;">雅典学院</a>。</p>
+          <p><strong>4. 巴洛克（17世纪）：</strong>奢华金箔 + 扭曲动态 + 电影聚光灯般戏剧光影 → 对应 <a href="borghese.html" style="color:var(--gold);font-weight:700;">博尔盖塞贝尔尼尼雕塑</a>、<a href="vatican.html" style="color:var(--gold);font-weight:700;">圣彼得广场</a>、<a href="landmarks.html#z1" style="color:var(--gold);font-weight:700;">许愿池&amp;依纳爵假穹顶</a>。</p>
+        </div>
+      </details>
 
       <details>
         <summary>🏛️ 罗马：从帝国废墟到巴洛克双雄争霸</summary>
@@ -203,7 +213,7 @@ try {
       <button class="seg-btn active" id="btnPrecache" style="width:100%;min-height:44px;font-size:14.5px;" onclick="runOfflineVerify()">⚡ 一键预下载并核验真实离线缓存</button>
       <div id="offlineList" style="margin-top:10px;"></div>
       <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-muted);">
-        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（47张） ↗</a>
+        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（86张） ↗</a>
         <button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;font-size:12px;" onclick="clearLocalProgress()">重置本机打卡</button>
       </div>
     </section>
@@ -361,7 +371,7 @@ async function runOfflineVerify() {
     return;
   }
 
-  const cacheKey = `italy-art-guide:${reg.scope}:v7`;
+  const cacheKey = `italy-art-guide:${reg.scope}:v8`;
   const cache = await caches.open(cacheKey);
   btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 

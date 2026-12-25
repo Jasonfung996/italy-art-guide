@@ -1,6 +1,6 @@
-/* Scoped Service Worker v7 — Safe for GitHub Pages Multi-Repo Origins + Offline Italian Audio + Mobile Readable Maps */
+/* Scoped Service Worker v8 — Safe for GitHub Pages Multi-Repo Origins + Offline Italian Audio + Mobile Readable Maps */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v7`;
+const CACHE_NAME = `${SCOPE_PREFIX}v8`;
 
 const REQUIRED_SHELL = [
   "./",
