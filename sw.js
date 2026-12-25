@@ -1,10 +1,11 @@
-/* Scoped Service Worker v8 — Safe for GitHub Pages Multi-Repo Origins + Offline Italian Audio + Mobile Readable Maps */
+/* Scoped Service Worker v9 — Safe for GitHub Pages Multi-Repo Origins + Food Culture & Real Menus */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v8`;
+const CACHE_NAME = `${SCOPE_PREFIX}v9`;
 
 const REQUIRED_SHELL = [
   "./",
   "./index.html",
+  "./food.html",
   "./colosseum.html",
   "./borghese.html",
   "./vatican.html",

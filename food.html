@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const s = localStorage.getItem("italy-color-scheme");
+  if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+} catch (e) {}
+</script>
+<title>意大利饮食人文解剖 & 四城精选餐厅真实菜单</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/guide.css?v=7">
+<style>
+.food-tabs { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+.food-tabs::-webkit-scrollbar { display: none; }
+.f-pill {
+  flex: 0 0 auto; min-height: 38px; padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.f-pill.active { background: var(--gold); border-color: var(--gold); color: #FFFDF9; }
+.culture-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow); border-top: 3px solid var(--gold);
+}
+.culture-card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.culture-tag {
+  display: inline-block; font-size: 12px; font-weight: 700; color: var(--gold);
+  background: var(--gold-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 7px;
+}
+.origin-p { font-size: 14.5px; color: var(--text); margin: 0 0 10px; line-height: 1.65; }
+.cut-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+.cut-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 3.5px solid var(--gold);
+  border-radius: 0 10px 10px 0; padding: 10px 12px;
+}
+.cut-box.blue { border-left-color: var(--blue); }
+.cut-box.ruby { border-left-color: var(--ruby); }
+.cut-box.olive { border-left-color: var(--olive); }
+.cut-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.cut-it { font-size: 12.8px; color: var(--gold); font-weight: 700; }
+.cut-box.blue .cut-it { color: var(--blue); }
+.cut-box.ruby .cut-it { color: var(--ruby); }
+.cut-box.olive .cut-it { color: var(--olive); }
+.cut-desc { font-size: 13.8px; color: var(--text-muted); line-height: 1.55; margin-top: 4px; }
+.cut-desc b { color: var(--text); }
+
+.rest-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 15px; margin-bottom: 13px; box-shadow: var(--shadow);
+}
+.rest-card.star { border-top: 3px solid var(--gold); }
+.rest-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.rest-name { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.rest-badge {
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--gold); white-space: nowrap;
+}
+.rest-meta { font-size: 13px; color: var(--text-muted); margin: 4px 0 9px; line-height: 1.45; }
+.menu-group { margin: 8px 0; }
+.menu-cat {
+  font-size: 12.5px; font-weight: 800; color: var(--blue); letter-spacing: 0.3px;
+  margin-bottom: 5px; display: flex; align-items: center; gap: 5px;
+}
+.dish-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dish-item {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 8px 10px; font-size: 13.8px; line-height: 1.5;
+}
+.dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.dish-it { font-weight: 800; color: var(--text); font-size: 14.2px; }
+.dish-price { font-weight: 800; color: var(--gold); font-size: 13px; white-space: nowrap; }
+.dish-cn { color: var(--text-muted); font-size: 13.2px; margin-top: 2px; }
+.dish-cn b { color: var(--text); }
+.rest-tip {
+  margin-top: 9px; padding: 8px 10px; border-radius: 9px; font-size: 13.2px;
+  background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  color: var(--text); line-height: 1.48;
+}
+.rest-tip.warn { background: var(--ruby-soft); border-color: color-mix(in srgb, var(--ruby) 45%, transparent); }
+.hidden-sec { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="top-row">
+      <a class="back-hub" href="index.html">← 总目录</a>
+      <div class="brand">🍝 意大利饮食人文 &amp; 餐厅菜单</div>
+      <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换深浅色">☀️</button>
+    </div>
+    <div class="search-row">
+      <input class="search-input" id="foodSearch" type="search" placeholder="🔍 搜餐厅/菜名/部位：猪颊肉 / 牛肚 / 菲力 / 鳕鱼 / Paoli / Luini...">
+      <button class="search-clear" id="foodClear" onclick="clearFoodSearch()">✕</button>
+    </div>
+    <div class="mode-bar">
+      <button class="seg-btn active" id="tabCulture" onclick="switchView('culture')">📖 饮食人文 &amp; 部位口感解剖</button>
+      <button class="seg-btn" id="tabMenus" onclick="switchView('menus')">📋 四城精选餐厅真实菜单</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card hero" style="margin-top:12px;">
+    <h1>吃懂意大利：食材部位、口感差异与真实菜单</h1>
+    <p class="hero-sub">点餐直接说英语完全没问题——真正值得花时间懂的，是盘子里的历史人文、肉和奶酪到底是什么部位，以及走进每家店点哪几道最地道！</p>
+    <div class="rule-banner gold" style="margin:0;">
+      <strong>🗣️ 英语替代不了的 6 个点单暗语：</strong><code>Al banco</code>（吧台站喝省3倍）｜<code>Senza zucchero</code>（不加糖）｜<code>Al sangue</code>（T骨三分熟）｜<code>Salsa verde</code>（牛肚包青酱）｜<code>Acqua naturale</code>（无气水）｜<code>Coperto</code>（合法餐位费，付了不用再给小费）。更多急救发声 👉 <a href="phrases.html" style="text-decoration:underline;font-weight:800;">精简意语发声卡 ↗</a>
+    </div>
+  </section>
+
+  <!-- VIEW 1: FOOD CULTURE & ANATOMY -->
+  <div id="viewCulture">
+    <div class="food-tabs" id="cultureFilterBar">
+      <button class="f-pill active" onclick="filterCulture('all', this)">全部 6 篇</button>
+      <button class="f-pill" onclick="filterCulture('rome', this)">🏛️ 罗马意面与猪部位</button>
+      <button class="f-pill" onclick="filterCulture('florence', this)">🎨 佛罗伦萨牛肚与T骨</button>
+      <button class="f-pill" onclick="filterCulture('cheese', this)">🧀 火腿与奶酪图谱</button>
+      <button class="f-pill" onclick="filterCulture('venice', this)">🎭 威尼斯鳕鱼与酒馆</button>
+      <button class="f-pill" onclick="filterCulture('milan', this)">👠 米兰烩饭与炸牛排</button>
+      <button class="f-pill" onclick="filterCulture('cafe', this)">☕ 咖啡与真Gelato</button>
+    </div>
+    <div id="cultureContainer"></div>
+  </div>
+
+  <!-- VIEW 2: REAL RESTAURANT MENUS -->
+  <div id="viewMenus" class="hidden-sec">
+    <div class="food-tabs" id="cityFilterBar">
+      <button class="f-pill active" onclick="filterCity('all', this)">全部四城（28家）</button>
+      <button class="f-pill" onclick="filterCity('rome', this)">🏛️ 罗马（11家）</button>
+      <button class="f-pill" onclick="filterCity('florence', this)">🎨 佛罗伦萨 &amp; 比萨（7家）</button>
+      <button class="f-pill" onclick="filterCity('venice', this)">🎭 威尼斯 &amp; 彩色岛（6家）</button>
+      <button class="f-pill" onclick="filterCity('milan', this)">👠 米兰（4家）</button>
+    </div>
+    <div id="menusContainer"></div>
+  </div>
+</main>
+
+<script src="assets/guide.js"></script>
+<script>
+const CULTURE_TOPICS = [
+  {
+    cat: "rome",
+    badge: "🏛️ 罗马饮食人文 · 四大意面演化史 & 猪肉/面条解剖",
+    title: "为什么罗马四大意面只认「猪颊肉」，绝不用培根和奶油？",
+    origin: "罗马四大国宝意面不是各自独立的菜，而是一条跨越几百年的「穷人牧羊人→大航海时代→二战酒馆」进化树！一切起点都在亚平宁山脉的牧羊人行囊里：耐放的干硬绵羊奶酪（Pecorino）、黑胡椒、猪颊肉干，以及后来从美洲漂洋过海的番茄。",
+    cuts: [
+      {
+        tone: "ruby",
+        name: "1. 腌猪颊肉 vs 猪五花 vs 烟熏培根（口感天差地别！）",
+        it: "Guanciale（猪腮帮/下巴） vs Pancetta（猪五花） vs Bacon（烟熏培根）",
+        desc: "<b>Guanciale（猪颊肉）</b>脂肪占比高达 60–70% 且风干不烟熏，下锅慢煸会逼出清澈甘甜的猪油，瘦肉部分焦脆如脆壳、肥肉入口即化不腻，正是罗马意的灵魂油脂；<b>Pancetta（猪腹五花）</b>瘦肉多、油脂香偏弱；美式 <b>Bacon</b> 带强烈木烟熏味，一旦放进罗马面会彻底盖死羊奶酪的鲜香！"
+      },
+      {
+        tone: "gold",
+        name: "2. 四大国宝意面进化族谱（一顿吃懂罗马 400 年）",
+        it: "Cacio e Pepe → Gricia → Amatriciana / Carbonara",
+        desc: "<b>① Cacio e Pepe（黑胡椒奶酪面）</b>：最原始的牧羊人干粮，只用绵羊奶酪+黑胡椒+含淀粉煮面水摇出浓稠白酱；<br><b>② Gricia（白酱猪颊肉面·鼻祖）</b>：往黑胡椒奶酪里加焦脆猪颊肉，番茄传入欧洲前的老祖宗；<br><b>③ Amatriciana（番茄猪颊肉面）</b>：17–18 世纪在 Gricia 里加入新大陆番茄慢熬，酸甜咸香最讨喜；<br><b>④ Carbonara（培根蛋面）</b>：在 Gricia 基础上关火离炉，靠面条余温把蛋黄与羊奶酪裹成金黄丝绒酱（常见起源说与二战后盟军鸡蛋培根配给及罗马酒馆改良有关；<b>传统绝对不加一滴淡奶油！</b>）。"
+      },
+      {
+        tone: "blue",
+        name: "3. 为什么不同酱配不同面？（意面形状的物理挂酱学）",
+        it: "Tonnarelli · Rigatoni · Bucatini · Spaghetti",
+        desc: "<b>Tonnarelli（罗马手切方粗面）</b>横截面呈方形、表面粗糙带蛋香，最挂浓稠的 Cacio e Pepe 奶酪糊；<b>Rigatoni（大罗纹通心管）</b>粗管带竖纹，猪颊肉丁和浓郁蛋黄酱直接钻进管子里，每口爆汁；<b>Bucatini（粗空心吸管面）</b>中间有一根细孔，专门兜住酸甜的 Amatriciana 番茄汁！"
+      }
+    ],
+    story: "罗马菜还保留着古罗马「第五四分之一（Quinto Quarto）」传统——古代屠宰场把上等好肉（前四个四分之一）分给贵族教士，留给罗马平民的就是牛尾、牛肚、猪颊肉等下水边角料，平民反而用慢炖与重香料把它们做成了今天全城最贵的非遗名菜！"
+  },
+  {
+    cat: "florence",
+    badge: "🎨 佛罗伦萨解剖课 · 街头牛肚包 vs 贵族 T 骨牛排",
+    title: "牛的 4 个胃哪块做牛肚包？一块 T 骨两边为什么是两种肉？",
+    origin: "佛罗伦萨的餐桌藏着文艺复兴最迷人的阶层对照：白天纺织工人在市场门口捧着热汤「牛第四个胃」续命，夜晚美第奇贵族和圣洛伦佐节庆广场上则架起炭火烤起比字典还厚的白牛 T 骨牛排！",
+    cuts: [
+      {
+        tone: "olive",
+        name: "1. 牛肚包解剖：为什么不是毛肚/蜂窝肚，而是第 4 胃「皱胃」？",
+        it: "Lampredotto（皱胃/真胃） vs Trippa（前三个胃）",
+        desc: "牛有 4 个胃：平时常见脆弹的蜂窝肚/毛肚叫 <b>Trippa</b>（佛罗伦萨用番茄慢炖成 <i>Trippa alla Fiorentina</i>）；而街边牛肚包独用最柔软的<b>第 4 胃（皱胃 Lampredotto）</b>！老板切肉时其实会混切两个部位：<b>Gala（带褶皱的薄边）</b>软绵如花边、疯狂吸汤汁，<b>Spannocchia（厚实平滑部分）</b>嫩糯滑弹、肉感饱满。切碎夹进沾了卤汤的脆壳面包，淋上欧芹蒜香<b>青酱（Salsa verde）</b>与微辣红油，毫无腥味！"
+      },
+      {
+        tone: "ruby",
+        name: "2. 佛罗伦萨 T 骨牛排解剖：一根 T 字骨，同时吃下两大顶级部位！",
+        it: "Filetto（菲力里脊） + Controfiletto（西冷外脊）",
+        desc: "正宗 <b>Bistecca alla Fiorentina</b> 必须从牛腰部厚切 3–4 指（通常 1kg–1.5kg 起切，两人分食），中间 T 形骨将牛排一分为二：<br>• <b>小侧 = Filetto（菲力/里脊）</b>：牛身上运动最少的嫩肉，几乎零筋膜，咬下去如黄油般极度柔嫩；<br>• <b>大侧 = Controfiletto（西冷/外脊）</b>：外沿带一圈烤到微焦的甘甜脂肪，肉纤维紧实、牛肉脂香爆发力极强！<br><b>为什么必须三分熟（Al sangue）？</b>传统托斯卡纳白牛（Chianina）精瘦脂肪少，高温碳烤 4–5 分钟锁汁后切开呈玫瑰红（那是肌红蛋白肉汁，绝非生血！），若烤到七分熟以上会瞬间变柴！"
+      }
+    ],
+    story: "冷知识：Bistecca 这个意大利词竟然是「英语音译」！16 世纪美第奇家族在圣洛伦佐节庆广场当街架碳烤整头大牛排分给市民，在场的英国骑士一边大嚼一边高喊 “Beef steak! Beef steak!”，佛罗伦萨人照着发音记成了 Bistecca，一叫就是五百年！"
+  },
+  {
+    cat: "cheese",
+    badge: "🧀 帕尼尼与餐前冷盘必懂 · 意式火腿 & 奶酪部位口感图谱",
+    title: "进 All'Antico Vinaio 或酒馆点冷盘，30 秒分清 4 种火腿 + 4 种奶酪",
+    origin: "在意大利吃三明治（Schiacciata / Panino）或餐前冷盘拼盘（Tagliere），菜单上全是密密麻麻的肉名和奶酪名。分清它们的「取自猪的哪个部位 + 熟成方式」，立刻就知道入口是咸鲜、滑嫩还是奶爆！",
+    cuts: [
+      {
+        tone: "ruby",
+        name: "火腿 4 大金刚（部位 & 口感速对照）",
+        it: "Prosciutto Crudo · Mortadella · Finocchiona · Bresaola",
+        desc: "• <b>Prosciutto Crudo（帕尔马/圣丹尼尔生火腿）</b>：猪后腿只用海盐风干 12–24 个月，切薄如蝉翼，<b>口感丝滑咸鲜带坚果回甘</b>；<br>• <b>Mortadella（博洛尼亚大肉肠）</b>：细腻猪肉糜嵌入方块猪背脂与翠绿开心果低温烘熟，<b>口感粉嫩滑弹、脂香浓郁不咸</b>（All'Antico Vinaio 爆款 <i>La Paradiso</i> 的核心！）；<br>• <b>Finocchiona / Sbriciolona（托斯卡纳茴香萨拉米）</b>：中世纪黑胡椒太贵，托斯卡纳人改用野生茴香籽腌猪肩/五花碎肉，<b>口感软润带咀嚼感、满口清爽茴香草本香</b>（<i>La Favolosa</i> 的核心！）；<br>• <b>Bresaola（伦巴第风干牛肉）</b>：牛后腿精瘦肉风干 2–3 个月，几乎零脂肪，色如红宝石，挤柠檬配芝麻菜吃<b>清爽微韧</b>。"
+      },
+      {
+        tone: "gold",
+        name: "奶酪 4 大主角（奶源 & 熟成度口感对照）",
+        it: "Parmigiano · Pecorino · Burrata/Stracciatella · Gorgonzola",
+        desc: "• <b>Parmigiano Reggiano（帕玛森）</b>：牛奶熟成 24–36 个月，咬得到细小白色氨基酸结晶（酪氨酸），<b>鲜甜脆香如味精</b>；<br>• <b>Pecorino（绵羊奶酪）</b>：绵羊奶制成，罗马款咸度更锐利辛香，托斯卡纳款偏温润奶甜；<br>• <b>Burrata / Stracciatella（布拉塔/撕丝奶油酪）</b>：水牛/鲜牛奶做成，切开外皮会流出浸满鲜奶油的手撕奶酪丝（Stracciatella），<b>冰凉爆浆、像咸味稀奶油</b>；<br>• <b>Gorgonzola（蓝纹奶酪）</b>：米兰周边伦巴第特产，甜口 <i>Dolce</i> 像黄油般绵软醇厚，微带菌香，配土豆团子 Gnocchi 绝配。"
+      }
+    ],
+    story: "意大利的火腿与奶酪受欧盟 DOP（原产地保护）严格立法：比如帕尔马火腿只能用吃帕玛森奶酪副产品「乳清」长大的猪，这也是为什么帕尔马火腿自带独特奶香回甘的秘密！"
+  },
+  {
+    cat: "venice",
+    badge: "🎭 威尼斯水城饮食人文 · 远洋水手保鲜史 & 运河下酒菜",
+    title: "为什么威尼斯爱吃北极风干鳕鱼、酸甜沙丁鱼和橘色 Spritz？",
+    origin: "威尼斯建在没有农田、没有牧场的海上泻湖泥沼里，一千年来的美食基因全是「远洋航海保鲜智慧 + 泻湖小海鲜」——每一道听起来怪奇的名菜，背后都有一段海上商贸传奇！",
+    cuts: [
+      {
+        tone: "blue",
+        name: "1. 风干鳕鱼泥：1432 年一场北极海难带来的威尼斯国菜",
+        it: "Baccalà Mantecato（原料其实是北极风干鳕鱼 Stoccafisso！）",
+        desc: "1432 年威尼斯商船遇风暴漂流到挪威北极圈罗弗敦群岛，船长奎里尼发现维京人把北极真鳕鱼<b>不加盐、全靠寒风吹干成木棒状（Stoccafisso）</b>竟能存放数年不腐！带回威尼斯后成为天主教周五禁肉日最顶级的蛋白。厨师把鱼干泡水数日煮熟去骨，边加橄榄油/植物油边剧烈搅打，让鱼肉胶质乳化成<b>如鲜奶油般雪白绵密、入口即化、毫无鱼腥</b>的慕斯，抹在烤脆玉米糕（Polenta）或法棍片上绝了！（区别：外地盐腌鳕鱼 <i>Baccalà salato</i> 偏咸韧成块，威尼斯人却习惯把风干鳕鱼也叫 Baccalà。）"
+      },
+      {
+        tone: "gold",
+        name: "2. 酸甜洋葱沙丁鱼 & 泻湖墨鱼/虾虎鱼",
+        it: "Sarde in Saor · Nero di Seppia · Risotto di Gò",
+        desc: "• <b>Sarde in Saor</b>：古代水手出海数月，为防止炸好的沙丁鱼腐败并防坏血病，用大量炒软白洋葱+白葡萄酒醋层层封腌，再撒上东方贸易带回的<b>松子与葡萄干</b>——放两天入味后，鱼肉鲜嫩、洋葱酸甜微脆、夹着坚果香；<br>• <b>Spaghetti al Nero di Seppia（墨鱼面）</b>：泻湖浅滩盛产肥嫩墨鱼（Seppia），肉切条炒甜、墨囊熬汁自带海洋鲜甜（完全不腥！）；<br>• <b>Risotto di Gò（彩色岛名菜）</b>：用泻湖泥底小虾虎鱼（Gò）熬出极其鲜甜的奶白色鱼汤煮烩饭，鱼肉滤掉只取鲜魂。"
+      },
+      {
+        tone: "ruby",
+        name: "3. Cicchetti 运河下酒菜 & Spritz 是奥地利人「兑水」发明的！",
+        it: "Bàcaro 小酒馆 · Aperol Spritz vs Select Spritz",
+        desc: "威尼斯人下班爱挤在叫 <b>Bàcaro</b> 的百年小酒馆吧台站着，花 €2–€3 拿几块叫 <b>Cicchetti</b> 的小面包片（顶上堆着鳕鱼泥、腌章鱼、烤火腿或炸海鲜），配一杯橘红色 <b>Spritz</b>。19 世纪奥地利占领威尼斯时，奥地利士兵觉得本地白葡萄酒太烈，总让酒保往里“喷一点水”（德语 <i>spritzen</i>），后来升级成起泡酒 Prosecco + 苏打水 + 苦味利口酒：<b>Aperol</b> 偏柑橘清甜适合大众，<b>Select</b> 是 1920 年诞生在威尼斯本土的深红微苦草本款，配一枚大绿橄榄最地道！"
+      }
+    ],
+    story: "威尼斯还和「提拉米苏（Tiramisù，意为“带我走/提提神”）」息息相关——它诞生在威尼斯大陆后花园特雷维索（Treviso），用浓缩咖啡、马斯卡彭鲜奶酪与手指饼干做成，正宗老派版本其实可以完全不含酒精，全靠咖啡因和奶香瞬间回血！"
+  },
+  {
+    cat: "milan",
+    badge: "👠 米兰伦巴第饮食人文 · 黄金烩饭传说 & 炸小牛排恩怨",
+    title: "为什么意式烩饭米芯发硬？米兰炸小牛排分「厚切」和「大象耳朵」",
+    origin: "地处阿尔卑斯山脚下的波河平原，米兰饮食不像南意那样用橄榄油和番茄，而是彻底的「黄油、大米、奶酪、小牛肉」北方富庶画风——精致、浓郁、自带奥匈帝国与公爵宫廷的豪奢气派！",
+    cuts: [
+      {
+        tone: "gold",
+        name: "1. 藏红花黄金烩饭：教堂彩窗学徒的“婚礼恶作剧”",
+        it: "Risotto alla Milanese（配慢炖带骨牛膝 Ossobuco）",
+        desc: "传说 1574 年修米兰大教堂彩绘玻璃时，有位总爱拿昂贵藏红花当黄色颜料的学徒被同伴取笑，他在师傅女儿婚礼上干脆把藏红花倒进大锅米饭，端出来金光闪闪、异香扑鼻，从此名震全城！<br><b>工艺与口感秘密：</b>必须用高淀粉短圆米（<b>Carnaroli</b> 或 <b>Arborio</b>），生米直接用黄油/牛骨髓炒香，分次舀入滚烫肉高汤不停搅拌逼出米浆，关火后拌入<b>冰块黄油+帕玛森奶酪疯狂乳化（Mantecatura）</b>。成品外层像丝绒浓汤，米芯留一丝弹牙嚼劲（<b>Al dente</b>，绝不是没煮熟夹生！）。最顶级的吃法是旁边卧一块慢炖带骨小牛胫骨 <b>Ossobuco</b>——中间那个骨洞里的<b>软糯骨髓（Midollo）</b>拌进金黄米饭里，香到封神！"
+      },
+      {
+        tone: "ruby",
+        name: "2. 米兰炸小牛排：两种厚度，两种截然不同的快乐！",
+        it: "Cotoletta alla Milanese（带骨小牛肋排 Costata di vitello）",
+        desc: "米兰和维也纳吵了一百年谁先发明了炸肉排（1134 年米兰圣安布罗斯修道院宴席文献里就已记载 <i>lumbolos cum panitio</i>）。正宗米兰版绝不用猪排，而是用<b>带骨小牛肋排</b>裹蛋液面包糠，用去除了水分的<b>澄清黄油（Burro chiarificato）</b>炸至金黄：<br>• <b>传统厚切带骨版</b>（如 Trattoria Milanese）：肉厚约 2cm，外皮薄酥、咬开里面呈微粉嫩多汁、奶香肉嫩；<br>• <b>“大象耳朵（Orecchia di elefante）”版</b>：把肉排捶打到比脸还大、薄如纸片，整片香酥脆响像巨型肉片薯片！挤上新鲜黄柠檬汁瞬间解腻！"
+      }
+    ],
+    story: "米兰另一个全城排队的街头神物是大教堂旁的 <b>Panzerotto（Luini 炸馅饼）</b>——它其实不是米兰原生菜，而是 1949 年来自意大利南部普利亚的 Luini 家族把家乡半月形油炸番茄芝士面饼带到米兰，靠刚出炉滚烫拉丝的极致快感征服了全城上班族！"
+  },
+  {
+    cat: "cafe",
+    badge: "☕🍨 意式咖啡与手工 Gelato · 物理工艺与防坑法则",
+    title: "为什么意大利的 Gelato 比美式冰淇淋更绵密不冻牙？",
+    origin: "在意大利，每天一杯 €1.5 的站吧浓缩和一支 €3.5 的手工 Gelato，就是最便宜也最高级的日常人文体验。",
+    cuts: [
+      {
+        tone: "olive",
+        name: "1. 真手工 Gelato vs 美式 Ice Cream（3 个物理真相）",
+        it: "低空气 · 低乳脂 · 高品尝温度 = 口感绵密浓香不糊嘴",
+        desc: "• <b>空气含量（Overrun）</b>：美式冰淇淋狂打 50% 以上空气吃起来像泡沫；意式 Gelato 慢速搅拌只含 <b>20–30% 空气</b>，密度极高、每一勺都扎实丝滑；<br>• <b>乳脂更低</b>：Gelato 用全脂牛奶为主（乳脂约 4–8%，美式多用稀奶油达 14–20%），脂肪不会糊住舌头味蕾，水果和坚果原香瞬间炸开；<br>• <b>温度更高</b>：保存约 -12°C（美式 -18°C 以下），入口不冰牙、立刻化开！<br><b>避坑铁律：</b>堆成高耸荧光色大雪山的都是打满空气与乳化剂的游客坑；<b>藏在不锈钢金属盖筒（Pozzetti）里、开心果呈暗哑土绿、香蕉呈自然米白</b>的才是顶级真手工！"
+      },
+      {
+        tone: "blue",
+        name: "2. 咖啡吧台 4 款最实用点法（看清奶量与时间）",
+        it: "Espresso · Macchiato · Cappuccino · Affogato",
+        desc: "• <b>Un caffè（意式浓缩）</b>：只有 25–30ml，顶上浮着一层榛子色油脂 <i>Crema</i>，3 口喝完提神醒脑，全天任何时段都能点；<br>• <b>Caffè Macchiato（玛奇朵）</b>：浓缩上只点一小勺绵密热奶泡，怕苦又想下午喝咖啡的首选；<br>• <b>Cappuccino（卡布奇诺）</b>：浓缩 + 大量热奶 + 厚奶泡，意大利人只在<b>上午 11 点前配牛角包</b>当早餐（当然下午点店员也会给你做，只是本地人会心一笑）；<br>• <b>Affogato al Caffè（阿芙佳朵，意为“淹死在咖啡里”）</b>：滚烫浓缩直接浇在手工蛋奶冰淇淋（<i>Gelato alla crema</i>）上，苦香冰火交融！"
+      }
+    ],
+    story: "进百年老咖啡馆（如罗马金杯 Tazza d'Oro、米兰 Marchesi、佛罗伦萨 Gilli）记住「两步走」：先去收银台（Cassa）报想喝的、付款拿小票，再把小票放在吧台（Banco）递给咖啡师——这能帮你省下 2–3 倍的坐桌服务费！"
+  }
+];
+
+const RESTAURANTS = [
+  // ============ ROME (11) ============
+  {
+    city: "rome", day: "Day 1", star: true,
+    name: "Lume - Osteria alle scalette",
+    sub: "罗马 Prati 现代创意意式小馆 · 近梵蒂冈 · 人均约 €35–50",
+    note: "不走老套游客菜单，按季每年换 3 次菜，食材与松露水准极高（圣诞当日需确认营业）。",
+    groups: [
+      { cat: "前菜 Antipasti（€13–16）", dishes: [
+        { it: "Battuto di Fassona", p: "€14", cn: "<b>皮埃蒙特白牛生牛肉塔塔</b>：瘦嫩无筋，配浓郁牛骨汁、树莓微酸解腻" },
+        { it: "Polpo con gazpacho e yogurt", p: "€16", cn: "<b>低温嫩章鱼</b>：配冷番茄汤、酸奶、橄榄与罗勒，弹嫩清新" },
+        { it: "Pan Brioche con tartare di tonno", p: "€13", cn: "<b>布里欧修金枪鱼塔塔</b>：搭山羊奶酪与柑橘香" }
+      ]},
+      { cat: "意面/烩饭 Primi（€16–22）", dishes: [
+        { it: "Paccheri con ragù d'agnello e aglio nero", p: "€18", cn: "<b>大管面配慢炖羊肉酱</b>：配绵羊奶酪与黑蒜，浓香不膻" },
+        { it: "Linguine con ragù di pesce bianco e bottarga", p: "€22", cn: "<b>扁细面配白鱼肉酱与乌鱼子</b>：鲜味浓郁，带一丝罗望子微酸" },
+        { it: "Tortelli ai crostacei", p: "€20", cn: "<b>海鲜甲壳类意式饺子</b>：淋虾壳浓汤 Bisque，海鲜控必点" }
+      ]},
+      { cat: "主菜 & 甜品 Secondi & Dolci", dishes: [
+        { it: "Petto d'anatra / Bavetta di manzo", p: "€25", cn: "<b>香煎鸭胸</b>配肉汁 或 <b>牛腹侧牛排</b>（纤维香浓有嚼劲）" },
+        { it: "Tiramisù della casa", p: "€8", cn: "<b>自制提拉米苏</b>（饭后收尾很轻盈）" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 1 / 4", star: false,
+    name: "Sciascia Caffè 1919 · Bonci Pizzarium · Old Bridge",
+    sub: "罗马 Prati 民宿步行圈三宝（百年巧克力浓缩 + 方形脆底披萨 + 平价 Gelato）",
+    groups: [
+      { cat: "三家招牌速点", dishes: [
+        { it: "Sciascia｜Caffè al Cioccolato", p: "€2 站喝", cn: "<b>内壁涂融化黑巧的意式浓缩</b>：百年老店镇店神杯，配热羊角包" },
+        { it: "Bonci｜Pizza al Taglio（按重量剪着卖）", p: "约 €5–9", cn: "<b>罗马披萨界米其林</b>：72小时冷发酵蜂窝脆底！必点<b>土豆迷迭香（Patate）</b>、<b>无花果火腿</b>、<b>松露蘑菇</b>" },
+        { it: "Old Bridge｜Gelato 双球/三球", p: "约 €3.5", cn: "<b>开心果（Pistacchio）+ 提拉米苏</b>，梵蒂冈城墙外超大份实惠老店" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 2", star: true,
+    name: "Iari The Vino",
+    sub: "斗兽场旁 Monti 街区温馨小酒馆（Via Frangipane, 27）· 人均 €20–30",
+    note: "性价比很高的罗马菜+红酒小馆，开心果海鲜面口碑极佳，不去预约记得提前取消。",
+    groups: [
+      { cat: "招牌前菜 Antipasti", dishes: [
+        { it: "Frittelle di baccalà fresco", p: "€7", cn: "<b>现炸鲜鳕鱼球</b>：外酥里嫩，下酒开胃神器" },
+        { it: "Praline di pecorino con marmellata", p: "€8", cn: "<b>绵羊奶酪脆球配果酱</b>：咸甜交织" },
+        { it: "Carpaccio di polpo", p: "€18", cn: "<b>薄切章鱼冷盘</b>：弹爽清甜" }
+      ]},
+      { cat: "必点意面 Primi", dishes: [
+        { it: "Fettuccine gamberi e pesto di pistacchio", p: "€20", cn: "<b>⭐ 王牌招牌：鲜虾/龙虾开心果酱宽面</b>：浓郁坚果青酱裹满鲜虾，口碑第一！" },
+        { it: "Tonnarelli Cacio e Pepe / Carbonara", p: "€13–14", cn: "<b>经典罗马手切方粗面</b>：黑胡椒奶酪面 €13 / 猪颊肉蛋黄面 €14" },
+        { it: "Gnocchi alla sorrentina", p: "€11", cn: "<b>番茄拉丝烤土豆团子</b>：软糯酸甜，老少通吃" }
+      ]},
+      { cat: "主菜 & 披萨 Secondi & Pizze", dishes: [
+        { it: "Filetto di manzo alla griglia (300g) / 开心果羊排", p: "€21–22", cn: "<b>碳烤 300g 牛菲力</b>（超嫩无筋）或店家当日招牌<b>开心果碎烤羊排</b>" },
+        { it: "Pizza Margherita / Diavola / Prosciutto Crudo", p: "€9–14", cn: "现烤薄脆披萨：玛格丽特 €9 / 辣肠 €13 / 帕尔马生火腿 €14" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 2", star: false,
+    name: "Regoli Pasticceria · Fatamorgana Monti",
+    sub: "斗兽场周边百年奶油包 + 纯天然创意手工冰淇淋",
+    groups: [
+      { cat: "招牌必点", dishes: [
+        { it: "Regoli｜Maritozzo con la Panna", p: "€3.5", cn: "<b>1916 年罗马最强鲜奶油包</b>：松软布里欧修塞满云朵般不腻鲜奶油" },
+        { it: "Fatamorgana｜Basilico, Noci e Miele", p: "约 €4", cn: "<b>罗勒核桃蜂蜜 Gelato</b>（招牌封神口味！）+ 黑巧橘皮 / 西西里开心果" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 3", star: true,
+    name: "Mariuccia - Campo dè Fiori",
+    sub: "鲜花广场旁人气那不勒斯披萨 & 罗马意面馆（Piazza della Cancelleria, 92）· 人均 €18–28",
+    note: "主打高边蓬松豹纹边那不勒斯披萨（Cornicione）与巨型爆浆炸饭团，氛围极热闹！",
+    groups: [
+      { cat: "必点炸物前菜 Fritti（€3–8）", dishes: [
+        { it: "Supplì Classico / Crocchettone Mortadella e Pistacchio", p: "€3–8", cn: "<b>拉丝番茄炸饭团</b> & <b>巨型博洛尼亚肉肠开心果土豆可乐饼</b>（招牌必点！）" }
+      ]},
+      { cat: "那不勒斯高边披萨 & 意面", dishes: [
+        { it: "Pizza Pistacchiosa（招牌特制）", p: "约 €14–16", cn: "<b>⭐ 开心果布拉塔披萨</b>：整颗流心布拉塔奶酪 + 开心果酱 + 熟肉肠，香到犯规" },
+        { it: "Pizza Margherita / Bufalina / Tartufo", p: "€9–18", cn: "经典水牛芝士玛格丽特 或 黑松露生火腿披萨；另有披萨面团烤三明治 <b>Panuozzo</b>" },
+        { it: "Carbonara / Cacio e Pepe / Amatriciana", p: "€11–16", cn: "手工罗马经典四大意面全齐，两人建议「1 披萨 + 1 意面 + 1 炸物」分吃！" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 3", star: false,
+    name: "金杯咖啡 Tazza d'Oro · Sant'Eustachio · Two Sizes",
+    sub: "万神殿 3 分钟黄金甜品咖啡三角（全在顺路步行圈）",
+    groups: [
+      { cat: "三家精准暗号", dishes: [
+        { it: "Tazza d'Oro｜Granita di Caffè con Panna", p: "约 €4", cn: "<b>双层鲜奶油夹咖啡冰沙</b>（先收银台买票再取；天冷可改热浓缩/热巧）" },
+        { it: "Sant'Eustachio｜Gran Caffè Speciale", p: "约 €3", cn: "<b>超厚绵密焦糖泡沫浓缩</b>（默认加糖，怕甜必说 <code>Senza zucchero</code>）" },
+        { it: "Two Sizes｜Tiramisù（小/大杯）", p: "€2.5–3.5", cn: "<b>五种口味现挖提拉米苏</b>：原味最稳、开心果/焦糖/草莓/花生酱可选" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 4", star: true,
+    name: "Habibi Tunisian Cuisine（梵蒂冈午餐选①）",
+    sub: "梵蒂冈博物馆步行 5 分钟 · 清真突尼斯风味换换胃口 · 人均 €15–25",
+    groups: [
+      { cat: "特色菜单速览", dishes: [
+        { it: "Brik all'Uovo", p: "€9", cn: "<b>突尼斯脆皮半月蛋饺</b>：极薄酥皮包溏心蛋 + 金枪鱼或牛肉末 + 芝士现炸" },
+        { it: "Makloub（Pollo / Manzo / Kofte）", p: "€10", cn: "<b>突尼斯烤折叠披萨卷</b>：烤面饼夹芝士、烤鸡/牛肉/肉丸、辣酱 Harissa 与酸奶酱，超管饱" },
+        { it: "Couscous（羊肉/牛肉/海鲜）", p: "€15–30", cn: "<b>北非古斯米蒸小米饭</b>：吸饱炖肉或海鲜香料汤汁，配烤蔬菜" },
+        { it: "Tajine Tunisien / 现泡薄荷茶", p: "€21", cn: "<b>慢炖柠檬橄榄香料鸡</b>，餐后必配高冲滚烫甜薄荷茶！" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 4", star: true,
+    name: "Borghiciana Pastificio Artigianale（梵蒂冈午餐选②）",
+    sub: "梵蒂冈旁 Borgo Pio 186 · 仅约 6–8 张桌的手工鲜意面作坊 · 人均 €12–20",
+    note: "不接受预约、全凭当日黑板菜单现煮刚压出来的鲜鸡蛋意面，本地口碑炸裂！",
+    groups: [
+      { cat: "每日黑板招牌手工面（€10–18）", dishes: [
+        { it: "Carbonara / Amatriciana / Cacio e Pepe（鲜面版）", p: "€12–15", cn: "<b>当日手擀鲜面</b>配传统罗马酱汁，弹性与蛋香完胜干面" },
+        { it: "Gnocchi al Pesto / Gorgonzola", p: "€12–15", cn: "<b>手工土豆团子</b>：热乎软糯，搭青酱或蓝纹奶酪酱超浓" },
+        { it: "Lasagna / Ravioli / Tagliatelle al Ragù", p: "€12–16", cn: "家常现烤肉酱千层面、手工意式饺子与博洛尼亚慢炖肉酱宽面" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 4", star: false,
+    name: "Phở 1（梵蒂冈午餐选③ · 亚洲胃救星）",
+    sub: "Via Aurelia 74/78 · 步行 23 分 · 越南热汤粉 · 人均 €12–20",
+    groups: [
+      { cat: "解乡愁招牌", dishes: [
+        { it: "Phở Bò / Phở Gà（牛肉/鸡肉/香辣牛肉粉）", p: "约 €12–15", cn: "<b>滚烫牛骨香料河粉</b>，走冷了来一碗瞬间回血" },
+        { it: "Gỏi Cuốn / Chả Giò / Bánh Mì", p: "€6–12", cn: "鲜虾米纸卷、酥炸春卷、越式法棍三明治 + 炼乳冰咖啡" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 4", star: false,
+    name: "La Romana Gelateria · Supplizio 炸饭团",
+    sub: "Prati 百年蛋奶冰淇淋 + 周一正常营业的罗马最强炸饭团",
+    groups: [
+      { cat: "招牌必点", dishes: [
+        { it: "La Romana｜Crema dal 1947 / Bacio di Dama", p: "约 €3.5", cn: "<b>1947 招牌老奶奶蛋奶</b> + 烤杏仁榛子巧，蛋筒底部可要求灌现融热巧酱！" },
+        { it: "Supplizio｜Supplì Classico（周一营业/周日休）", p: "€4–5", cn: "<b>罗马顶级拉丝炸饭团</b>：番茄肉酱饭包马苏里拉，趁热掰开拉丝像电话线" }
+      ]}
+    ]
+  },
+
+  // ============ FLORENCE & PISA (7) ============
+  {
+    city: "florence", day: "Day 5", star: true,
+    name: "Da Nerbone · All'Antico Vinaio · Vivoli · La Carraia",
+    sub: "佛罗伦萨四大国民级街头神店（牛肚包 + 爆款帕尼尼 + 阿芙佳朵 + 桥头 Gelato）",
+    groups: [
+      { cat: "进店直接抄作业菜单", dishes: [
+        { it: "Da Nerbone｜Panino al Lampredotto（08:30–15:00）", p: "约 €5–6", cn: "<b>1872 年中央市场老摊</b>：牛第4胃皱胃慢炖包，必喊加青酱 <code>Salsa verde</code>；不敢吃内脏就点 <b>Panino con il Bollito（慢炖水煮牛肉包）</b>" },
+        { it: "All'Antico Vinaio｜La Favolosa / La Paradiso", p: "约 €9–11", cn: "<b>热烤橄榄油扁面包 Schiacciata</b>：① <b>La Favolosa</b>（茴香萨拉米+绵羊奶酪酱+洋蓟酱+辣茄子）；② <b>La Paradiso</b>（熟肉肠 Mortadella+开心果酱+撕丝奶油酪+开心果碎），极大一份两人分！" },
+        { it: "Vivoli｜La gran crema al caffè（Affogato）", p: "约 €6", cn: "<b>全网刷屏阿芙佳朵鼻祖</b>：热浓缩直接淋在招牌手工蛋奶冰淇淋上（周日常休，Day 5/6 周二三放心冲）" },
+        { it: "La Carraia｜Delizia Carraia（Ponte alla Carraia 桥头）", p: "约 €3", cn: "<b>白巧克力+开心果酱</b>、里科塔芝士配梨，平价天花板" }
+      ]}
+    ]
+  },
+  {
+    city: "florence", day: "Day 5", star: true,
+    name: "Antico Ristorante Paoli 1827",
+    sub: "佛罗伦萨现存最老餐厅（Via dei Tavolini 12/R）· 哥特壁画穹顶 · 人均 €35–55",
+    note: "始于 1827 年，满屋手绘壁画极震撼！适合吃一顿有仪式感的托斯卡纳正餐与松露菜。",
+    groups: [
+      { cat: "百年招牌前菜 & 汤品", dishes: [
+        { it: "Pappa al pomodoro e stracciatella / Ribollita", p: "€12", cn: "<b>托斯卡纳番茄面包糊配奶油酪</b> / <b>百年蔬菜豆子浓汤</b>（冬日暖胃必点！）" },
+        { it: "Tartara alla Paoli（百年招牌）", p: "€24", cn: "<b>帕奥利生牛肉塔塔</b>：配酸豆、红葱、鳀鱼、第戎芥末与生蛋黄" },
+        { it: "Selezione di salumi toscani", p: "€16.8", cn: "<b>托斯卡纳风干火腿冷盘</b>（生火腿 + 茴香萨拉米）" }
+      ]},
+      { cat: "主厨意面 & 季节松露（Primi & Tartufo）", dishes: [
+        { it: "Taglierini alla Paoli", p: "约 €15", cn: "<b>百年招牌细面</b>：豌豆 + 帕尔马火腿 + 松露香" },
+        { it: "Tortelli Mugellani al ragù di Chianina", p: "时价约 €20", cn: "<b>穆杰罗手工土豆馅大饺</b>配托斯卡纳白牛肉慢炖酱" },
+        { it: "Fettuccine al tartufo di stagione", p: "€28", cn: "<b>季节鲜松露帕玛森奶油宽面</b>（冬季常有鲜松露刨片！）" }
+      ]},
+      { cat: "主菜 & 甜品", dishes: [
+        { it: "Bistecca alla Fiorentina / Filetto al pepe verde", p: "按重 / €26", cn: "<b>佛罗伦萨 T 骨牛排</b>（两人分食）或 <b>绿胡椒嫩牛菲力 €26</b>；甜品 Torta della Nonna €6" }
+      ]}
+    ]
+  },
+  {
+    city: "florence", day: "Day 5", star: true,
+    name: "Trattoria Zà Zà（中央市场旁人气老馆）",
+    sub: "Piazza del Mercato Centrale 26r · 松露控与 T 骨天堂 · 人均 €30–50",
+    note: "菜单极其丰富，招牌是各类松露意面与炭烤牛排；如果安排在 Day 5 登穹顶前吃，务必卡准 12:30 场防误点！",
+    groups: [
+      { cat: "核心人气菜单", dishes: [
+        { it: "Tagliolini / Ravioli al Tartufo", p: "€14–20", cn: "<b>⭐ 王牌黑/白松露细面与松露饺子</b>：几乎每桌必点，奶香浓重" },
+        { it: "Gnocchi al Gorgonzola", p: "约 €14", cn: "<b>蓝纹奶酪土豆团子</b>：浓郁醇厚不冲鼻" },
+        { it: "Bistecca alla Fiorentina", p: "€6–7.5 / 100g", cn: "<b>炭烤厚切 T 骨牛排</b>：整块约 1.2–1.5kg（总价约 €75–110，两人合吃正好！）" },
+        { it: "Tagliata di manzo（芝麻菜/黑醋/松露）", p: "€22–28", cn: "<b>单人友好切块炭烤西冷牛排</b>：吃不下 1.2kg T 骨时的最佳平替！" }
+      ]}
+    ]
+  },
+  {
+    city: "florence", day: "Day 5", star: false,
+    name: "Caffè Gilli · Ditta Artigianale · 备选老馆（Casa Torre）",
+    sub: "1733 共和广场百年咖啡馆 + 冠军精品咖啡 + 传统托斯卡纳馆",
+    groups: [
+      { cat: "招牌速览", dishes: [
+        { it: "Caffè Gilli｜Torta Gilli / Tiramisù / Marocchino", p: "€5–12", cn: "<b>1733 年全城最老华丽咖啡馆</b>：招牌黑巧蛋糕、精致水果塔（吧台站喝比坐桌便宜很多！）" },
+        { it: "Ditta Artigianale｜液体提拉米苏 / 单品拿铁", p: "€5–9", cn: "意大利烘豆冠军店，Via dello Sprone / Via dei Neri 均有店" },
+        { it: "传统托斯卡纳馆必识菜：Pici all'aglione / Pappardelle al cinghiale / Peposo", p: "€16–22", cn: "<b>粗手搓面配蒜香番茄酱</b> / <b>野猪肉慢炖宽面</b> / <b>黑胡椒红酒慢炖牛腱</b>（建百花穹顶的泥瓦匠当年发明的菜！）" }
+      ]}
+    ]
+  },
+  {
+    city: "florence", day: "Day 6", star: true,
+    name: "Osteria Vecchio Vicolo（乌菲兹旁步行 2 分钟！）",
+    sub: "Via Lambertesca 16R（距乌菲兹 170m）· 龙虾尾意面 & 炭烤牛排 · 人均 €35–50",
+    groups: [
+      { cat: "招牌前菜 & 意面（Primi €23–25）", dishes: [
+        { it: "La Burratina / Le Plateau（冷盘拼盘）", p: "€21.5–29", cn: "新鲜爆浆布拉塔芝士 或 托斯卡纳火腿奶酪大拼盘" },
+        { it: "Spaghetti all'Astice / La Vongolata", p: "€25+", cn: "<b>⭐ 招牌龙虾尾意面 / 鲜蛤蜊海鲜意面</b>，海鲜汁浓很鲜甜" },
+        { it: "I Pici / Pappardelle / Carbonara", p: "€23–23.5", cn: "托斯卡纳手搓粗面、宽面与浓郁蛋黄奶油意面" }
+      ]},
+      { cat: "主菜炭烤肉（Secondi）", dishes: [
+        { it: "La Bistecca alla Fiorentina (1kg)", p: "€85", cn: "<b>1 公斤带骨佛罗伦萨 T 骨牛排</b>（固定 1kg 规格清晰透明，两人分吃！）" },
+        { it: "La Tagliata (350g) / La Costata (650g)", p: "€42–44", cn: "切块炭烤牛排 或 带骨肉眼牛排；另有烤海鲈鱼 <b>Il Branzino €27</b>、炖猪肘 <b>Lo Stinco €23</b>" }
+      ]}
+    ]
+  },
+  {
+    city: "florence", day: "Day 6", star: true,
+    name: "Branzo Pisa（比萨海鲜街头美食实验室）",
+    sub: "比萨 Via Ulisse Dini 14 · 现炒贝类/海鲜汉堡/炸海鲜 · 人均 €18–28",
+    note: "比萨口碑极高的摩登海鲜小店，份量扎实、海鲜极鲜，比奇迹广场周边游客餐厅强十倍！",
+    groups: [
+      { cat: "官网实查招牌菜", dishes: [
+        { it: "Spadellata / Super Spadellata", p: "€13–14", cn: "<b>⭐ 现炒青口蛤蜊（超级版加虾与鱿鱼）</b>配烤脆面包蘸海鲜汤汁！" },
+        { it: "Sea Ravioli（海鲈鱼手工饺）", p: "€16", cn: "<b>海鲈鱼里科塔馅意饺</b>配开心果奶油酱、生红虾与布拉塔芝士" },
+        { it: "Fritto Misto / Fish Burger", p: "€10–16", cn: "<b>现炸大虾鱿鱼拼盘 €16</b>、<b>创意三文鱼/金枪鱼海鲜汉堡 €10–15</b>，生腌塔塔小份仅 €5" }
+      ]}
+    ]
+  },
+  {
+    city: "florence", day: "Day 6", star: false,
+    name: "Gelateria Rufus · Filter Coffee Lab（比萨歇脚）",
+    sub: "奇迹广场周边高分梨子味 Gelato + 精品手冲澳白",
+    groups: [
+      { cat: "顺路必点", dishes: [
+        { it: "Rufus｜Pera（招牌新鲜梨子味 Gelato）", p: "约 €3.5", cn: "清爽果香爆表，拍照完解渴神器" },
+        { it: "Filter Coffee Lab｜Flat White + 司康", p: "约 €4–6", cn: "比萨少见的澳式精品咖啡馆，步行 4 分钟到斜塔" }
+      ]}
+    ]
+  },
+
+  // ============ VENICE & BURANO (6) ============
+  {
+    city: "venice", day: "Day 7", star: true,
+    name: "6342 Alla Corte（跨年晚餐选① · 手工海鲜意面强馆）",
+    sub: "威尼斯 Castello 区（距圣马可步行 10 分）· 开至 22:00 · 人均 €35–55",
+    note: "主打手工意面与新鲜海鲜（与姊妹店 A le Tole 同源），菜品精致不踩雷；跨年若不去务必提前取消担保！",
+    groups: [
+      { cat: "前菜 Antipasti（€15–20）", dishes: [
+        { it: "Code di Scampi su zucchine", p: "€18–20", cn: "<b>亚得里亚海螯虾尾</b>配西葫芦与覆盆子黑醋，鲜甜弹牙" },
+        { it: "Tomino fritto con funghi e miele piccante", p: "€15–18", cn: "<b>炸流心奶酪配炒蘑菇与微辣蜂蜜</b>（热乎拉丝超惊艳）" },
+        { it: "Sauté di cozze e vongole", p: "€17–19", cn: "<b>白葡萄酒蒜香炒青口与蛤蜊</b>" }
+      ]},
+      { cat: "招牌手工意面 Primi（€18–30）", dishes: [
+        { it: "Spaghettoni alla Busara（海螯虾/龙虾）", p: "€25–28", cn: "<b>⭐ 威尼斯名做法 Busara</b>：微辣浓郁番茄海鲜酱裹满粗圆面与大虾肉！" },
+        { it: "Spaghetti neri con capesante e radicchio", p: "€25–26", cn: "<b>黑墨鱼面配煎扇贝与威尼斯红菊苣</b>" },
+        { it: "Maltagliati con guancia di vitello / Fettuccine d'anatra", p: "€18–24", cn: "不吃海鲜必点：<b>慢炖小牛颊肉手工宽面</b> 或 <b>香草手切鸭肉宽面</b>" }
+      ]},
+      { cat: "主菜 Secondi（€26–29）", dishes: [
+        { it: "Tonno in crosta di pistacchi / Filetto di branzino / Costolette d'agnello", p: "€26–29", cn: "<b>开心果壳煎金枪鱼</b> / 烤海鲈鱼排 / 巴罗洛红酒芥末烤羊排" }
+      ]}
+    ]
+  },
+  {
+    city: "venice", day: "Day 7", star: true,
+    name: "Al Grill（跨年晚餐选② · 圣马可旁高端炭烤牛排馆）",
+    sub: "圣马可广场步行 4 分钟 · 开至凌晨 01:00（极适合跨年！）· 人均 €45–75",
+    note: "和 6342 风格完全不同：这里是专攻顶级牛排、皮埃蒙特生牛肉与 250+ 款红酒的现代牛排馆！",
+    groups: [
+      { cat: "生食与冷前菜 Raw Bar & Antipasti（€16–21）", dishes: [
+        { it: "Tartare di Fassona（经典 / 帕玛森鹌鹑蛋版）", p: "€16", cn: "<b>皮埃蒙特顶级白牛生牛肉塔塔</b>：鲜甜嫩滑，配帕玛森芝士酱与鹌鹑蛋黄" },
+        { it: "Carpaccio di Black Angus affumicato", p: "€19", cn: "<b>烟熏黑安格斯生牛肉薄片</b>配黑松露蛋黄酱与蘑菇" },
+        { it: "Capesante scottate / Prosciutto San Daniele & Burrata", p: "€18", cn: "<b>香煎大扇贝</b>（配蒜香奶油与杏仁碎）或 圣丹尼尔生火腿配布拉塔" }
+      ]},
+      { cat: "炭烤牛排主菜 & 鸡尾酒", dishes: [
+        { it: "Dry-Aged Cuts / Black Angus / Tomahawk（按 100g 计价）", p: "时价", cn: "<b>干式熟成厚切西冷/战斧牛排</b>：现场炭火直烤，适合跨年夜配红酒大口吃肉" },
+        { it: "Spritz Grill / 威尼托 Amarone 红酒", p: "€10+", cn: "招牌特调鸡尾酒 + 250 款专业酒窖藏酒" }
+      ]}
+    ]
+  },
+  {
+    city: "venice", day: "Day 7", star: true,
+    name: "Trattoria Bar Pontini · Ristorante San Silvestro",
+    sub: "威尼斯大运河边爆款海鲜馆 + 里亚托桥旁经典墨鱼面馆",
+    groups: [
+      { cat: "两家王牌菜", dishes: [
+        { it: "Bar Pontini｜Spaghetti alla Pescatora / Nero di Seppia", p: "约 €18–24", cn: "<b>超大份综合海鲜面</b> & <b>威尼斯墨鱼面</b>，加上烤大扇贝（Capesante）和口碑爆棚的超大块自制提拉米苏（€8）" },
+        { it: "San Silvestro｜Spaghetti al Nero di Seppia", p: "€18", cn: "<b>里亚托桥旁稳妥正宗墨鱼面</b>，鲜甜弹牙份量实诚" }
+      ]}
+    ]
+  },
+  {
+    city: "venice", day: "Day 7", star: true,
+    name: "威尼斯街头小吃四天王（All'Arco · Acqua e Mais · I Tre Mercanti · Suso）",
+    sub: "边走边吃不坐桌，花 €3–€16 吃遍威尼斯灵魂风味！",
+    groups: [
+      { cat: "逐店真实招牌菜单", dishes: [
+        { it: "Osteria All'Arco｜Baccalà Mantecato + Select Spritz", p: "约 €3–4/块", cn: "<b>全威尼斯最正宗风干鳕鱼泥面包片</b>（里亚托西侧 San Polo 436），配本地深红微苦 Select Spritz 绝配" },
+        { it: "Acqua e Mais｜Fritto Misto 纸筒（海鲜+玉米糕）", p: "€6–16", cn: "<b>现炸小鱿鱼+大虾+沙丁鱼纸筒</b>（铺热软玉米糕 Polenta），也可单买 <b>Sarde in Saor 酸甜沙丁鱼</b>" },
+        { it: "I Tre Mercanti｜现做 30 种口味提拉米苏", p: "€4.5–5", cn: "橱窗现场制作！<b>原味无酒精经典款</b>、开心果、血橙巧克力、Spritz 鸡尾酒味" },
+        { it: "Gelatoteca Suso｜Manet / Suso / Moro di Venezia", p: "€3.5–7", cn: "<b>Lisa 同款神店</b>：<b>Manet</b>（榛子巧克力+开心果酱+海盐）、<b>Suso</b>（双倍海盐焦糖）、<b>Moro</b>（黑巧咖啡牛轧糖）" }
+      ]}
+    ]
+  },
+  {
+    city: "venice", day: "Day 7", star: false,
+    name: "Caffè Florian（花神）· Pasticceria Tonolo（百年糕点）",
+    sub: "1720 圣马可百年咖啡馆 + 本地人排队酥皮奶油卷",
+    warn: "🚨 花神咖啡馆 12/31 晚有 €330/人预约跨年晚宴！只想普通喝杯热巧克力或浓缩务必在 12/31 白天去！",
+    groups: [
+      { cat: "招牌速点", dishes: [
+        { it: "Caffè Florian｜Cioccolata Calda / 站吧 Espresso", p: "€6–15", cn: "威尼斯冬季必喝浓稠如融化巧克力块的热可可" },
+        { it: "Tonolo｜Cannoncino alla crema / Bignè / Krapfen", p: "€1.5–2.5", cn: "<b>全年三大王牌</b>：现灌卡仕达酥皮奶油卷、泡芙、果酱炸甜包（狂欢节炸球 Fritole 见到再买）" }
+      ]}
+    ]
+  },
+  {
+    city: "venice", day: "Day 8", star: true,
+    name: "Trattoria al Gatto Nero · Garbo / Palmisano（彩色岛）",
+    sub: "1946 彩色岛传奇海鲜馆（严格预约制）+ 彩色岛发源地黄油曲奇",
+    warn: "⚠️ Gatto Nero 为严格预约制（基本不接 walk-in），人均 €60–120+；未提前订到就吃运河边现炸海鲜纸筒 Fritto Misto（€8–10）！",
+    groups: [
+      { cat: "彩色岛限定风味", dishes: [
+        { it: "Gatto Nero｜Risotto di Gò（2 人起订）", p: "时价", cn: "<b>⭐ 彩色岛传奇招牌：泻湖虾虎鱼浓汤烩饭</b>，鲜到掉眉毛" },
+        { it: "Gatto Nero｜Tagliolini alla Grancevola", p: "时价", cn: "<b>手工细面配亚得里亚海蜘蛛蟹肉</b> + 现炸泻湖混合海鲜" },
+        { it: "Garbo / Palmisano｜Bussolà & Essi 曲奇", p: "€5–10/袋", cn: "<b>彩色岛原产黄油蛋香曲奇</b>：环形叫 Bussolà，S 形叫 Essi（1/1 元旦岛上小店开门不一，前一天主岛见到也可先买）" }
+      ]}
+    ]
+  },
+
+  // ============ MILAN (4) ============
+  {
+    city: "milan", day: "Day 9", star: true,
+    name: "Trattoria Milanese（1933 百年纯正米兰菜馆）",
+    sub: "Via Santa Marta 11 · 白桌布老派米兰馆 · 人均 €40–65（强烈建议预约）",
+    note: "米兰最具代表性的百年老字号，一次集齐教科书级的藏红花烩饭、带骨牛膝与带骨炸小牛排！",
+    groups: [
+      { cat: "必点前菜 Antipasti", dishes: [
+        { it: "Vitello Tonnato", p: "约 €16–18", cn: "<b>金枪鱼酱低温小牛肉薄片</b>：北意最经典的肉+海鲜神仙冷盘，丝滑咸鲜" },
+        { it: "Mondeghili（米兰传统炸肉丸）", p: "约 €15", cn: "炖牛肉+肉肠+香草奶酪黄油煎肉饼，外脆内嫩极香" }
+      ]},
+      { cat: "镇店双璧 Primi & Secondi", dishes: [
+        { it: "Risotto alla Milanese con Ossobuco", p: "约 €28–34", cn: "<b>⭐ 必点王炸组合：藏红花黄金烩饭 + 慢炖带骨牛膝</b>（别忘挖骨头洞里的骨髓拌饭！）" },
+        { it: "Cotoletta alla Milanese（带骨厚切）", p: "约 €28–32", cn: "<b>⭐ 教科书级澄清黄油炸带骨小牛排</b>：外皮金黄酥脆、里面粉嫩爆汁，挤柠檬吃！" }
+      ]}
+    ]
+  },
+  {
+    city: "milan", day: "Day 9", star: true,
+    name: "Le Chalet（米兰中央火车站旁实在海鲜意餐）",
+    sub: "Via Tonale 6 · 份量极大、性价比高、对亚洲胃极友好 · 人均 €25–40",
+    groups: [
+      { cat: "人气实查菜单", dishes: [
+        { it: "Spaghetti all'Astice（招牌龙虾意面）", p: "约 €27.5", cn: "<b>⭐ 爆款龙虾意面</b>：料足味浓、份量豪爽" },
+        { it: "Cotoletta di Vitello alla Milanese", p: "€16", cn: "<b>超高性价比米兰炸小牛排</b>（大教堂周边的一半价！）" },
+        { it: "Tagliatelle allo Chalet / Calamari e Gamberi Fritti", p: "€14–21", cn: "招牌宽面 €14、章鱼土豆沙拉 €19、现炸鱿鱼大虾 €21；提拉米苏 €7" }
+      ]}
+    ]
+  },
+  {
+    city: "milan", day: "Day 9", star: true,
+    name: "大教堂 5 分钟圈小吃五强（Luini · Marchesi · Spontini · Cesarino · Ciacco）",
+    sub: "2027/1/2 实测确认营业 · 边逛大教堂边吃遍米兰排队王！",
+    groups: [
+      { cat: "逐店真实招牌菜单", dishes: [
+        { it: "Panzerotti Luini｜Panzerotto Classico Fritto", p: "约 €3.5", cn: "<b>1/2 & 1/3 官网确认 11:00–20:00 营业！</b>普利亚现炸番茄马苏里拉拉丝半月馅饼（也有烤制版 al forno 和洋葱橄榄馅）" },
+        { it: "Marchesi 1824｜千层酥 / Panettone / 浓缩", p: "€2–12", cn: "Prada 旗下 200 年绿丝绒老店（二世长廊夹层窗边俯瞰大厅），冬季必尝米兰手工黄金圣诞面包 <b>Panettone</b>" },
+        { it: "Spontini｜Margherita 厚底披萨（单块）", p: "约 €6", cn: "1953 米兰本土神店：底部用油烤得焦脆如饼干、上面拉丝厚芝士像蛋糕般松软！" },
+        { it: "Cesarino（Via Pattari 2）｜酸面包三明治", p: "€6–10", cn: "大教堂后街天然酵母酸面包现夹帕尔马火腿/烤乳猪 Porchetta/水牛芝士，配平价 Spritz 超值" },
+        { it: "Ciacco（Via Spadari 13）｜零添加创意 Gelato", p: "€3.5–6", cn: "<b>“纯净标签”零乳化剂大师店</b>：皮埃蒙特开心果、<b>Almost Cheesecake</b>（焦糖开心果+覆盆子奶酪）、橄榄油等猎奇高级风味" }
+      ]}
+    ]
+  },
+  {
+    city: "milan", day: "Day 9", star: false,
+    name: "满满等等（中餐烧烤解馋救星）",
+    sub: "连吃 8 天西餐后的中国胃终极急救站",
+    groups: [
+      { cat: "解馋必点", dishes: [
+        { it: "炭烤羊肉串 / 锅包肉 / 东北烧烤小菜", p: "人均 €25–35", cn: "适合走完大教堂与《最后的晚餐》晚上大快朵颐解解腻" }
+      ]}
+    ]
+  }
+];
+
+let curView = "culture";
+let curCultureCat = "all";
+let curCity = "all";
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+}
+
+function renderCulture(q) {
+  const kw = (q || "").trim().toLowerCase();
+  const list = CULTURE_TOPICS.filter((t) => {
+    if (!kw && curCultureCat !== "all" && t.cat !== curCultureCat) return false;
+    if (!kw) return true;
+    const blob = [t.badge, t.title, t.origin, t.story, ...t.cuts.map((c) => c.name + c.it + c.desc)].join(" ").toLowerCase();
+    return blob.includes(kw);
+  });
+  const el = document.getElementById("cultureContainer");
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-box">没搜到匹配的文化词条，试试点上方「📋 四城精选餐厅真实菜单」搜店名或菜名！</div>`;
+    return;
+  }
+  el.innerHTML = list.map((t) => `
+    <article class="culture-card">
+      <div class="culture-tag">${esc(t.badge)}</div>
+      <h3>${esc(t.title)}</h3>
+      <p class="origin-p">${esc(t.origin)}</p>
+      <div class="cut-grid">
+        ${t.cuts.map((c) => `
+          <div class="cut-box ${c.tone || ""}">
+            <div class="cut-name">${esc(c.name)}</div>
+            <div class="cut-it">${esc(c.it)}</div>
+            <div class="cut-desc">${c.desc}</div>
+          </div>
+        `).join("")}
+      </div>
+      <details style="margin-bottom:0;">
+        <summary>🎙️ 餐桌 30 秒冷知识（讲给同行人听秒变老饕）</summary>
+        <div class="det-body"><p>${t.story}</p></div>
+      </details>
+    </article>
+  `).join("");
+}
+
+function renderMenus(q) {
+  const kw = (q || "").trim().toLowerCase();
+  const list = RESTAURANTS.filter((r) => {
+    if (!kw && curCity !== "all" && r.city !== curCity) return false;
+    if (!kw) return true;
+    const blob = [r.name, r.sub, r.day, r.note || "", r.warn || "", ...r.groups.flatMap((g) => [g.cat, ...g.dishes.map((d) => d.it + d.cn)])].join(" ").toLowerCase();
+    return blob.includes(kw);
+  });
+  const el = document.getElementById("menusContainer");
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-box">没搜到匹配的餐厅或菜品，试试搜“龙虾”“牛排”“开心果”“墨鱼”或切到饮食人文标签！</div>`;
+    return;
+  }
+  el.innerHTML = list.map((r) => `
+    <article class="rest-card ${r.star ? "star" : ""}">
+      <div class="rest-hd">
+        <h3 class="rest-name">${r.star ? "⭐ " : ""}${esc(r.name)}</h3>
+        <span class="rest-badge">${esc(r.day)}</span>
+      </div>
+      <div class="rest-meta">${esc(r.sub)}</div>
+      ${r.warn ? `<div class="rest-tip warn">${esc(r.warn)}</div>` : ""}
+      ${r.groups.map((g) => `
+        <div class="menu-group">
+          <div class="menu-cat">🍽️ ${esc(g.cat)}</div>
+          <ul class="dish-list">
+            ${g.dishes.map((d) => `
+              <li class="dish-item">
+                <div class="dish-top">
+                  <span class="dish-it">${esc(d.it)}</span>
+                  <span class="dish-price">${esc(d.p)}</span>
+                </div>
+                <div class="dish-cn">${d.cn}</div>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("")}
+      ${r.note ? `<div class="rest-tip">💡 ${esc(r.note)}</div>` : ""}
+    </article>
+  `).join("");
+}
+
+window.switchView = function (v) {
+  curView = v;
+  document.getElementById("tabCulture").classList.toggle("active", v === "culture");
+  document.getElementById("tabMenus").classList.toggle("active", v === "menus");
+  document.getElementById("viewCulture").classList.toggle("hidden-sec", v !== "culture");
+  document.getElementById("viewMenus").classList.toggle("hidden-sec", v !== "menus");
+};
+
+window.filterCulture = function (cat, btn) {
+  curCultureCat = cat;
+  document.querySelectorAll("#cultureFilterBar .f-pill").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderCulture(document.getElementById("foodSearch").value);
+};
+
+window.filterCity = function (city, btn) {
+  curCity = city;
+  document.querySelectorAll("#cityFilterBar .f-pill").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderMenus(document.getElementById("foodSearch").value);
+};
+
+const inp = document.getElementById("foodSearch");
+const clr = document.getElementById("foodClear");
+inp.addEventListener("input", () => {
+  const v = inp.value;
+  clr.classList.toggle("show", !!v);
+  renderCulture(v);
+  renderMenus(v);
+  // If current tab has 0 hits and the other tab has hits, auto-switch!
+  if (v.trim()) {
+    const cHits = document.querySelectorAll("#cultureContainer .culture-card").length;
+    const mHits = document.querySelectorAll("#menusContainer .rest-card").length;
+    if (curView === "culture" && cHits === 0 && mHits > 0) switchView("menus");
+    if (curView === "menus" && mHits === 0 && cHits > 0) switchView("culture");
+  }
+});
+
+window.clearFoodSearch = function () {
+  inp.value = "";
+  clr.classList.remove("show");
+  renderCulture("");
+  renderMenus("");
+};
+
+if (location.hash === "#menus") switchView("menus");
+renderCulture("");
+renderMenus("");
+</script>
+</body>
+</html>
