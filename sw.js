@@ -1,6 +1,6 @@
-/* Scoped Service Worker v10 — Safe for GitHub Pages Multi-Repo Origins + Editorial Cover Photos */
+/* Scoped Service Worker v11 — Safe for GitHub Pages Multi-Repo Origins + Restaurant Source Filters */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v10`;
+const CACHE_NAME = `${SCOPE_PREFIX}v11`;
 
 const REQUIRED_SHELL = [
   "./",

@@ -59,6 +59,14 @@ try {
   font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
   background: var(--surface-2); border: 1px solid var(--border); color: var(--gold); white-space: nowrap;
 }
+.rest-badge.plan { background: var(--ruby-soft); border-color: color-mix(in srgb, var(--ruby) 45%, transparent); color: var(--ruby); }
+.rest-badge.rec { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 45%, transparent); color: var(--gold); }
+.source-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.src-btn {
+  flex: 1; min-height: 36px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.src-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 .rest-meta { font-size: 13px; color: var(--text-muted); margin: 4px 0 9px; line-height: 1.45; }
 .menu-group { margin: 8px 0; }
 .menu-cat {
@@ -135,6 +143,11 @@ try {
       <button class="f-pill" onclick="filterCity('florence', this)">🎨 佛罗伦萨 &amp; 比萨（7家）</button>
       <button class="f-pill" onclick="filterCity('venice', this)">🎭 威尼斯 &amp; 彩色岛（6家）</button>
       <button class="f-pill" onclick="filterCity('milan', this)">👠 米兰（4家）</button>
+    </div>
+    <div class="source-bar" id="sourceFilterBar">
+      <button class="src-btn active" onclick="filterSource('all', this)">全部来源</button>
+      <button class="src-btn" onclick="filterSource('plan', this)">🔴 行程原清单</button>
+      <button class="src-btn" onclick="filterSource('rec', this)">⭐ 顺路推荐加餐</button>
     </div>
     <div id="menusContainer"></div>
   </div>
@@ -678,6 +691,16 @@ const RESTAURANTS = [
 let curView = "culture";
 let curCultureCat = "all";
 let curCity = "all";
+let curSource = "all";
+
+// Classify each restaurant entry into "plan" (original itinerary list) vs "rec" (bonus en-route picks)
+const REC_NAMES = [
+  "Sciascia Caffè 1919", "Regoli Pasticceria", "金杯咖啡 Tazza d'Oro",
+  "La Romana Gelateria", "Gelateria Rufus", "Caffè Florian", "Trattoria al Gatto Nero"
+];
+RESTAURANTS.forEach((r) => {
+  r.src = REC_NAMES.some((k) => r.name.includes(k)) ? "rec" : "plan";
+});
 
 function esc(s) {
   return String(s || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
@@ -722,20 +745,24 @@ function renderMenus(q) {
   const kw = (q || "").trim().toLowerCase();
   const list = RESTAURANTS.filter((r) => {
     if (!kw && curCity !== "all" && r.city !== curCity) return false;
+    if (!kw && curSource !== "all" && r.src !== curSource) return false;
     if (!kw) return true;
-    const blob = [r.name, r.sub, r.day, r.note || "", r.warn || "", ...r.groups.flatMap((g) => [g.cat, ...g.dishes.map((d) => d.it + d.cn)])].join(" ").toLowerCase();
+    const blob = [r.name, r.sub, r.day, r.src === "plan" ? "原清单 已订" : "推荐 顺路", r.note || "", r.warn || "", ...r.groups.flatMap((g) => [g.cat, ...g.dishes.map((d) => d.it + d.cn)])].join(" ").toLowerCase();
     return blob.includes(kw);
   });
   const el = document.getElementById("menusContainer");
   if (!list.length) {
-    el.innerHTML = `<div class="empty-box">没搜到匹配的餐厅或菜品，试试搜“龙虾”“牛排”“开心果”“墨鱼”或切到饮食人文标签！</div>`;
+    el.innerHTML = `<div class="empty-box">没搜到匹配的餐厅或菜品，试试搜“龙虾”“牛排”“开心果”“墨鱼”或切换来源/城市！</div>`;
     return;
   }
   el.innerHTML = list.map((r) => `
     <article class="rest-card ${r.star ? "star" : ""}">
       <div class="rest-hd">
-        <h3 class="rest-name">${r.star ? "⭐ " : ""}${esc(r.name)}</h3>
-        <span class="rest-badge">${esc(r.day)}</span>
+        <h3 class="rest-name">${r.src === "plan" ? "🔴 " : "⭐ "}${esc(r.name)}</h3>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <span class="rest-badge ${r.src}">${r.src === "plan" ? "行程原清单" : "顺路推荐"}</span>
+          <span class="rest-badge">${esc(r.day)}</span>
+        </div>
       </div>
       <div class="rest-meta">${esc(r.sub)}</div>
       ${r.warn ? `<div class="rest-tip warn">${esc(r.warn)}</div>` : ""}
@@ -778,6 +805,13 @@ window.filterCulture = function (cat, btn) {
 window.filterCity = function (city, btn) {
   curCity = city;
   document.querySelectorAll("#cityFilterBar .f-pill").forEach((b) => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderMenus(document.getElementById("foodSearch").value);
+};
+
+window.filterSource = function (src, btn) {
+  curSource = src;
+  document.querySelectorAll("#sourceFilterBar .src-btn").forEach((b) => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
   renderMenus(document.getElementById("foodSearch").value);
 };
