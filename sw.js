@@ -1,6 +1,6 @@
-/* Scoped Service Worker v17 — Borghese 2F Full 12 Rooms Stories & Myths Wave 1 */
+/* Scoped Service Worker v18 — Borghese FULL 20 Rooms (2F 9-20 + 1F Salone & 1-8) Stories, Myths & Caravaggio 6 Works */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v17`;
+const CACHE_NAME = `${SCOPE_PREFIX}v18`;
 
 const REQUIRED_SHELL = [
   "./",
