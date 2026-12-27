@@ -1,6 +1,6 @@
-/* Scoped Service Worker v19 — Borghese 39 Real Artwork Photos (One Photo Per Masterpiece) */
+/* Scoped Service Worker v20 — Vatican & St. Peter's FULL 34-Photo Guide + Borghese 38-Photo Guide */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v19`;
+const CACHE_NAME = `${SCOPE_PREFIX}v20`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -114,6 +114,30 @@ const ART_IMAGES = [
   "./assets/art/uccello_clock.jpg",
   "./assets/art/urbino_diptych.jpg",
   "./assets/art/venus_urbino.jpg",
+  "./assets/art/vt_alexander_vii.jpg",
+  "./assets/art/vt_apollo_belvedere.jpg",
+  "./assets/art/vt_candelabri.jpg",
+  "./assets/art/vt_canova_perseus.jpg",
+  "./assets/art/vt_caravaggio_entombment.jpg",
+  "./assets/art/vt_cathedra_petri.jpg",
+  "./assets/art/vt_deliverance_peter.jpg",
+  "./assets/art/vt_delivery_keys.jpg",
+  "./assets/art/vt_delphic_sibyl.jpg",
+  "./assets/art/vt_disputa.jpg",
+  "./assets/art/vt_fire_borgo.jpg",
+  "./assets/art/vt_gilded_hercules.jpg",
+  "./assets/art/vt_heliodorus.jpg",
+  "./assets/art/vt_leonardo_jerome.jpg",
+  "./assets/art/vt_longinus.jpg",
+  "./assets/art/vt_milvian_bridge.jpg",
+  "./assets/art/vt_nero_basin.jpg",
+  "./assets/art/vt_parnassus.jpg",
+  "./assets/art/vt_pigna_sphere.jpg",
+  "./assets/art/vt_porphyry_sarcophagus.jpg",
+  "./assets/art/vt_sistine_fall.jpg",
+  "./assets/art/vt_st_peter_bronze.jpg",
+  "./assets/art/vt_tapestry_resurrection.jpg",
+  "./assets/art/vt_transfiguration.jpg",
   "./assets/landmarks/accademia_bridge.jpg",
   "./assets/landmarks/acqua_alta.jpg",
   "./assets/landmarks/arco_della_pace.jpg",
