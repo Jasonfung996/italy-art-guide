@@ -1,6 +1,6 @@
-/* Scoped Service Worker v18 — Borghese FULL 20 Rooms (2F 9-20 + 1F Salone & 1-8) Stories, Myths & Caravaggio 6 Works */
+/* Scoped Service Worker v19 — Borghese 39 Real Artwork Photos (One Photo Per Masterpiece) */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v18`;
+const CACHE_NAME = `${SCOPE_PREFIX}v19`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -35,6 +35,33 @@ const ART_IMAGES = [
   "./assets/art/basilica_maxentius.jpg",
   "./assets/art/belvedere_torso.jpg",
   "./assets/art/bernini_david.jpg",
+  "./assets/art/bg_amalthea.jpg",
+  "./assets/art/bg_barocci_aeneas.jpg",
+  "./assets/art/bg_bassano_supper.jpg",
+  "./assets/art/bg_bernini_self.jpg",
+  "./assets/art/bg_bernini_truth.jpg",
+  "./assets/art/bg_cranach_venus.jpg",
+  "./assets/art/bg_cumaean_sibyl.jpg",
+  "./assets/art/bg_curtius.jpg",
+  "./assets/art/bg_danae.jpg",
+  "./assets/art/bg_diana_hunt.jpg",
+  "./assets/art/bg_dossi_melissa.jpg",
+  "./assets/art/bg_hermaphroditus.jpg",
+  "./assets/art/bg_lanfranco_gods.jpg",
+  "./assets/art/bg_lotto_gentleman.jpg",
+  "./assets/art/bg_lotto_madonna.jpg",
+  "./assets/art/bg_messina_man.jpg",
+  "./assets/art/bg_palafrenieri.jpg",
+  "./assets/art/bg_rubens_deposition.jpg",
+  "./assets/art/bg_rubens_susanna.jpg",
+  "./assets/art/bg_satyr_dolphin.jpg",
+  "./assets/art/bg_sick_bacchus.jpg",
+  "./assets/art/bg_st_jerome.jpg",
+  "./assets/art/bg_st_john.jpg",
+  "./assets/art/bg_titian_blindfold.jpg",
+  "./assets/art/bg_unicorn.jpg",
+  "./assets/art/bg_veronese_fishes.jpg",
+  "./assets/art/bg_zucchi_psyche.jpg",
   "./assets/art/birth_of_venus.jpg",
   "./assets/art/borghese_mosaic.jpg",
   "./assets/art/boy_basket_fruit.jpg",
