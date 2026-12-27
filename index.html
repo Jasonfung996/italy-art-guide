@@ -12,7 +12,7 @@ try {
 </script>
 <title>意大利六大艺术殿堂 · 口袋带图自导览</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/guide.css?v=7">
+<link rel="stylesheet" href="assets/guide.css">
 <style>
 .venue-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
 .venue-card {
@@ -63,7 +63,7 @@ try {
       <h1>进馆口袋带图导览仪</h1>
       <p class="hero-sub">专为手机单手浏览打造 · 全本地真迹对照图 · 先懂馆史江湖，再按展区看懂细节</p>
       <div class="quick-entries">
-        <a class="q-btn primary" href="map.html?view=day3"><span>📍</span><span>GPS实时地图</span></a>
+        <a class="q-btn primary" href="map.html"><span>📍</span><span>GPS实时地图</span></a>
         <a class="q-btn" href="#venuesList"><span>🏛️</span><span>6大场馆</span></a>
         <a class="q-btn" href="#offlinePanel"><span>⚡</span><span>离线自检</span></a>
       </div>
@@ -72,13 +72,13 @@ try {
     <section id="venuesList" style="scroll-margin-top:118px;">
       <h2 style="font-size:17px;margin:16px 2px 6px;">🗺️ 实时定位地图 + 美食菜单 + 6 大核心场馆</h2>
       <div class="venue-grid">
-        <a class="venue-card" href="map.html?view=day3" style="border:2px solid var(--gold);background:linear-gradient(155deg, var(--gold-soft) 0%, var(--surface) 100%);">
+        <a class="venue-card" href="map.html" style="border:2px solid var(--gold);background:linear-gradient(155deg, var(--gold-soft) 0%, var(--surface) 100%);">
           <img class="venue-thumb" src="assets/landmarks/pantheon_rome.jpg" alt="意大利实时GPS全景地图与展馆内部空间平面图" loading="eager">
           <div class="venue-info">
-            <div class="venue-city">📍 实时蓝点定位 · 告别迷路被动</div>
-            <div class="venue-name">全景 GPS 实时导览地图 &amp; 展馆内部空间平面图</div>
-            <div class="venue-desc">默认直达「今日 Day 3 罗马顺路连线」+ 罗马/佛罗伦萨/威尼斯/米兰全景 + 博尔盖塞/梵蒂冈/古罗马广场/乌菲兹/米兰内部展厅图，点任意标点直接看导游讲解、避坑与实查菜单！</div>
-            <div class="venue-tags"><span class="v-tag">实时GPS蓝点</span><span class="v-tag">今日Day 3连线</span><span class="v-tag">5大馆内平面图</span></div>
+            <div class="venue-city">📍 实时蓝点定位 · 自动匹配当天行程</div>
+            <div class="venue-name">Day 3–10 全程 GPS 实时导览地图 &amp; 6 大展馆内部平面图</div>
+            <div class="venue-desc">每天自动定位当天顺路连线（Day 3 罗马 → Day 10 米兰退税返程）+ 四城全景 + 博尔盖塞/梵蒂冈/大卫百花/乌菲兹/米兰/斗兽场 6 大内部空间图，点任意图钉即看导游讲解与菜单！</div>
+            <div class="venue-tags"><span class="v-tag">实时GPS蓝点</span><span class="v-tag">Day 3-10逐日连线</span><span class="v-tag">6大馆内平面图</span></div>
           </div>
         </a>
         <a class="venue-card" href="food.html" style="border-color:var(--gold);background:linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);">
@@ -242,7 +242,7 @@ try {
 <script src="assets/guide.js"></script>
 <script>
 const GLOBAL_INDEX = [
-  { v: "实时地图", sub: "GPS蓝点 + 馆内平面图", href: "map.html?view=day3", img: "assets/landmarks/pantheon_rome.jpg", title: "今日 Day 3 罗马连线 / 四城全景 GPS 地图 / 5大展馆内部空间图", keys: "地图 定位 gps 实时 全景 罗马 day3 内部 平面图 博尔盖塞 梵蒂冈 乌菲兹 古罗马广场" },
+  { v: "实时地图", sub: "GPS蓝点 + 6大展馆卡", href: "map.html", img: "assets/landmarks/pantheon_rome.jpg", title: "Day 3–10 逐日连线 / 四城全景 GPS 地图 / 6大展馆参观顺序卡", keys: "地图 定位 gps 实时 全景 罗马 day3 day4 day5 day6 day7 day8 day9 day10 内部 平面图 博尔盖塞 梵蒂冈 乌菲兹 古罗马广场 百花" },
   { v: "斗兽场", href: "colosseum.html#z4", img: "assets/art/colosseum_ext.jpg", title: "罗马斗兽场（含Attic顶层）", keys: "colosseum attico 竞技场 顶层 地下层 弗拉维" },
   { v: "斗兽场", href: "colosseum.html#z1", img: "assets/art/palatine_hill.jpg", title: "帕拉蒂尼山皇宫遗址", keys: "palatine 帕拉蒂尼 罗慕路斯 奥古斯都" },
   { v: "斗兽场", href: "colosseum.html#z2", img: "assets/art/roman_forum.jpg", title: "古罗马广场 & 提图斯凯旋门", keys: "forum titus 广场 凯旋门 烛台 凯撒神庙 马克森提乌斯" },
@@ -268,7 +268,7 @@ const GLOBAL_INDEX = [
   { v: "乌菲兹", href: "uffizi.html#z2", img: "assets/art/birth_of_venus.jpg", title: "波提切利《维纳斯的诞生》&《春》", keys: "botticelli venus primavera 波提切利 维纳斯 春 乌尔比诺公爵" },
   { v: "乌菲兹", href: "uffizi.html#z3", img: "assets/art/annunciation_leonardo.jpg", title: "达芬奇《圣母领报》A35 & 米开朗基罗/拉斐尔 A38", keys: "leonardo doni tondo raphael goldfinch A35 A38 达芬奇 米开朗基罗 拉斐尔 金翅雀圣母 老桥窗景" },
   { v: "乌菲兹", href: "uffizi.html#z4", img: "assets/art/venus_urbino.jpg", title: "提香《乌尔比诺的维纳斯》D22", keys: "titian venus urbino D22 提香 维纳斯" },
-  { v: "乌菲兹", href: "uffizi.html#z5", img: "assets/art/medusa_caravaggio.jpg", title: "卡拉瓦乔《美杜莎》E4 &《酒神巴库斯》", keys: "caravaggio medusa bacchus E4 卡拉瓦乔 美杜莎 酒神" },
+  { v: "乌菲兹", href: "uffizi.html#z5", img: "assets/art/medusa_caravaggio.jpg", title: "卡拉瓦乔《美杜莎》E4 &《酒神巴库斯》E5", keys: "caravaggio medusa bacchus E4 E5 卡拉瓦乔 美杜莎 酒神" },
   { v: "米兰", href: "milan.html#z1", img: "assets/art/milan_duomo.jpg", title: "米兰大教堂屋顶露台尖塔 & 黄金圣母", keys: "duomo milano 屋顶 露台 尖塔 拳击手" },
   { v: "米兰", href: "milan.html#z2", img: "assets/art/st_bartholomew.jpg", title: "《被剥皮的圣巴托罗缪》大教堂内部", keys: "bartholomew 剥皮 人皮 日晷 圣钉" },
   { v: "米兰", href: "milan.html#z3", img: "assets/art/san_bernardino_ossa.jpg", title: "圣贝纳迪诺骸骨室 & 二世长廊", keys: "ossa galleria 骸骨教堂 长廊 公牛" },
@@ -308,7 +308,8 @@ const GLOBAL_INDEX = [
 ];
 
 const VENUE_ASSETS = [
-  { page: "map.html", name: "实时GPS全景地图与展馆内部图", imgs: ["assets/map-data.js", "assets/leaflet/leaflet.css", "assets/leaflet/leaflet.js"] },
+  { page: "index.html", name: "总目录与离线引擎基础文件", imgs: ["credits.html", "manifest.json", "assets/guide.css", "assets/guide.js"] },
+  { page: "map.html", name: "实时GPS全景地图与6大展馆卡", imgs: ["assets/map-data.js", "assets/leaflet/leaflet.css", "assets/leaflet/leaflet.js"] },
   { page: "food.html", name: "饮食人文解剖与全餐厅菜单", imgs: ["assets/landmarks/italy_food_cover.jpg", "assets/landmarks/italy_cafe_cover.jpg"] },
   { page: "phrases.html", name: "意语本地暗语与急救发声卡", imgs: ["assets/audio/01_buongiorno.m4a", "assets/audio/02_buonasera.m4a", "assets/audio/03_grazie.m4a", "assets/audio/04_mi_scusi.m4a", "assets/audio/05_permesso.m4a", "assets/audio/06_non_capisco.m4a", "assets/audio/07_inglese.m4a", "assets/audio/08_al_banco.m4a", "assets/audio/09_un_caffe.m4a", "assets/audio/10_cappuccino.m4a", "assets/audio/11_senza_zucchero.m4a", "assets/audio/12_granita.m4a", "assets/audio/13_affogato.m4a", "assets/audio/14_gelato.m4a", "assets/audio/15_tavolo_due.m4a", "assets/audio/16_acqua_naturale.m4a", "assets/audio/17_acqua_frizzante.m4a", "assets/audio/18_dividiamo.m4a", "assets/audio/19_lampredotto.m4a", "assets/audio/20_al_sangue.m4a", "assets/audio/21_senza_glutine_allergia.m4a", "assets/audio/22_il_conto.m4a", "assets/audio/23_carta.m4a", "assets/audio/24_tax_free.m4a", "assets/audio/25_quanto_costa.m4a", "assets/audio/26_bagno.m4a", "assets/audio/27_binario.m4a", "assets/audio/28_foto.m4a", "assets/audio/29_no_grazie.m4a", "assets/audio/30_aiuto.m4a"] },
   { page: "landmarks.html", name: "四城户外必逛地标", imgs: ["assets/landmarks/accademia_bridge.jpg", "assets/landmarks/acqua_alta.jpg", "assets/landmarks/arco_della_pace.jpg", "assets/landmarks/bocca_verita.jpg", "assets/landmarks/bridge_of_sighs.jpg", "assets/landmarks/burano_island.jpg", "assets/landmarks/castel_sant_angelo.jpg", "assets/landmarks/love_sculpture.jpg", "assets/landmarks/murano_island.jpg", "assets/landmarks/pantheon_rome.jpg", "assets/landmarks/piazza_navona.jpg", "assets/landmarks/piazza_signoria.jpg", "assets/landmarks/piazza_venezia.jpg", "assets/landmarks/piazzale_michelangelo.jpg", "assets/landmarks/pincio_sunset.jpg", "assets/landmarks/pisa_tower.jpg", "assets/landmarks/ponte_vecchio.jpg", "assets/landmarks/rialto_bridge.jpg", "assets/landmarks/san_marco_square.jpg", "assets/landmarks/sant_ignazio.jpg", "assets/landmarks/santa_croce.jpg", "assets/landmarks/sforza_castle.jpg", "assets/landmarks/spanish_steps.jpg", "assets/landmarks/trevi_fountain.jpg"] },
@@ -321,6 +322,10 @@ const VENUE_ASSETS = [
 ];
 
 function norm(s){ return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
+
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
 
 function renderHubSearch() {
   const q = document.getElementById("hubSearch").value.trim();
@@ -336,9 +341,9 @@ function renderHubSearch() {
   const nq = norm(q);
   const hits = GLOBAL_INDEX.filter((x) => norm(x.v + " " + x.title + " " + x.keys).includes(nq));
   resBox.innerHTML =
-    `<div class="search-banner"><span>🔍 跨馆找到 <strong>${hits.length}</strong> 条「${q.replace(/</g,"&lt;")}」</span><button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;" onclick="clearHubSearch()">返回首页</button></div>` +
+    `<div class="search-banner"><span>🔍 跨馆找到 <strong>${hits.length}</strong> 条「${escHtml(q)}」</span><button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;" onclick="clearHubSearch()">返回首页</button></div>` +
     (hits.length
-      ? hits.map((h) => `<a class="search-hit" href="${h.href}"><img src="${h.img}" alt="${h.title}"><div><div style="font-size:12px;color:var(--gold);font-weight:700;">${h.v} · ${h.sub || "点击直达展区"}</div><div style="font-size:15.5px;font-weight:700;">${h.title}</div></div></a>`).join("")
+      ? hits.map((h) => `<a class="search-hit" href="${escHtml(h.href)}"><img src="${escHtml(h.img)}" alt="${escHtml(h.title)}"><div><div style="font-size:12px;color:var(--gold);font-weight:700;">${escHtml(h.v)} · ${escHtml(h.sub || "点击直达展区")}</div><div style="font-size:15.5px;font-weight:700;">${escHtml(h.title)}</div></div></a>`).join("")
       : '<div class="empty-box">未搜到匹配内容，试试搜「大卫」「拉斐尔」「维纳斯」「买单」「退税」或「牛肚包」。</div>');
 }
 
@@ -351,9 +356,25 @@ document.getElementById("hubSearch").addEventListener("input", renderHubSearch);
 
 try {
   const last = JSON.parse(localStorage.getItem((window.ITALY_GUIDE_NS || "") + "last-venue") || "null");
-  if (last && last.href) {
-    document.getElementById("resumeSlot").innerHTML =
-      `<a class="card" href="${last.href}" style="display:flex;justify-content:space-between;align-items:center;border-color:var(--gold);margin-bottom:4px;"><div><div style="font-size:12px;color:var(--gold);font-weight:700;">▶ 继续上次参观</div><div style="font-size:15.5px;font-weight:800;">${last.title}</div></div><span style="font-size:18px;color:var(--gold);">›</span></a>`;
+  if (last && typeof last.href === "string" && /^(map|food|phrases|landmarks|colosseum|borghese|vatican|florence|uffizi|milan)\.html(?:#[a-zA-Z0-9_-]+)?$/.test(last.href)) {
+    const slot = document.getElementById("resumeSlot");
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = last.href;
+    a.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-color:var(--gold);margin-bottom:4px;";
+    const left = document.createElement("div");
+    const sub = document.createElement("div");
+    sub.style.cssText = "font-size:12px;color:var(--gold);font-weight:700;";
+    sub.textContent = "▶ 继续上次参观";
+    const ttl = document.createElement("div");
+    ttl.style.cssText = "font-size:15.5px;font-weight:800;";
+    ttl.textContent = String(last.title || "");
+    left.append(sub, ttl);
+    const arrow = document.createElement("span");
+    arrow.style.cssText = "font-size:18px;color:var(--gold);";
+    arrow.textContent = "›";
+    a.append(left, arrow);
+    slot.replaceChildren(a);
   }
 } catch (e) {}
 
@@ -361,8 +382,10 @@ function clearLocalProgress() {
   try {
     const ns = window.ITALY_GUIDE_NS || "";
     Object.keys(localStorage).forEach((k) => { if (ns && k.startsWith(ns)) localStorage.removeItem(k); });
+    localStorage.removeItem("italy-map-visited-v1");
+    localStorage.removeItem("italy-indoor-visited-v1");
     document.getElementById("resumeSlot").innerHTML = "";
-    alert("已清除本机参观进度记录。");
+    alert("已清除本机参观与地图打卡记录。");
   } catch (e) {}
 }
 
@@ -382,83 +405,92 @@ async function runOfflineVerify() {
     return;
   }
 
-  let reg = null;
   try {
-    reg = await navigator.serviceWorker.getRegistration("./");
-    if (!reg) reg = await navigator.serviceWorker.register("./sw.js");
-    await navigator.serviceWorker.ready;
-  } catch (e) {
-    badge.style.color = "var(--ruby)";
-    badge.textContent = "⚠️ Service Worker 注册失败（当前仅可联网浏览）";
-    btn.textContent = "🔄 离线引擎未就绪，点击重试";
-    btn.disabled = false;
-    return;
-  }
-
-  const cacheKey = `italy-art-guide:${reg.scope}:v14`;
-  const cache = await caches.open(cacheKey);
-  btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
-
-  let totalOk = 0, totalAll = 0;
-  for (const v of VENUE_ASSETS) {
-    let ok = 0;
-    const total = v.imgs.length + 1;
-    totalAll += total;
-    const pageUrl = new URL("./" + v.page, reg.scope).href;
+    let reg = null;
     try {
-      let cached = await cache.match(pageUrl);
-      if (!cached) {
-        const resp = await fetch(pageUrl, { cache: "no-cache" });
-        if (resp.ok) { await cache.put(pageUrl, resp.clone()); cached = resp; }
-      }
-      if (cached && cached.ok) ok++;
-    } catch (e) {}
-
-    for (const assetPath of v.imgs) {
-      const assetUrl = new URL("./" + assetPath, reg.scope).href;
-      try {
-        let cached = await cache.match(assetUrl);
-        if (!cached) {
-          const resp = await fetch(assetUrl, { cache: "no-cache" });
-          if (resp.ok) { await cache.put(assetUrl, resp.clone()); cached = resp; }
-        }
-        if (cached && cached.ok) {
-          if (/\.(m4a|js|css)$/i.test(assetPath)) {
-            ok++;
-          } else {
-            const blob = await cached.blob();
-            const obj = URL.createObjectURL(blob);
-            try {
-              const imgEl = new Image();
-              imgEl.src = obj;
-              await imgEl.decode();
-              ok++;
-            } finally {
-              URL.revokeObjectURL(obj);
-            }
-          }
-        }
-      } catch (e) {}
+      reg = await navigator.serviceWorker.getRegistration("./");
+      if (!reg) reg = await navigator.serviceWorker.register("./sw.js");
+      await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, rej) => setTimeout(() => rej(new Error("SW ready timeout")), 20000))
+      ]);
+    } catch (e) {
+      badge.style.color = "var(--ruby)";
+      badge.textContent = "⚠️ Service Worker 未就绪（当前仅可联网浏览）";
+      btn.textContent = "🔄 离线引擎未就绪，点击重试";
+      return;
     }
 
-    totalOk += ok;
-    const row = document.createElement("div");
-    row.className = "offline-row";
-    row.innerHTML = `<span>${v.name}</span><strong style="color:${ok === total ? "var(--olive)" : "var(--ruby)"}">${ok === total ? "✅" : "⚠️"} ${ok}/${total}</strong>`;
-    list.appendChild(row);
-  }
+    const cacheKey = `italy-art-guide:${reg.scope}:v16`;
+    const cache = await caches.open(cacheKey);
+    btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 
-  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  if (totalOk === totalAll) {
-    badge.style.color = "var(--olive)";
-    badge.textContent = `✅ 实测缓存完整 (${nowStr})`;
-    btn.textContent = "✅ 全部导览/地图页 + 88幅高清图 + 30段真人发音已离线就绪（可复检）";
-  } else {
+    let totalOk = 0, totalAll = 0;
+    for (const v of VENUE_ASSETS) {
+      let ok = 0;
+      const total = v.imgs.length + 1;
+      totalAll += total;
+      const pageUrl = new URL("./" + v.page, reg.scope).href;
+      try {
+        let cached = await cache.match(pageUrl);
+        if (!cached) {
+          const resp = await fetch(pageUrl, { cache: "no-cache" });
+          if (resp.ok) { await cache.put(pageUrl, resp.clone()); cached = resp; }
+        }
+        if (cached && cached.ok) ok++;
+      } catch (e) {}
+
+      for (const assetPath of v.imgs) {
+        const assetUrl = new URL("./" + assetPath, reg.scope).href;
+        try {
+          let cached = await cache.match(assetUrl);
+          if (!cached) {
+            const resp = await fetch(assetUrl, { cache: "no-cache" });
+            if (resp.ok) { await cache.put(assetUrl, resp.clone()); cached = resp; }
+          }
+          if (cached && cached.ok) {
+            if (/\.(m4a|js|css|html|json)$/i.test(assetPath)) {
+              ok++;
+            } else {
+              const blob = await cached.blob();
+              const obj = URL.createObjectURL(blob);
+              try {
+                const imgEl = new Image();
+                imgEl.src = obj;
+                await imgEl.decode();
+                ok++;
+              } finally {
+                URL.revokeObjectURL(obj);
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      totalOk += ok;
+      const row = document.createElement("div");
+      row.className = "offline-row";
+      row.innerHTML = `<span>${escHtml(v.name)}</span><strong style="color:${ok === total ? "var(--olive)" : "var(--ruby)"}">${ok === total ? "✅" : "⚠️"} ${ok}/${total}</strong>`;
+      list.appendChild(row);
+    }
+
+    const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    if (totalOk === totalAll) {
+      badge.style.color = "var(--olive)";
+      badge.textContent = `✅ 实测缓存完整 (${nowStr})`;
+      btn.textContent = "✅ 全部导览/地图页 + 88幅图 + 30段发音已离线就绪（街道底图需联网）";
+    } else {
+      badge.style.color = "var(--ruby)";
+      badge.textContent = `⚠️ ${totalOk}/${totalAll} 已缓存`;
+      btn.textContent = "🔄 部分资源未写入缓存，点击重试";
+    }
+  } catch (e) {
     badge.style.color = "var(--ruby)";
-    badge.textContent = `⚠️ ${totalOk}/${totalAll} 已缓存`;
-    btn.textContent = "🔄 部分资源未写入缓存，点击重试";
+    badge.textContent = "⚠️ 离线写入失败（存储受限或网络异常）";
+    btn.textContent = "🔄 写入失败，点击重试";
+  } finally {
+    btn.disabled = false;
   }
-  btn.disabled = false;
 }
 </script>
 </body>

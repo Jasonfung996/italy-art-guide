@@ -1,6 +1,6 @@
-/* Scoped Service Worker v14 — Live GPS Panorama Map & Indoor Museum Floorplans */
+/* Scoped Service Worker v16 — GPT-Audited Canonical Caching + Full Day 3-10 Map */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v14`;
+const CACHE_NAME = `${SCOPE_PREFIX}v16`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -148,22 +148,32 @@ const AUDIO_CLIPS = [
   "./assets/audio/30_aiuto.m4a"
 ];
 
+const ALLOWED_SET = new Set(
+  [...REQUIRED_SHELL, ...ART_IMAGES, ...AUDIO_CLIPS].map((p) => new URL(p, self.registration.scope).href)
+);
+
+async function cacheInBatches(cache, urls, batchSize) {
+  for (let i = 0; i < urls.length; i += batchSize) {
+    const slice = urls.slice(i, i + batchSize);
+    await Promise.allSettled(
+      slice.map((u) => {
+        const key = new URL(u, self.registration.scope).href;
+        return fetch(key, { cache: "no-cache" }).then((resp) => {
+          if (resp && resp.status === 200) return cache.put(key, resp);
+        });
+      })
+    );
+  }
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Required shell MUST succeed
       await cache.addAll(REQUIRED_SHELL);
-      // Artwork images & Italian audio clips cached individually so hiccups can be retried via UI panel
-      await Promise.allSettled(
-        [...ART_IMAGES, ...AUDIO_CLIPS].map((u) =>
-          fetch(u, { cache: "no-cache" }).then((resp) => {
-            if (resp && resp.status === 200) return cache.put(u, resp);
-          })
-        )
-      );
+      await cacheInBatches(cache, [...ART_IMAGES, ...AUDIO_CLIPS], 6);
+      await self.skipWaiting();
     })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -174,9 +184,8 @@ self.addEventListener("activate", (event) => {
           .filter((k) => k.startsWith(SCOPE_PREFIX) && k !== CACHE_NAME)
           .map((k) => caches.delete(k))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 async function respondRangeIfNeeded(req, fullResp) {
@@ -213,23 +222,36 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (!url.href.startsWith(self.registration.scope)) return;
+  const canonicalUrl = url.origin + url.pathname;
+  const isAllowlisted = ALLOWED_SET.has(canonicalUrl);
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const hasRange = req.headers.has("range");
-      const cached = await cache.match(url.href, { ignoreSearch: true });
+      const cached = await cache.match(canonicalUrl);
       if (cached && hasRange) {
         return respondRangeIfNeeded(req, cached);
       }
-      const net = fetch(req)
+      const netPromise = fetch(req)
         .then((resp) => {
-          if (resp && resp.status === 200 && !hasRange) {
-            cache.put(url.href, resp.clone());
+          if (resp && resp.status === 200 && !hasRange && isAllowlisted) {
+            cache.put(canonicalUrl, resp.clone()).catch(() => {});
           }
           return resp;
         })
-        .catch(() => (cached ? respondRangeIfNeeded(req, cached) : cached));
-      return cached || net;
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(netPromise);
+        return cached;
+      }
+      const netResp = await netPromise;
+      if (netResp) return netResp;
+      return new Response("Offline: resource not cached yet.", {
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
     })
   );
 });

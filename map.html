@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
 <script>
 try {
   const s = localStorage.getItem("italy-color-scheme");
   if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
 } catch (e) {}
 </script>
-<title>意大利全景 GPS 实时定位导览 & 展馆内部平面图</title>
+<title>意大利实时 GPS 全景导览 & 6大场馆参观顺序卡</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/guide.css?v=14">
+<link rel="stylesheet" href="assets/guide.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <style>
 body { padding-bottom: 0; overflow-x: hidden; }
+body.modal-open { overflow: hidden; }
 .topbar { padding: 7px 12px 8px; }
 .topbar-inner { max-width: 960px; gap: 6px; }
 .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -26,7 +28,17 @@ body { padding-bottom: 0; overflow-x: hidden; }
 }
 .mode-pill.active { background: var(--gold); border-color: var(--gold); color: #FFFDF9; }
 
-/* View & Filter Bars */
+.scope-row {
+  max-width: 960px; margin: 0 auto; padding: 6px 12px 2px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.scope-btn {
+  min-height: 32px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text-muted); font-size: 12.5px; font-weight: 800;
+  cursor: pointer;
+}
+.scope-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
 .strip-wrap {
   max-width: 960px; margin: 0 auto; padding: 6px 12px 4px;
   display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -45,18 +57,19 @@ body { padding-bottom: 0; overflow-x: hidden; }
 }
 .cat-chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
 
-/* Map Stage */
+/* Map Stage with vh fallback + dvh override */
 #gpsSection { max-width: 960px; margin: 0 auto; }
 .map-desc-bar {
   margin: 2px 12px 6px; padding: 6px 10px; border-radius: 10px;
   background: var(--surface); border: 1px solid var(--border);
-  font-size: 12.5px; color: var(--text-muted); line-height: 1.45;
+  font-size: 12.4px; color: var(--text-muted); line-height: 1.45;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .map-stage {
   position: relative;
-  height: calc(100dvh - 258px);
-  min-height: 360px;
+  height: calc(100vh - 305px);
+  height: calc(100dvh - 305px);
+  min-height: 320px;
   margin: 0 10px;
   border-radius: 14px;
   overflow: hidden;
@@ -66,34 +79,34 @@ body { padding-bottom: 0; overflow-x: hidden; }
 }
 #leafletMap { width: 100%; height: 100%; z-index: 1; }
 
-/* GPS Floating HUD */
+/* GPS Floating HUD (high contrast in both system dark and manual dark) */
 .gps-status-pill {
-  position: absolute; top: 10px; left: 10px; right: 56px; z-index: 420;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  position: absolute; top: 10px; left: 10px; right: 54px; z-index: 420;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border); border-radius: 999px;
   padding: 6px 12px; font-size: 12.2px; font-weight: 700; color: var(--text);
   box-shadow: 0 4px 12px rgba(0,0,0,0.14);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
 }
-.gps-status-pill.live { border-color: #2563EB; color: #1D4ED8; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .gps-status-pill.live { color: #93C5FD; }
+.gps-status-pill.live { border-color: var(--blue); color: var(--blue); }
 
 .map-fabs {
   position: absolute; right: 10px; bottom: 14px; z-index: 420;
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 7px; align-items: flex-end;
 }
 .map-fab {
-  min-width: 44px; height: 44px; padding: 0 11px; border-radius: 12px;
+  min-width: 44px; height: 42px; padding: 0 11px; border-radius: 12px;
   border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
-  font-size: 13px; font-weight: 800; cursor: pointer;
+  font-size: 12.8px; font-weight: 800; cursor: pointer;
   box-shadow: 0 4px 14px rgba(0,0,0,0.18);
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
 }
-.map-fab.locating { background: #2563EB; border-color: #2563EB; color: #FFF; }
+.map-fab.locating { background: #1D4ED8; border-color: #1D4ED8; color: #FFF; }
+.map-fab.stop-btn { background: var(--ruby); border-color: var(--ruby); color: #FFF; height: 34px; font-size: 12px; }
 .map-fab:active { transform: scale(0.96); }
 
-/* Custom Leaflet Markers */
+/* High-Contrast Custom Leaflet Markers (AA >= 4.5:1) */
 .pin-dot {
   width: 32px; height: 32px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -102,30 +115,32 @@ body { padding-bottom: 0; overflow-x: hidden; }
   box-shadow: 0 3px 10px rgba(0,0,0,0.34);
   transition: transform 0.15s;
 }
-.pin-dot.cat-sight { background: #9A6914; }
-.pin-dot.cat-food { background: #B53737; }
-.pin-dot.cat-cafe { background: #2B5B94; }
-.pin-dot.cat-local { background: #7C3AED; }
-.pin-dot.cat-photo { background: #D97706; }
-.pin-dot.visited { background: #29783E !important; }
+.pin-dot.cat-sight { background: #8A5B0E; }
+.pin-dot.cat-food { background: #A52A2A; }
+.pin-dot.cat-cafe { background: #1F4E84; }
+.pin-dot.cat-local { background: #6D28D9; }
+.pin-dot.cat-photo { background: #B45309; }
+.pin-dot.opt-pin { width: 28px; height: 28px; font-size: 12.5px; opacity: 0.92; border-style: dashed; }
+.pin-dot.visited { background: #226B35 !important; }
 .pin-dot.selected {
   transform: scale(1.24);
-  box-shadow: 0 0 0 4px rgba(220, 169, 78, 0.55), 0 5px 14px rgba(0,0,0,0.45);
+  opacity: 1 !important;
+  box-shadow: 0 0 0 4px rgba(220, 169, 78, 0.58), 0 5px 14px rgba(0,0,0,0.45);
 }
 .pin-label {
   position: absolute; top: 33px; left: 50%; transform: translateX(-50%);
-  background: rgba(24, 20, 16, 0.86); color: #FFFDF9;
+  background: rgba(20, 17, 14, 0.88); color: #FFFDF9;
   font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
-  white-space: nowrap; pointer-events: none; max-width: 120px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; pointer-events: none; max-width: 118px; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* GPS Blue Pulse Dot */
 .gps-blue-dot {
   width: 18px; height: 18px; border-radius: 50%;
   background: #2563EB; border: 3px solid #FFF;
   box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28), 0 2px 8px rgba(0,0,0,0.35);
   animation: gpsPulse 1.8s infinite;
 }
+.gps-blue-dot.stale { background: #6B7280; animation: none; }
 @keyframes gpsPulse {
   0% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45), 0 2px 8px rgba(0,0,0,0.3); }
   70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0), 0 2px 8px rgba(0,0,0,0.3); }
@@ -144,9 +159,9 @@ body { padding-bottom: 0; overflow-x: hidden; }
 .dock-sub { font-size: 12.8px; color: var(--text-muted); margin-top: 3px; line-height: 1.42; }
 .dock-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .d-btn {
-  flex: 1; min-height: 38px; padding: 6px 10px; border-radius: 10px;
+  flex: 1; min-height: 38px; padding: 6px 9px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-  font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+  font-size: 12.8px; font-weight: 700; cursor: pointer; text-align: center;
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
 }
 .d-btn.gold { background: var(--gold); border-color: var(--gold); color: #FFFDF9; }
@@ -156,12 +171,12 @@ body { padding-bottom: 0; overflow-x: hidden; }
 /* Slide-up Rich Narration Sheet */
 .sheet-backdrop {
   position: fixed; inset: 0; z-index: 600;
-  background: rgba(12, 10, 8, 0.56);
+  background: rgba(12, 10, 8, 0.58);
   display: none; align-items: flex-end; justify-content: center;
 }
 .sheet-backdrop.open { display: flex; }
 .sheet-panel {
-  width: 100%; max-width: 720px; max-height: 84dvh; overflow-y: auto;
+  width: 100%; max-width: 720px; max-height: 84vh; max-height: 84dvh; overflow-y: auto;
   background: var(--surface); border-top: 2px solid var(--gold);
   border-radius: 20px 20px 0 0; padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
   box-shadow: 0 -10px 30px rgba(0,0,0,0.35);
@@ -186,8 +201,6 @@ body { padding-bottom: 0; overflow-x: hidden; }
   background: var(--surface-2); border-left: 3px solid var(--blue);
   border-radius: 0 10px 10px 0; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin: 10px 0;
 }
-
-/* Nearby List Drawer */
 .list-row {
   display: flex; align-items: center; gap: 10px; padding: 10px;
   border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
@@ -195,7 +208,7 @@ body { padding-bottom: 0; overflow-x: hidden; }
 }
 .list-row:active { transform: scale(0.985); }
 
-/* Indoor Museum Spatial Floorplan */
+/* Indoor Museum Guide Cards */
 #indoorSection { display: none; max-width: 720px; margin: 0 auto; padding: 0 12px calc(30px + env(safe-area-inset-bottom)); }
 .floor-card {
   background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
@@ -229,6 +242,9 @@ body { padding-bottom: 0; overflow-x: hidden; }
   width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px;
   background: #191613; margin: 8px 0; filter: none !important;
 }
+.map-foot-note {
+  margin: 0 12px 10px; font-size: 11.5px; color: var(--text-muted); text-align: center; line-height: 1.45;
+}
 </style>
 </head>
 <body>
@@ -242,13 +258,17 @@ body { padding-bottom: 0; overflow-x: hidden; }
     </div>
     <div class="mode-switch">
       <button class="mode-pill active" id="tabGps" onclick="switchMainMode('gps')">📍 实景 GPS 全景地图</button>
-      <button class="mode-pill" id="tabIndoor" onclick="switchMainMode('indoor')">🏛️ 展馆内部空间平面图</button>
+      <button class="mode-pill" id="tabIndoor" onclick="switchMainMode('indoor')">🏛️ 6大展馆参观顺序卡</button>
     </div>
   </div>
 </header>
 
 <!-- ================= MODE 1: LIVE GPS PANORAMA MAP ================= -->
 <section id="gpsSection">
+  <div class="scope-row">
+    <button class="scope-btn active" id="scopeDay" onclick="switchViewGroup('day')">📅 按天顺路走（Day 3–10）</button>
+    <button class="scope-btn" id="scopeCity" onclick="switchViewGroup('city')">🌍 按城全景（4城 + 遗址内）</button>
+  </div>
   <div class="strip-wrap" id="viewTabs"></div>
   <div class="strip-wrap" id="catTabs" style="padding-top:0;"></div>
   <div class="map-desc-bar">
@@ -260,36 +280,44 @@ body { padding-bottom: 0; overflow-x: hidden; }
     <div class="gps-status-pill" id="gpsStatusPill" onclick="focusNearestOrLocate()">📍 点右下「定位我」开启实时 GPS 蓝点</div>
     <div id="leafletMap"></div>
     <div class="map-fabs">
-      <button class="map-fab" id="btnLocate" onclick="toggleGPS()" title="开启实时GPS定位">📍 定位我</button>
+      <button class="map-fab" id="btnLocate" onclick="toggleGPS()" title="开启/回到实时GPS定位">📍 定位我</button>
+      <button class="map-fab stop-btn" id="btnStopGps" style="display:none;" onclick="stopGPS()" title="停止GPS定位监听">⏹ 停止定位</button>
       <button class="map-fab" onclick="fitCurrentView()" title="回到全景视角">🔭 全景</button>
-      <button class="map-fab" onclick="openNearbyList()" title="按距离查看列表">📋 列表</button>
+      <button class="map-fab" onclick="openNearbyList()" title="查看全部点位列表">📋 列表</button>
     </div>
   </div>
 
   <div class="dock-card" id="dockCard"></div>
+  <div class="map-foot-note">
+    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用；街道底图瓦片需联网加载（开启定位时会按可视区域请求第三方公开底图瓦片，不上传你的定位到自建服务器）。
+  </div>
 </section>
 
-<!-- ================= MODE 2: INDOOR MUSEUM FLOORPLANS ================= -->
+<!-- ================= MODE 2: INDOOR VENUE GUIDES ================= -->
 <section id="indoorSection">
   <div class="strip-wrap" id="indoorVenueTabs" style="padding:8px 0 4px;"></div>
   <div id="indoorContainer"></div>
 </section>
 
 <!-- ================= RICH NARRATION BOTTOM SHEET ================= -->
-<div class="sheet-backdrop" id="detailSheet" onclick="if(event.target===this) closeSheet()">
+<div class="sheet-backdrop" id="detailSheet" role="dialog" aria-modal="true" aria-label="地点导游讲解" onclick="if(event.target===this) closeSheet()">
   <div class="sheet-panel" id="detailSheetBody"></div>
 </div>
 
 <!-- ================= NEARBY LIST DRAWER ================= -->
-<div class="sheet-backdrop" id="listSheet" onclick="if(event.target===this) closeListSheet()">
+<div class="sheet-backdrop" id="listSheet" role="dialog" aria-modal="true" aria-label="点位列表" onclick="if(event.target===this) closeListSheet()">
   <div class="sheet-panel" id="listSheetBody"></div>
 </div>
 
 <script src="assets/guide.js"></script>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/map-data.js?v=14"></script>
+<script src="assets/map-data.js"></script>
 <script>
 const DATA = window.ITALY_MAP_DATA;
+const NS = window.ITALY_GUIDE_NS || "italy-art-guide:";
+const STORAGE_PLACES_KEY = NS + "map-visited-v1";
+const STORAGE_ROOMS_KEY = NS + "indoor-visited-v1";
+
 const CATS = [
   { id: "all", label: "全部" },
   { id: "sight", label: "🏛️景点&入口" },
@@ -302,29 +330,72 @@ const CAT_EMOJI = { sight: "🏛️", food: "🍽️", cafe: "☕", local: "🏠
 const CAT_NAME = { sight: "景点/精准入口", food: "行程正餐", cafe: "咖啡/甜品/小吃", local: "本地口碑老馆", photo: "机位/伴手礼" };
 
 let mainMode = "gps";
+let currentViewGroup = "day";
 let currentViewId = "day3";
 let currentCat = "all";
 let selectedPlaceId = null;
 let currentIndoorId = "borghese";
 let selectedRoomId = null;
+let listSortMode = "route"; // "route" | "dist"
 
 let map = null;
+let activeTileLayer = null;
+let tileErrorCount = 0;
+let usingOsmFallback = false;
 let markerLayer = null;
 let routeLayer = null;
 let gpsMarker = null;
 let gpsAccuracyCircle = null;
 let gpsWatchId = null;
-let userPos = null; // { lat, lng, acc }
+let gpsRequesting = false;
+let userPos = null; // { lat, lng, acc, ts }
 let followUser = false;
+let hasZoomedToGpsOnce = false;
 
-function loadSet(key) {
-  try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch (e) { return new Set(); }
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeHref(url) {
+  const s = String(url || "").trim();
+  if (/^(https:\/\/|index\.html|map\.html|food\.html|phrases\.html|landmarks\.html|colosseum\.html|borghese\.html|vatican\.html|florence\.html|uffizi\.html|milan\.html|credits\.html)/i.test(s)) {
+    return s;
+  }
+  return "#";
+}
+
+function loadSet(key, legacyKey) {
+  try {
+    const raw = localStorage.getItem(key) || (legacyKey ? localStorage.getItem(legacyKey) : null);
+    return new Set(JSON.parse(raw || "[]"));
+  } catch (e) { return new Set(); }
 }
 function saveSet(key, set) {
   try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {}
 }
-const visitedPlaces = loadSet("italy-map-visited-v1");
-const visitedRooms = loadSet("italy-indoor-visited-v1");
+const visitedPlaces = loadSet(STORAGE_PLACES_KEY, "italy-map-visited-v1");
+const visitedRooms = loadSet(STORAGE_ROOMS_KEY, "italy-indoor-visited-v1");
+
+function syncUrlState() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete("view");
+    u.searchParams.delete("indoor");
+    u.searchParams.delete("room");
+    if (mainMode === "indoor") {
+      u.searchParams.set("indoor", currentIndoorId);
+      if (selectedRoomId) u.searchParams.set("room", selectedRoomId);
+    } else {
+      u.searchParams.set("view", currentViewId);
+    }
+    history.replaceState(null, "", u.pathname + u.search);
+  } catch (e) {}
+}
 
 function haversineMeters(lat1, lng1, lat2, lng2) {
   const R = 6371000;
@@ -335,80 +406,143 @@ function haversineMeters(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function formatDist(m) {
+function isUserPosFresh() {
+  return Boolean(userPos && Date.now() - userPos.ts < 180000);
+}
+
+function formatStraightDist(m) {
   if (m == null || Number.isNaN(m)) return "";
-  if (m < 1000) return `${Math.round(m)}m · 步行约${Math.max(1, Math.round(m / 75))}分`;
-  return `${(m / 1000).toFixed(1)}km`;
+  if (m < 1000) return `直线 ${Math.round(m)}m`;
+  return `直线 ${(m / 1000).toFixed(1)}km`;
+}
+
+function getOrderForView(p, viewId) {
+  if (p.orders && Object.prototype.hasOwnProperty.call(p.orders, viewId) && typeof p.orders[viewId] === "number") {
+    return p.orders[viewId];
+  }
+  return null;
 }
 
 function getFilteredPlaces() {
   const list = DATA.places.filter((p) => p.views.includes(currentViewId) && (currentCat === "all" || p.cat === currentCat));
   const v = DATA.views.find((x) => x.id === currentViewId);
   if (v && v.route) {
-    list.sort((a, b) => (a.order || 999) - (b.order || 999));
+    list.sort((a, b) => {
+      const oa = getOrderForView(a, currentViewId);
+      const ob = getOrderForView(b, currentViewId);
+      if (oa !== null && ob !== null) return oa - ob;
+      if (oa !== null) return -1;
+      if (ob !== null) return 1;
+      return 0;
+    });
   }
   return list;
 }
 
-function initMap() {
+function getRouteMainPlaces() {
+  const v = DATA.views.find((x) => x.id === currentViewId);
+  if (!v || !v.route) return [];
+  return DATA.places
+    .filter((p) => p.views.includes(currentViewId) && getOrderForView(p, currentViewId) !== null)
+    .sort((a, b) => getOrderForView(a, currentViewId) - getOrderForView(b, currentViewId));
+}
+
+function initMapIfNeeded() {
+  if (map || typeof window.L === "undefined") return;
   const v = DATA.views.find((x) => x.id === currentViewId) || DATA.views[0];
   map = L.map("leafletMap", { zoomControl: false, tap: true }).setView(v.center, v.zoom);
   L.control.zoom({ position: "topright" }).addTo(map);
 
-  const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    subdomains: "abcd",
-    maxZoom: 19
-  });
-  let fallbackUsed = false;
-  carto.on("tileerror", () => {
-    if (!fallbackUsed) {
-      fallbackUsed = true;
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap",
-        maxZoom: 19
-      }).addTo(map);
-    }
-  });
-  carto.addTo(map);
+  const attachCarto = () => {
+    tileErrorCount = 0;
+    activeTileLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
+      subdomains: "abcd",
+      maxZoom: 19
+    });
+    activeTileLayer.on("tileerror", () => {
+      tileErrorCount++;
+      if (!usingOsmFallback && tileErrorCount >= 3) {
+        usingOsmFallback = true;
+        if (activeTileLayer) map.removeLayer(activeTileLayer);
+        activeTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+          maxZoom: 19
+        }).addTo(map);
+      }
+    });
+    activeTileLayer.addTo(map);
+  };
+  attachCarto();
 
   routeLayer = L.layerGroup().addTo(map);
   markerLayer = L.layerGroup().addTo(map);
 
-  map.on("dragstart", () => {
+  const pauseFollow = () => {
     if (followUser) {
       followUser = false;
       updateGpsButtonUI();
     }
+  };
+  map.on("dragstart", pauseFollow);
+  map.on("zoomstart", () => {
+    if (followUser && hasZoomedToGpsOnce) pauseFollow();
   });
+  window.addEventListener("resize", () => { if (map && mainMode === "gps") map.invalidateSize(); });
 }
 
 function renderViewTabs() {
-  document.getElementById("viewTabs").innerHTML = DATA.views.map((v) =>
-    `<button class="view-chip ${v.id === currentViewId ? "active" : ""}" onclick="selectView('${v.id}')">${v.label}</button>`
+  document.getElementById("scopeDay").classList.toggle("active", currentViewGroup === "day");
+  document.getElementById("scopeCity").classList.toggle("active", currentViewGroup === "city");
+  const viewsInGroup = DATA.views.filter((v) => v.group === currentViewGroup);
+  document.getElementById("viewTabs").innerHTML = viewsInGroup.map((v) =>
+    `<button class="view-chip ${v.id === currentViewId ? "active" : ""}" onclick="selectView('${esc(v.id)}')">${esc(v.label)}</button>`
   ).join("");
   document.getElementById("catTabs").innerHTML = CATS.map((c) =>
-    `<button class="cat-chip ${c.id === currentCat ? "active" : ""}" onclick="selectCat('${c.id}')">${c.label}</button>`
+    `<button class="cat-chip ${c.id === currentCat ? "active" : ""}" onclick="selectCat('${esc(c.id)}')">${esc(c.label)}</button>`
   ).join("");
+  const activeChip = document.querySelector("#viewTabs .view-chip.active");
+  if (activeChip) activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+
+function switchViewGroup(group) {
+  if (currentViewGroup === group) return;
+  currentViewGroup = group;
+  const first = DATA.views.find((v) => v.group === group);
+  if (first) selectView(first.id);
 }
 
 function renderMapMarkers(shouldFit) {
+  if (!map) return;
   markerLayer.clearLayers();
   routeLayer.clearLayers();
   const v = DATA.views.find((x) => x.id === currentViewId);
   const places = getFilteredPlaces();
+  const mainStops = getRouteMainPlaces();
 
   document.getElementById("viewDescText").textContent = v ? v.desc : "";
-  document.getElementById("viewCountBadge").textContent = `${places.length} 处`;
+  const optCount = places.filter((p) => getOrderForView(p, currentViewId) === null).length;
+  document.getElementById("viewCountBadge").textContent = v && v.route && currentCat === "all"
+    ? `主线${mainStops.length}站${optCount ? `+可选${optCount}` : ""}`
+    : `${places.length} 处`;
 
   if (!places.find((p) => p.id === selectedPlaceId)) {
     selectedPlaceId = places.length ? places[0].id : null;
   }
 
-  // Route polyline for ordered views (Day 3 & Forum interior)
-  if (v && v.route && currentCat === "all" && places.length >= 2) {
-    const latlngs = places.map((p) => [p.lat, p.lng]);
-    L.polyline(latlngs, { color: "#9A6914", weight: 3.5, opacity: 0.78, dashArray: "8, 7" }).addTo(routeLayer);
+  // Draw directional schematic route lines ONLY between sequential MAIN stops (never optional restaurants!)
+  if (v && v.route && currentCat === "all" && mainStops.length >= 2) {
+    for (let i = 0; i < mainStops.length - 1; i++) {
+      const a = mainStops[i], b = mainStops[i + 1];
+      const dist = haversineMeters(a.lat, a.lng, b.lat, b.lng);
+      const isTransitLeg = a.travelMode === "transit" || b.travelMode === "transit" || dist > 2500;
+      L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
+        color: isTransitLeg ? "#2B5B94" : "#9A6914",
+        weight: isTransitLeg ? 3 : 3.5,
+        opacity: 0.78,
+        dashArray: isTransitLeg ? "4, 8" : "8, 6"
+      }).addTo(routeLayer);
+    }
   }
 
   const bounds = [];
@@ -416,19 +550,24 @@ function renderMapMarkers(shouldFit) {
     bounds.push([p.lat, p.lng]);
     const isSel = p.id === selectedPlaceId;
     const isVis = visitedPlaces.has(p.id);
-    const labelText = (v && v.route && p.order) ? String(p.order) : (isVis ? "✓" : (CAT_EMOJI[p.cat] || "📍"));
+    const ord = getOrderForView(p, currentViewId);
+    const isMainStop = Boolean(v && v.route && ord !== null);
+    const labelText = isMainStop ? String(ord) : (isVis ? "✓" : (CAT_EMOJI[p.cat] || "📍"));
     const shortLabel = p.name.split("（")[0].split("·")[0].trim().slice(0, 10);
+    const showLabel = isSel || (isMainStop && !v.crossCity);
+    const sz = isMainStop ? 32 : 28;
     const icon = L.divIcon({
       className: "",
-      iconSize: [32, 32],
-      iconAnchor: [16, 16],
-      html: `<div style="position:relative;"><div class="pin-dot cat-${p.cat} ${isVis ? "visited" : ""} ${isSel ? "selected" : ""}">${labelText}</div>${(v && v.route) || isSel ? `<div class="pin-label">${shortLabel}</div>` : ""}</div>`
+      iconSize: [sz, sz],
+      iconAnchor: [sz / 2, sz / 2],
+      html: `<div style="position:relative;"><div class="pin-dot cat-${esc(p.cat)} ${isMainStop ? "" : "opt-pin"} ${isVis ? "visited" : ""} ${isSel ? "selected" : ""}">${esc(labelText)}</div>${showLabel ? `<div class="pin-label">${esc(shortLabel)}</div>` : ""}</div>`
     });
-    const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: isSel ? 900 : (p.order ? 500 - p.order : 100) });
+    const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: isSel ? 900 : (isMainStop ? 500 - ord : 120) });
     m.on("click", () => {
       selectedPlaceId = p.id;
+      followUser = false;
+      updateGpsButtonUI();
       renderMapMarkers(false);
-      renderDock();
       openDetailSheet(p.id);
     });
     m.addTo(markerLayer);
@@ -436,10 +575,15 @@ function renderMapMarkers(shouldFit) {
 
   if (shouldFit && bounds.length) {
     if (bounds.length === 1) map.setView(bounds[0], 16);
-    else map.fitBounds(bounds, { padding: [38, 38], maxZoom: 16 });
+    else map.fitBounds(bounds, { padding: [42, 42], maxZoom: 16 });
   }
   renderDock();
   updateGpsStatusText();
+}
+
+function buildNavUrl(p) {
+  const mode = p.travelMode === "transit" ? "transit" : "walking";
+  return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=${mode}`;
 }
 
 function renderDock() {
@@ -448,27 +592,36 @@ function renderDock() {
   const idx = places.findIndex((p) => p.id === selectedPlaceId);
   const p = places[idx];
   if (!p) {
-    box.innerHTML = `<div class="dock-sub">当前筛选分类下暂无点位，点上方「全部」查看本城全部景点与餐厅。</div>`;
+    box.innerHTML = `<div class="dock-sub">当前筛选分类下暂无点位，点上方「全部」查看全部景点与餐厅。</div>`;
     return;
   }
-  const distStr = userPos ? ` · 距你 ${formatDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng))}` : "";
+  const v = DATA.views.find((x) => x.id === currentViewId);
+  const mainStops = getRouteMainPlaces();
+  const ord = getOrderForView(p, currentViewId);
+  const stepTag = (v && v.route)
+    ? (ord !== null ? `主线第 ${ord}/${mainStops.length} 站` : `同日可选/备选`)
+    : p.day;
+  const distStr = isUserPosFresh() ? ` · 距你${formatStraightDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng))}` : "";
   const isVis = visitedPlaces.has(p.id);
-  const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`;
+  const navUrl = buildNavUrl(p);
+  const navLabel = p.travelMode === "transit" ? "🚆 公共交通导航" : "🧭 步行导航";
   const hasPrev = idx > 0;
   const hasNext = idx >= 0 && idx < places.length - 1;
 
   box.innerHTML = `
     <div class="dock-top">
-      <div style="min-width:0;flex:1;" onclick="openDetailSheet('${p.id}')">
-        <div class="dock-meta">${p.day} · ${p.badge}${distStr}</div>
-        <div class="dock-title">${isVis ? "✅ " : ""}${p.name}</div>
-        <div class="dock-sub">${p.summary}</div>
+      <div style="min-width:0;flex:1;cursor:pointer;" onclick="openDetailSheet('${esc(p.id)}')">
+        <div class="dock-meta">${esc(stepTag)} · ${esc(p.badge)}${esc(distStr)}</div>
+        <div class="dock-title">${isVis ? "✅ " : ""}${esc(p.name)}</div>
+        <div class="dock-sub">${esc(p.summary)}</div>
       </div>
     </div>
     <div class="dock-actions">
       <button class="d-btn" ${hasPrev ? "" : "disabled style='opacity:.38'"} onclick="stepPlace(-1)">‹ 上一站</button>
-      <button class="d-btn gold" onclick="openDetailSheet('${p.id}')">🎙️ 展开讲解</button>
-      ${p.indoorId ? `<button class="d-btn blue" onclick="openIndoorFromMap('${p.indoorId}')">🏛️ 内部图</button>` : `<a class="d-btn blue" href="${navUrl}" target="_blank" rel="noopener">🧭 导航</a>`}
+      <button class="d-btn gold" onclick="openDetailSheet('${esc(p.id)}')">🎙️ 展开讲解</button>
+      ${p.indoorId
+        ? `<button class="d-btn blue" onclick="openIndoorFromMap('${esc(p.indoorId)}','${esc(p.indoorRoomId || "")}')">🏛️ 馆内卡</button>`
+        : `<a class="d-btn blue" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer">${navLabel}</a>`}
       <button class="d-btn" ${hasNext ? "" : "disabled style='opacity:.38'"} onclick="stepPlace(1)">下一站 ›</button>
     </div>
   `;
@@ -484,79 +637,88 @@ function stepPlace(delta) {
   updateGpsButtonUI();
   map.flyTo([next.lat, next.lng], Math.max(map.getZoom(), 15), { duration: 0.55 });
   renderMapMarkers(false);
-  renderDock();
 }
 
 function openDetailSheet(id) {
   const p = DATA.places.find((x) => x.id === id);
   if (!p) return;
-  const distStr = userPos ? formatDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng)) : "";
+  const distStr = isUserPosFresh() ? formatStraightDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng)) : "";
   const isVis = visitedPlaces.has(p.id);
-  const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`;
+  const navUrl = buildNavUrl(p);
+  const navLabel = p.travelMode === "transit" ? "🚆 Google Maps 公共交通导航" : "🧭 Google Maps 步行导航";
+  const guideHref = safeHref(p.guideHref);
   document.getElementById("detailSheetBody").innerHTML = `
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
-          <span class="zone-pill">${p.day} · ${p.badge}</span>
-          <span class="rel-chip" style="margin:0;">${CAT_EMOJI[p.cat]} ${CAT_NAME[p.cat]}</span>
-          ${distStr ? `<span class="sheet-dist">📍 距你 ${distStr}</span>` : ""}
+          <span class="zone-pill">${esc(p.day)} · ${esc(p.badge)}</span>
+          <span class="rel-chip" style="margin:0;">${esc(CAT_EMOJI[p.cat] || "")} ${esc(CAT_NAME[p.cat] || "")}</span>
+          ${distStr ? `<span class="sheet-dist">📍 距你${esc(distStr)}</span>` : ""}
         </div>
-        <h2 style="margin:0;font-size:18.5px;line-height:1.3;">${p.name}</h2>
-        <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${p.itName}（${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}）</div>
+        <h2 style="margin:0;font-size:18.5px;line-height:1.3;">${esc(p.name)}</h2>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${esc(p.itName)}（${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}）</div>
       </div>
-      <button class="sheet-close" onclick="closeSheet()">✕</button>
+      <button class="sheet-close" aria-label="关闭" onclick="closeSheet()">✕</button>
     </div>
 
-    ${p.img ? `<img class="sheet-img" src="${p.img}" alt="${p.name}" loading="lazy">` : ""}
+    ${p.img ? `<img class="sheet-img" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ""}
 
-    <div class="rule-banner">${p.warn}</div>
+    <div class="rule-banner">${esc(p.warn)}</div>
 
     <div class="look-box">
       <h4>👀 现场导游讲给你听（看点 / 必点 / 实操细节）</h4>
-      <ul>${p.looks.map((l) => `<li>${l}</li>`).join("")}</ul>
+      <ul>${p.looks.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
     </div>
 
     <div class="sheet-story">
-      <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 幕后历史与人文八卦</strong>
-      ${p.story}
+      <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 幕后历史与人文背景</strong>
+      ${esc(p.story)}
     </div>
 
     <div class="dock-actions" style="margin-top:12px;">
-      <a class="d-btn gold" href="${navUrl}" target="_blank" rel="noopener">🧭 Google Maps 步行导航</a>
-      ${p.indoorId ? `<button class="d-btn blue" onclick="closeSheet();openIndoorFromMap('${p.indoorId}')">🏛️ 打开馆内平面图</button>` : ""}
+      <a class="d-btn gold" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer">${navLabel}</a>
+      ${p.indoorId ? `<button class="d-btn blue" onclick="closeSheet();openIndoorFromMap('${esc(p.indoorId)}','${esc(p.indoorRoomId || "")}')">🏛️ 打开馆内参观卡</button>` : ""}
     </div>
     <div class="dock-actions">
-      ${p.guideHref ? `<a class="d-btn" href="${p.guideHref}">${p.guideLabel || "📖 打开完整专题页"}</a>` : ""}
-      <button class="d-btn ${isVis ? "olive" : ""}" onclick="toggleVisitedPlace('${p.id}')">${isVis ? "✅ 已逛完打卡（点取消）" : "○ 标记为已逛完"}</button>
+      ${p.guideHref ? `<a class="d-btn" href="${esc(guideHref)}">${esc(p.guideLabel || "📖 打开完整图文页")}</a>` : ""}
+      <button class="d-btn ${isVis ? "olive" : ""}" onclick="toggleVisitedPlace('${esc(p.id)}')">${isVis ? "✅ 已逛完打卡（点取消）" : "○ 标记为已逛完"}</button>
     </div>
   `;
   document.getElementById("detailSheet").classList.add("open");
+  document.body.classList.add("modal-open");
 }
 
 function closeSheet() {
   document.getElementById("detailSheet").classList.remove("open");
+  document.body.classList.remove("modal-open");
 }
 
 function toggleVisitedPlace(id) {
   if (visitedPlaces.has(id)) visitedPlaces.delete(id);
   else visitedPlaces.add(id);
-  saveSet("italy-map-visited-v1", visitedPlaces);
+  saveSet(STORAGE_PLACES_KEY, visitedPlaces);
   renderMapMarkers(false);
   openDetailSheet(id);
 }
 
 function selectView(viewId) {
+  const v = DATA.views.find((x) => x.id === viewId);
+  if (!v) return;
+  if (v.group) currentViewGroup = v.group;
   currentViewId = viewId;
   currentCat = "all";
   followUser = false;
   updateGpsButtonUI();
   renderViewTabs();
   renderMapMarkers(true);
+  syncUrlState();
 }
 
 function selectCat(catId) {
   currentCat = catId;
+  followUser = false;
+  updateGpsButtonUI();
   renderViewTabs();
   renderMapMarkers(true);
 }
@@ -567,24 +729,27 @@ function fitCurrentView() {
   renderMapMarkers(true);
 }
 
-/* ================= REAL-TIME GPS TRACKING ================= */
+/* ================= REAL-TIME GPS TRACKING (CLEAN LIFECYCLE) ================= */
 function updateGpsButtonUI() {
   const btn = document.getElementById("btnLocate");
-  if (gpsWatchId !== null) {
+  const stopBtn = document.getElementById("btnStopGps");
+  const active = gpsWatchId !== null || gpsRequesting;
+  stopBtn.style.display = active ? "inline-flex" : "none";
+  if (active) {
     btn.classList.add("locating");
-    btn.textContent = followUser ? "📍 跟随中" : "📍 回到我";
+    btn.textContent = gpsRequesting && !userPos ? "⏳ 定位中" : (followUser ? "📍 跟随中" : "📍 回到我");
   } else {
     btn.classList.remove("locating");
     btn.textContent = "📍 定位我";
   }
 }
 
-function getNearestPlace() {
-  if (!userPos) return null;
+function getNearestPlaceInView() {
+  if (!isUserPosFresh()) return null;
   const pool = getFilteredPlaces();
-  const candidates = pool.length ? pool : DATA.places;
+  if (!pool.length) return null;
   let best = null, bestD = Infinity;
-  candidates.forEach((p) => {
+  pool.forEach((p) => {
     const d = haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng);
     if (d < bestD) { bestD = d; best = p; }
   });
@@ -594,18 +759,29 @@ function getNearestPlace() {
 function updateGpsStatusText() {
   const pill = document.getElementById("gpsStatusPill");
   if (!userPos) return;
+  if (!isUserPosFresh()) {
+    pill.classList.remove("live");
+    pill.textContent = "⚠️ 定位已超时过期，点右下「定位我」刷新实时蓝点";
+    if (gpsMarker && gpsMarker.getElement()) {
+      const dot = gpsMarker.getElement().querySelector(".gps-blue-dot");
+      if (dot) dot.classList.add("stale");
+    }
+    return;
+  }
   pill.classList.add("live");
-  const near = getNearestPlace();
-  const nearTxt = near ? ` · 最近：${near.place.name.split("（")[0].slice(0, 12)} ${formatDist(near.dist)}` : "";
-  pill.textContent = `📍 已定位 (±${Math.round(userPos.acc)}m)${nearTxt}`;
+  const accNum = Math.round(userPos.acc);
+  const accWarn = accNum > 80 ? "（精度偏低请看路牌）" : "";
+  const near = getNearestPlaceInView();
+  const nearTxt = near ? ` · 本页最近：${near.place.name.split("（")[0].slice(0, 10)} ${formatStraightDist(near.dist)}` : "";
+  pill.textContent = `📍 已定位 (±${accNum}m)${accWarn}${nearTxt}`;
 }
 
 function focusNearestOrLocate() {
-  if (!userPos) {
+  if (!isUserPosFresh()) {
     toggleGPS();
     return;
   }
-  const near = getNearestPlace();
+  const near = getNearestPlaceInView();
   if (near) {
     selectedPlaceId = near.place.id;
     followUser = false;
@@ -616,85 +792,137 @@ function focusNearestOrLocate() {
   }
 }
 
+function stopGPS() {
+  if (gpsWatchId !== null && "geolocation" in navigator) {
+    navigator.geolocation.clearWatch(gpsWatchId);
+  }
+  gpsWatchId = null;
+  gpsRequesting = false;
+  followUser = false;
+  hasZoomedToGpsOnce = false;
+  userPos = null;
+  if (gpsMarker && map) { map.removeLayer(gpsMarker); gpsMarker = null; }
+  if (gpsAccuracyCircle && map) { map.removeLayer(gpsAccuracyCircle); gpsAccuracyCircle = null; }
+  const pill = document.getElementById("gpsStatusPill");
+  pill.classList.remove("live");
+  pill.textContent = "📍 已停止定位 · 点右下「定位我」可重新开启";
+  updateGpsButtonUI();
+  renderDock();
+}
+
 function toggleGPS() {
   const pill = document.getElementById("gpsStatusPill");
   if (!("geolocation" in navigator)) {
     pill.textContent = "⚠️ 当前浏览器不支持 GPS 定位，请用 iPhone Safari 打开";
     return;
   }
-  if (gpsWatchId !== null && userPos) {
+  if (gpsWatchId !== null && isUserPosFresh()) {
     followUser = true;
     updateGpsButtonUI();
     map.flyTo([userPos.lat, userPos.lng], Math.max(map.getZoom(), 16), { duration: 0.5 });
     return;
   }
-  pill.textContent = "⏳ 正在获取你的高精度 GPS 定位（请允许定位权限）…";
+  if (gpsRequesting) return;
+  gpsRequesting = true;
   followUser = true;
+  hasZoomedToGpsOnce = false;
+  pill.textContent = "⏳ 正在获取你的高精度 GPS 定位（请允许定位权限）…";
+  updateGpsButtonUI();
+
+  if (gpsWatchId !== null) {
+    navigator.geolocation.clearWatch(gpsWatchId);
+    gpsWatchId = null;
+  }
+
   gpsWatchId = navigator.geolocation.watchPosition(
     (pos) => {
-      userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 20 };
+      gpsRequesting = false;
+      userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 25, ts: Date.now() };
       const ll = [userPos.lat, userPos.lng];
       if (!gpsMarker) {
         const blueIcon = L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="gps-blue-dot"></div>' });
         gpsMarker = L.marker(ll, { icon: blueIcon, zIndexOffset: 1000 }).addTo(map);
-        gpsAccuracyCircle = L.circle(ll, { radius: Math.min(userPos.acc, 120), color: "#2563EB", fillColor: "#3B82F6", fillOpacity: 0.14, weight: 1.2 }).addTo(map);
+        gpsAccuracyCircle = L.circle(ll, { radius: userPos.acc, color: "#2563EB", fillColor: "#3B82F6", fillOpacity: 0.12, weight: 1.2 }).addTo(map);
       } else {
         gpsMarker.setLatLng(ll);
-        gpsAccuracyCircle.setLatLng(ll).setRadius(Math.min(userPos.acc, 120));
+        gpsAccuracyCircle.setLatLng(ll).setRadius(userPos.acc);
+        const dot = gpsMarker.getElement() && gpsMarker.getElement().querySelector(".gps-blue-dot");
+        if (dot) dot.classList.remove("stale");
       }
-      if (followUser) map.flyTo(ll, Math.max(map.getZoom(), 16), { duration: 0.5 });
+      if (followUser) {
+        if (!hasZoomedToGpsOnce) {
+          hasZoomedToGpsOnce = true;
+          map.flyTo(ll, Math.max(map.getZoom(), 16), { duration: 0.5 });
+        } else {
+          map.panTo(ll, { animate: true, duration: 0.35 });
+        }
+      }
       updateGpsButtonUI();
       updateGpsStatusText();
       renderDock();
     },
     (err) => {
-      gpsWatchId = null;
-      followUser = false;
-      updateGpsButtonUI();
-      pill.classList.remove("live");
-      pill.textContent = err.code === 1
-        ? "⚠️ 定位权限被拒：请在 iPhone 设置 → 隐私 → 定位 → Safari 允许使用"
-        : "⚠️ 室内信号弱暂未锁定 GPS，走到室外空旷处再点「定位我」";
+      gpsRequesting = false;
+      if (err.code === 1) {
+        stopGPS();
+        pill.textContent = "⚠️ 定位权限被拒：请在 iPhone 设置 → 隐私 → 定位 → Safari 允许使用";
+      } else {
+        pill.classList.remove("live");
+        pill.textContent = "⚠️ 室内信号弱暂未刷新 GPS，走到室外空旷处会自动恢复（或点停止）";
+        updateGpsButtonUI();
+      }
     },
-    { enableHighAccuracy: true, maximumAge: 4000, timeout: 15000 }
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
   );
-  updateGpsButtonUI();
 }
 
 /* ================= NEARBY / VIEW LIST DRAWER ================= */
 function openNearbyList() {
   const places = [...getFilteredPlaces()];
-  if (userPos) {
+  const canSortDist = isUserPosFresh();
+  if (listSortMode === "dist" && canSortDist) {
     places.sort((a, b) => haversineMeters(userPos.lat, userPos.lng, a.lat, a.lng) - haversineMeters(userPos.lat, userPos.lng, b.lat, b.lng));
   }
   const v = DATA.views.find((x) => x.id === currentViewId);
   document.getElementById("listSheetBody").innerHTML = `
     <div class="sheet-handle"></div>
-    <div class="sheet-header" style="margin-bottom:10px;">
+    <div class="sheet-header" style="margin-bottom:8px;">
       <div>
-        <h2 style="margin:0;font-size:17.5px;">📋 ${v ? v.label : "全部点位"}（${places.length} 处）</h2>
-        <div style="font-size:12.5px;color:var(--text-muted);">${userPos ? "已按「离你当前位置由近到远」自动排序" : "开启右下角「定位我」后自动按离你最近排序"}</div>
+        <h2 style="margin:0;font-size:17.5px;">📋 ${esc(v ? v.label : "全部点位")}（${places.length} 处）</h2>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <button class="cat-chip ${listSortMode === "route" ? "active" : ""}" onclick="setListSort('route')">按行程顺序</button>
+          <button class="cat-chip ${listSortMode === "dist" ? "active" : ""}" ${canSortDist ? "" : "disabled style='opacity:.45'"} onclick="setListSort('dist')">按离我最近${canSortDist ? "" : "（需先定位）"}</button>
+        </div>
       </div>
-      <button class="sheet-close" onclick="closeListSheet()">✕</button>
+      <button class="sheet-close" aria-label="关闭" onclick="closeListSheet()">✕</button>
     </div>
     ${places.map((p) => {
-      const d = userPos ? `<span class="sheet-dist">📍 ${formatDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng))}</span>` : "";
+      const d = canSortDist ? `<span class="sheet-dist">📍 ${esc(formatStraightDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng)))}</span>` : "";
       const isVis = visitedPlaces.has(p.id);
-      return `<div class="list-row" onclick="closeListSheet();flyToAndOpen('${p.id}')">
-        <div class="pin-dot cat-${p.cat} ${isVis ? "visited" : ""}" style="flex-shrink:0;width:30px;height:30px;font-size:12.5px;">${p.order && v && v.route ? p.order : (isVis ? "✓" : CAT_EMOJI[p.cat])}</div>
+      const ord = getOrderForView(p, currentViewId);
+      const isMain = Boolean(v && v.route && ord !== null);
+      return `<div class="list-row" onclick="closeListSheet();flyToAndOpen('${esc(p.id)}')">
+        <div class="pin-dot cat-${esc(p.cat)} ${isMain ? "" : "opt-pin"} ${isVis ? "visited" : ""}" style="flex-shrink:0;width:30px;height:30px;font-size:12.5px;">${isMain ? ord : (isVis ? "✓" : esc(CAT_EMOJI[p.cat] || "📍"))}</div>
         <div style="min-width:0;flex:1;">
-          <div style="font-size:14px;font-weight:800;line-height:1.3;">${p.name}</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${p.day} · ${p.badge} ${d}</div>
+          <div style="font-size:14px;font-weight:800;line-height:1.3;">${esc(p.name)}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${isMain ? `主线第${ord}站` : esc(p.day)} · ${esc(p.badge)} ${d}</div>
         </div>
         <span style="color:var(--gold);font-weight:800;">›</span>
       </div>`;
     }).join("")}
   `;
   document.getElementById("listSheet").classList.add("open");
+  document.body.classList.add("modal-open");
+}
+
+function setListSort(mode) {
+  listSortMode = mode;
+  openNearbyList();
 }
 
 function closeListSheet() {
   document.getElementById("listSheet").classList.remove("open");
+  document.body.classList.remove("modal-open");
 }
 
 function flyToAndOpen(id) {
@@ -708,24 +936,28 @@ function flyToAndOpen(id) {
   openDetailSheet(id);
 }
 
-/* ================= MODE 2: INDOOR MUSEUM SPATIAL FLOORPLANS ================= */
+/* ================= MODE 2: 6 VENUE INTERIOR GUIDE CARDS ================= */
 const INDOOR_TABS = [
-  { id: "borghese", label: "💎 博尔盖塞 (今日下午)" },
-  { id: "vatican", label: "🇻🇦 圣彼得&梵蒂冈 (明天)" },
-  { id: "colosseum", label: "🏟️ 斗兽场&广场遗址" },
-  { id: "uffizi", label: "🎨 乌菲兹 U型展厅" },
-  { id: "milan", label: "👠 米兰大教堂&晚餐" }
+  { id: "borghese", label: "💎 博尔盖塞 (Day 3)" },
+  { id: "vatican", label: "🇻🇦 圣彼得&梵蒂冈 (Day 4)" },
+  { id: "florence", label: "🗽 学院大卫&百花 (Day 5)" },
+  { id: "uffizi", label: "🎨 乌菲兹最新厅号 (Day 6)" },
+  { id: "milan", label: "👠 米兰大教堂&晚餐 (Day 9)" },
+  { id: "colosseum", label: "🏟️ 斗兽场&广场遗址" }
 ];
 
+function isValidIndoorId(id) {
+  return Boolean(id && Object.prototype.hasOwnProperty.call(DATA.indoors, id));
+}
+
 function getAllIndoorRooms(venueId) {
-  const v = DATA.indoors[venueId];
-  if (!v) return [];
-  return v.floors.flatMap((f) => f.rooms);
+  if (!isValidIndoorId(venueId)) return [];
+  return DATA.indoors[venueId].floors.flatMap((f) => f.rooms);
 }
 
 function renderIndoor() {
   document.getElementById("indoorVenueTabs").innerHTML = INDOOR_TABS.map((t) =>
-    `<button class="view-chip ${t.id === currentIndoorId ? "active" : ""}" onclick="selectIndoor('${t.id}')">${t.label}</button>`
+    `<button class="view-chip ${t.id === currentIndoorId ? "active" : ""}" onclick="selectIndoor('${esc(t.id)}')">${esc(t.label)}</button>`
   ).join("");
 
   const v = DATA.indoors[currentIndoorId];
@@ -740,27 +972,27 @@ function renderIndoor() {
   document.getElementById("indoorContainer").innerHTML = `
     <div class="card hero" style="margin-top:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="zone-pill">🏛️ 室内空间方位图</span>
-        <span style="font-size:12.5px;font-weight:800;color:var(--olive);">已打卡 ${doneCount}/${allRooms.length} 厅</span>
+        <span class="zone-pill">🏛️ 馆内参观顺序卡（共 ${allRooms.length} 站）</span>
+        <span style="font-size:12.5px;font-weight:800;color:var(--olive);">已打卡 ${doneCount}/${allRooms.length} 站</span>
       </div>
-      <h1 style="margin-top:6px;font-size:19px;">${v.title}</h1>
-      <p class="hero-sub" style="margin-bottom:8px;">${v.subtitle}</p>
-      <div class="rule-banner">${v.alert}</div>
-      ${currentIndoorId === "colosseum" ? `<button class="d-btn gold" style="width:100%;margin-top:6px;" onclick="switchMainMode('gps');selectView('forum')">📍 切到「斗兽场&广场内部」真 GPS 地图（10个实地坐标）</button>` : ""}
+      <h1 style="margin-top:6px;font-size:19px;">${esc(v.title)}</h1>
+      <p class="hero-sub" style="margin-bottom:8px;">${esc(v.subtitle)}</p>
+      <div class="rule-banner">${esc(v.alert)}</div>
+      ${currentIndoorId === "colosseum" ? `<button class="d-btn gold" style="width:100%;margin-top:6px;" onclick="switchMainMode('gps');selectView('forum')">📍 切到「斗兽场&广场内部」真 GPS 地图（10处实地参考点）</button>` : ""}
     </div>
 
     ${v.floors.map((fl) => `
       <div class="floor-card">
-        <div class="floor-title">${fl.name}</div>
-        <div class="floor-note">🧭 ${fl.layoutNote}</div>
+        <div class="floor-title">${esc(fl.name)}</div>
+        <div class="floor-note">🧭 ${esc(fl.layoutNote)}</div>
         <div class="room-grid">
           ${fl.rooms.map((r) => {
             const isSel = r.id === selectedRoomId;
             const isDone = visitedRooms.has(r.id);
-            return `<button class="room-tile ${isSel ? "active" : ""} ${isDone ? "done" : ""}" onclick="selectIndoorRoom('${r.id}')">
-              <div class="room-code"><span>${isDone ? "✅ " : ""}${r.code}</span><span>${r.must ? "★必看" : r.time}</span></div>
-              <div class="room-name">${r.title}</div>
-              <div class="room-pos">📍 ${r.pos} · ${r.time}</div>
+            return `<button class="room-tile ${isSel ? "active" : ""} ${isDone ? "done" : ""}" onclick="selectIndoorRoom('${esc(r.id)}')">
+              <div class="room-code"><span>${isDone ? "✅ " : ""}${esc(r.code)}</span><span>${r.must ? "★必看" : esc(r.time)}</span></div>
+              <div class="room-name">${esc(r.title)}</div>
+              <div class="room-pos">📍 ${esc(r.pos)} · ${esc(r.time)}</div>
             </button>`;
           }).join("")}
         </div>
@@ -770,41 +1002,44 @@ function renderIndoor() {
     ${activeRoom ? `
       <div class="indoor-detail" id="indoorDetailAnchor">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-          <span class="zone-pill">📍 当前所在展厅：${activeRoom.code}</span>
-          <span style="font-size:12.5px;color:var(--text-muted);font-weight:700;">方位：${activeRoom.pos} · 建议 ${activeRoom.time}</span>
+          <span class="zone-pill">📍 当前站：${esc(activeRoom.code)}</span>
+          <span style="font-size:12.5px;color:var(--text-muted);font-weight:700;">位置：${esc(activeRoom.pos)} · 约 ${esc(activeRoom.time)}</span>
         </div>
-        <h2 style="margin:0 0 6px;font-size:18.5px;">${activeRoom.title}</h2>
-        ${activeRoom.img ? `<img src="${activeRoom.img}" alt="${activeRoom.title}" loading="lazy">` : ""}
+        <h2 style="margin:0 0 6px;font-size:18.5px;">${esc(activeRoom.title)}</h2>
+        ${activeRoom.img ? `<img src="${esc(activeRoom.img)}" alt="${esc(activeRoom.title)}" loading="lazy">` : ""}
         <div class="look-box">
-          <h4>👀 站在这个展厅里看什么（照着找绝不白来）</h4>
-          <ul>${activeRoom.looks.map((l) => `<li>${l}</li>`).join("")}</ul>
+          <h4>👀 站在这里看什么（照着找绝不白来）</h4>
+          <ul>${activeRoom.looks.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
         </div>
         <div class="sheet-story">
-          <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 现场导游八卦</strong>
-          ${activeRoom.story}
+          <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 现场导游背景</strong>
+          ${esc(activeRoom.story)}
         </div>
         <div class="dock-actions">
           <button class="d-btn" ${activeIdx > 0 ? "" : "disabled style='opacity:.38'"} onclick="stepIndoorRoom(-1)">‹ 上一厅</button>
-          <button class="d-btn ${visitedRooms.has(activeRoom.id) ? "olive" : "gold"}" onclick="toggleVisitedRoom('${activeRoom.id}')">${visitedRooms.has(activeRoom.id) ? "✅ 本厅已逛" : "○ 打卡本厅"}</button>
+          <button class="d-btn ${visitedRooms.has(activeRoom.id) ? "olive" : "gold"}" onclick="toggleVisitedRoom('${esc(activeRoom.id)}')">${visitedRooms.has(activeRoom.id) ? "✅ 本厅已逛" : "○ 打卡本厅"}</button>
           <button class="d-btn" ${activeIdx < allRooms.length - 1 ? "" : "disabled style='opacity:.38'"} onclick="stepIndoorRoom(1)">下一厅 ›</button>
         </div>
         <div class="dock-actions">
-          <a class="d-btn blue" href="${activeRoom.guideHref}">📖 打开该展区完整图文真迹页 ↗</a>
+          <a class="d-btn blue" href="${esc(safeHref(activeRoom.guideHref))}">📖 打开该展区完整图文真迹页 ↗</a>
         </div>
       </div>
     ` : ""}
   `;
 }
 
-function selectIndoor(id) {
+function selectIndoor(id, roomId) {
+  if (!isValidIndoorId(id)) return;
   currentIndoorId = id;
-  selectedRoomId = null;
+  selectedRoomId = roomId || null;
   renderIndoor();
+  syncUrlState();
 }
 
 function selectIndoorRoom(roomId) {
   selectedRoomId = roomId;
   renderIndoor();
+  syncUrlState();
   const el = document.getElementById("indoorDetailAnchor");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -820,14 +1055,21 @@ function stepIndoorRoom(delta) {
 function toggleVisitedRoom(roomId) {
   if (visitedRooms.has(roomId)) visitedRooms.delete(roomId);
   else visitedRooms.add(roomId);
-  saveSet("italy-indoor-visited-v1", visitedRooms);
+  saveSet(STORAGE_ROOMS_KEY, visitedRooms);
   renderIndoor();
 }
 
-function openIndoorFromMap(indoorId) {
+function openIndoorFromMap(indoorId, roomId) {
+  if (!isValidIndoorId(indoorId)) return;
   currentIndoorId = indoorId;
-  selectedRoomId = null;
+  selectedRoomId = roomId || null;
   switchMainMode("indoor");
+  if (roomId) {
+    setTimeout(() => {
+      const el = document.getElementById("indoorDetailAnchor");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 60);
+  }
 }
 
 function switchMainMode(mode) {
@@ -836,11 +1078,29 @@ function switchMainMode(mode) {
   document.getElementById("tabIndoor").classList.toggle("active", mode === "indoor");
   document.getElementById("gpsSection").style.display = mode === "gps" ? "block" : "none";
   document.getElementById("indoorSection").style.display = mode === "indoor" ? "block" : "none";
-  if (mode === "gps" && map) {
-    setTimeout(() => map.invalidateSize(), 60);
-  } else if (mode === "indoor") {
+  if (mode === "indoor") {
+    if (gpsWatchId !== null) stopGPS();
     renderIndoor();
+  } else {
+    initMapIfNeeded();
+    renderViewTabs();
+    renderMapMarkers(true);
+    if (map) setTimeout(() => map.invalidateSize(), 60);
   }
+  syncUrlState();
+}
+
+function detectTodayItalyView() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const yyyy = parts.find((p) => p.type === "year")?.value;
+    const mm = parts.find((p) => p.type === "month")?.value;
+    const dd = parts.find((p) => p.type === "day")?.value;
+    const ymd = `${yyyy}-${mm}-${dd}`;
+    const hit = DATA.views.find((v) => v.date === ymd);
+    if (hit) return hit.id;
+  } catch (e) {}
+  return "day3";
 }
 
 /* ================= BOOTSTRAP & URL PARAMS ================= */
@@ -848,16 +1108,29 @@ function switchMainMode(mode) {
   const params = new URLSearchParams(location.search);
   const vParam = params.get("view");
   const iParam = params.get("indoor");
-  if (vParam && DATA.views.some((x) => x.id === vParam)) currentViewId = vParam;
-  if (iParam && DATA.indoors[iParam]) currentIndoorId = iParam;
+  const rParam = params.get("room");
 
-  renderViewTabs();
-  initMap();
-  renderMapMarkers(true);
-
-  if (iParam && DATA.indoors[iParam]) {
-    switchMainMode("indoor");
+  if (vParam && DATA.views.some((x) => x.id === vParam)) {
+    currentViewId = vParam;
+  } else {
+    currentViewId = detectTodayItalyView();
   }
+  const initViewObj = DATA.views.find((x) => x.id === currentViewId);
+  if (initViewObj && initViewObj.group) currentViewGroup = initViewObj.group;
+
+  if (isValidIndoorId(iParam)) {
+    currentIndoorId = iParam;
+    if (rParam) selectedRoomId = rParam;
+    switchMainMode("indoor");
+  } else {
+    initMapIfNeeded();
+    renderViewTabs();
+    renderMapMarkers(true);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeSheet(); closeListSheet(); }
+  });
 })();
 </script>
 </body>
