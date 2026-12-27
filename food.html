@@ -61,10 +61,11 @@ try {
 }
 .rest-badge.plan { background: var(--ruby-soft); border-color: color-mix(in srgb, var(--ruby) 45%, transparent); color: var(--ruby); }
 .rest-badge.rec { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 45%, transparent); color: var(--gold); }
-.source-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.rest-badge.host { background: color-mix(in srgb, var(--olive) 16%, transparent); border-color: color-mix(in srgb, var(--olive) 48%, transparent); color: var(--olive); }
+.source-bar { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
 .src-btn {
-  flex: 1; min-height: 36px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer;
+  flex: 1 1 22%; min-height: 36px; padding: 4px 6px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
 .src-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 .rest-meta { font-size: 13px; color: var(--text-muted); margin: 4px 0 9px; line-height: 1.45; }
@@ -117,7 +118,11 @@ try {
     <h1>吃懂意大利：食材部位、口感差异与真实菜单</h1>
     <p class="hero-sub">点餐直接说英语完全没问题——真正值得花时间懂的，是盘子里的历史人文、肉和奶酪到底是什么部位，以及走进每家店点哪几道最地道！</p>
     <div class="rule-banner gold" style="margin:0;">
-      <strong>🗣️ 英语替代不了的 6 个点单暗语：</strong><code>Al banco</code>（吧台站喝省3倍）｜<code>Senza zucchero</code>（不加糖）｜<code>Al sangue</code>（T骨三分熟）｜<code>Salsa verde</code>（牛肚包青酱）｜<code>Acqua naturale</code>（无气水）｜<code>Coperto</code>（合法餐位费，付了不用再给小费）。更多急救发声 👉 <a href="phrases.html" style="text-decoration:underline;font-weight:800;">精简意语发声卡 ↗</a>
+      <strong>🇬🇧 开口直接说英语版（对照本地暗语）：</strong><br>
+      • <b>站吧喝咖啡省 3 倍</b>：<code>At the bar / counter, please.</code>（意：<code>Al banco</code>）<br>
+      • <b>不要加糖</b>：<code>No sugar, please.</code>（意：<code>Senza zucchero</code>）｜<b>无气水 / 气泡水</b>：<code>Still / Sparkling water, please.</code><br>
+      • <b>T 骨三分熟</b>：<code>Rare, please.</code>（意：<code>Al sangue</code>）｜<b>牛肚包加青酱</b>：<code>With green sauce, please.</code>（意：<code>Salsa verde</code>）<br>
+      • <b>分着吃</b>：<code>We'd like to share this, please.</code>｜<b>账单 <code>Coperto</code></b> = 合法餐位费（不用再给小费）。更多 30 句英意双语卡 👉 <a href="phrases.html" style="text-decoration:underline;font-weight:800;">英意双语点单发声卡 ↗</a>
     </div>
   </section>
 
@@ -138,8 +143,8 @@ try {
   <!-- VIEW 2: REAL RESTAURANT MENUS -->
   <div id="viewMenus" class="hidden-sec">
     <div class="food-tabs" id="cityFilterBar">
-      <button class="f-pill active" onclick="filterCity('all', this)">全部四城（28家）</button>
-      <button class="f-pill" onclick="filterCity('rome', this)">🏛️ 罗马（11家）</button>
+      <button class="f-pill active" onclick="filterCity('all', this)">全部四城（31家）</button>
+      <button class="f-pill" onclick="filterCity('rome', this)">🏛️ 罗马（14家）</button>
       <button class="f-pill" onclick="filterCity('florence', this)">🎨 佛罗伦萨 &amp; 比萨（7家）</button>
       <button class="f-pill" onclick="filterCity('venice', this)">🎭 威尼斯 &amp; 彩色岛（6家）</button>
       <button class="f-pill" onclick="filterCity('milan', this)">👠 米兰（4家）</button>
@@ -147,7 +152,8 @@ try {
     <div class="source-bar" id="sourceFilterBar">
       <button class="src-btn active" onclick="filterSource('all', this)">全部来源</button>
       <button class="src-btn" onclick="filterSource('plan', this)">🔴 行程原清单</button>
-      <button class="src-btn" onclick="filterSource('rec', this)">⭐ 顺路推荐加餐</button>
+      <button class="src-btn" onclick="filterSource('rec', this)">⭐ 顺路推荐</button>
+      <button class="src-btn" onclick="filterSource('host', this)">🏠 民宿老板推荐</button>
     </div>
     <div id="menusContainer"></div>
   </div>
@@ -321,12 +327,13 @@ const RESTAURANTS = [
     ]
   },
   {
-    city: "rome", day: "Day 1 / 4", star: false,
+    city: "rome", day: "Day 1 / 4", star: false, host: true,
     name: "Sciascia Caffè 1919 · Bonci Pizzarium · Old Bridge",
-    sub: "罗马 Prati 民宿步行圈三宝（百年巧克力浓缩 + 方形脆底披萨 + 平价 Gelato）",
+    sub: "罗马 Prati 民宿步行圈三宝（🏠 Sciascia 为房东荧光笔重点推荐 × AI双料认证！）",
+    note: "房东现场力推 Sciascia 的 Chocolate Coffee（浓缩或大杯都可，杯壁抹巧克力酱拌匀，“开启一天最佳方式”）。",
     groups: [
       { cat: "三家招牌速点", dishes: [
-        { it: "Sciascia｜Caffè al Cioccolato", p: "€2 站喝", cn: "<b>内壁涂融化黑巧的意式浓缩</b>：百年老店镇店神杯，配热羊角包" },
+        { it: "Sciascia｜Caffè al Cioccolato（🏠 民宿老板荧光笔⭐）", p: "€2 站喝", cn: "<b>内壁涂融化黑巧的意式浓缩/大杯咖啡</b>（Via Fabio Massimo 80）：百年老店镇店神杯，配热羊角包" },
         { it: "Bonci｜Pizza al Taglio（按重量剪着卖）", p: "约 €5–9", cn: "<b>罗马披萨界米其林</b>：72小时冷发酵蜂窝脆底！必点<b>土豆迷迭香（Patate）</b>、<b>无花果火腿</b>、<b>松露蘑菇</b>" },
         { it: "Old Bridge｜Gelato 双球/三球", p: "约 €3.5", cn: "<b>开心果（Pistacchio）+ 提拉米苏</b>，梵蒂冈城墙外超大份实惠老店" }
       ]}
@@ -431,13 +438,54 @@ const RESTAURANTS = [
     ]
   },
   {
-    city: "rome", day: "Day 4", star: false,
+    city: "rome", day: "Day 4", star: false, host: true,
     name: "La Romana Gelateria · Supplizio 炸饭团",
-    sub: "Prati 百年蛋奶冰淇淋 + 周一正常营业的罗马最强炸饭团",
+    sub: "🏠 La Romana 为房东红圈+荧光笔头号推荐（“罗马前三”，冬天免排队！）× AI双料认证",
     groups: [
       { cat: "招牌必点", dishes: [
-        { it: "La Romana｜Crema dal 1947 / Bacio di Dama", p: "约 €3.5", cn: "<b>1947 招牌老奶奶蛋奶</b> + 烤杏仁榛子巧，蛋筒底部可要求灌现融热巧酱！" },
+        { it: "La Romana｜Crema dal 1947 / Bacio di Dama（🏠 房东红圈⭐）", p: "约 €3.5", cn: "<b>1947 招牌老奶奶蛋奶</b>（Via Cola di Rienzo 2）+ 烤杏仁榛子巧，蛋筒底部可要求灌现融热巧酱！" },
         { it: "Supplizio｜Supplì Classico（周一营业/周日休）", p: "€4–5", cn: "<b>罗马顶级拉丝炸饭团</b>：番茄肉酱饭包马苏里拉，趁热掰开拉丝像电话线" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 1–4", star: true, src: "host", host: true,
+    name: "🏠 民宿老板推荐 · Prati 正餐四强（Ragno d'oro · Dal Toscano · Velavevodetto · Il Matriciano）",
+    sub: "罗马 Prati / 梵蒂冈步行圈（3–8 分钟）· 地道本地正餐馆（节假日去前先查 Google 营业）",
+    warn: "⚠️ 闭店日防白跑：Osteria Ragno d'oro 周日休（趁周六/周一去）｜Dal Toscano 周一休（趁周六/周日去）｜Velavevodetto & Il Matriciano 周六/日/一全开！",
+    note: "同区另附房东推荐：Tavola Bottiglieria con Cucina（Via Fabio Massimo 91，小份尝鲜拼盘酒馆）、Ristorante & Enoteca Del Frate（Via degli Scipioni 118/122，红砖拱顶老牌酒窖餐馆，周日休）。",
+    groups: [
+      { cat: "四家招牌必点（按房东荧光笔 & 本地口碑）", dishes: [
+        { it: "Osteria Ragno d'oro（🏠 房东荧光笔⭐ · Via Silla 26）", p: "人均 €25–38", cn: "<b>1963 社区家庭老馆（周日休）</b>：犹太炸洋蓟 <code>Carciofo alla Giudia</code>、经典罗马四大意面、罗马小牛肉 <code>Saltimbocca</code>" },
+        { it: "Dal Toscano（🏠 房东荧光笔⭐ · Via Germanico 58-60）", p: "人均 €35–55", cn: "<b>同街 1938 托斯卡纳牛排馆（周一休）</b>：炭烤佛罗伦萨 T 骨牛排、托斯卡纳手搓粗面 <code>Pici</code>、冬日蔬菜面包浓汤 <code>Ribollita</code>" },
+        { it: "Velavevodetto ai Quiriti（🔥 周日也开 · Piazza dei Quiriti 4）", p: "人均 €25–40", cn: "<b>罗马名馆 Prati 分号</b>：公认全城前列 <code>Tonnarelli Cacio e Pepe</code>、慢炖牛尾 <code>Coda alla Vaccinara</code>、炸牛肉丸 <code>Polpette di Bollito</code>、淋融化黑巧提拉米苏" },
+        { it: "Il Matriciano（🔥 周六/日/一全开 · Via dei Gracchi 55）", p: "人均 €35–50", cn: "<b>1912 百年老派名馆（周三休）</b>：全城教科书级番茄猪颊肉空心面 <code>Bucatini all'Amatriciana</code> + 炸洋蓟" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 1–4", star: false, src: "host", host: true,
+    name: "🏠 民宿老板推荐 · Prati 披萨 & 帕尼尼（L'Isola · L'Archetto · Panino Divino）",
+    sub: "罗马 Prati 步行圈（2–7 分钟）· 走累了不想跑远时的本地高分披萨与快手三明治",
+    note: "另附同区纯素彩虹汉堡 Flower Burger（Via dei Gracchi 87，无肉）。",
+    groups: [
+      { cat: "三家招牌速点", dishes: [
+        { it: "L'Isola della Pizza（Via degli Scipioni 45 · 周三休）", p: "人均 €20–30", cn: "<b>1985 本地人气爆满薄脆披萨+烤肉馆</b>：罗马薄脆披萨、热石板切块牛排 <code>Tagliata</code>（周六/日/一全开）" },
+        { it: "L'Archetto（Via Germanico 105）", p: "人均 €15–25", cn: "<b>同街 1992 社区薄脆披萨馆</b>：40+ 款窑烤罗马脆披萨（招牌 <code>Pizza Archetto</code>）+ 现炸饭团 <code>Supplì</code>" },
+        { it: "Panino Divino（Via dei Gracchi 11a · 周日休）", p: "约 €8–14", cn: "<b>Google 近满分帕尼尼 & 餐前酒小店</b>：以名酒命名的顶级奶酪火腿现烤三明治（<code>Brunello</code>/<code>Amarone</code>），周一逛完梵蒂冈快手午餐极佳！" }
+      ]}
+    ]
+  },
+  {
+    city: "rome", day: "Day 1–4", star: false, src: "host", host: true,
+    name: "🏠 民宿老板推荐 · Prati 早餐烘焙 & 冰淇淋（Gracchi · Lemongrass · Parenti · Gianfornaio）",
+    sub: "罗马 Prati / Ottaviano 地铁口沿线 · 早餐羊角包 + 罗马 Top 3 手工 Gelato",
+    note: "清单里还有 Grom（Via Ottaviano 80，即你 Day 9 米兰原行程同品牌连锁），住 Prati 优先把 Gelato 胃留给红圈 La Romana 和 Gelateria dei Gracchi！",
+    groups: [
+      { cat: "四家顺路必点", dishes: [
+        { it: "Gelateria dei Gracchi（Via dei Gracchi 272）", p: "约 €3.5", cn: "<b>美食界公认罗马 Top 3 纯手工极简派</b>：勃朗特开心果 <code>Pistacchio</code>、里科塔芝士配梨 <code>Ricotta e Pera</code>、烤杏仁橘皮" },
+        { it: "Lemongrass（Via Ottaviano 29）", p: "约 €3.5", cn: "<b>Ottaviano 地铁口高分浓郁 Gelato</b>：招牌 Nutella 开心果、柠檬草 <code>Lemongrass</code>、黑森林，回民宿顺手买超方便" },
+        { it: "Parenti（Via Ottaviano 33） & Il Gianfornaio（Via dei Gracchi 179）", p: "€2–6", cn: "<b>Parenti</b> 为 1960s 地铁口老派糕点咖啡吧；<b>Il Gianfornaio</b> 为本地人气烘焙坊+现切披萨，买早餐和出门干粮最顺手" }
       ]}
     ]
   },
@@ -699,7 +747,7 @@ const REC_NAMES = [
   "La Romana Gelateria", "Gelateria Rufus", "Caffè Florian", "Trattoria al Gatto Nero"
 ];
 RESTAURANTS.forEach((r) => {
-  r.src = REC_NAMES.some((k) => r.name.includes(k)) ? "rec" : "plan";
+  if (!r.src) r.src = REC_NAMES.some((k) => r.name.includes(k)) ? "rec" : "plan";
 });
 
 function esc(s) {
@@ -745,9 +793,12 @@ function renderMenus(q) {
   const kw = (q || "").trim().toLowerCase();
   const list = RESTAURANTS.filter((r) => {
     if (!kw && curCity !== "all" && r.city !== curCity) return false;
-    if (!kw && curSource !== "all" && r.src !== curSource) return false;
+    if (!kw && curSource !== "all") {
+      if (curSource === "host") { if (!r.host) return false; }
+      else if (r.src !== curSource) return false;
+    }
     if (!kw) return true;
-    const blob = [r.name, r.sub, r.day, r.src === "plan" ? "原清单 已订" : "推荐 顺路", r.note || "", r.warn || "", ...r.groups.flatMap((g) => [g.cat, ...g.dishes.map((d) => d.it + d.cn)])].join(" ").toLowerCase();
+    const blob = [r.name, r.sub, r.day, r.src === "plan" ? "原清单 已订" : (r.src === "host" ? "民宿 老板 房东 推荐" : "推荐 顺路"), r.host ? "民宿 老板 房东 推荐" : "", r.note || "", r.warn || "", ...r.groups.flatMap((g) => [g.cat, ...g.dishes.map((d) => d.it + d.cn)])].join(" ").toLowerCase();
     return blob.includes(kw);
   });
   const el = document.getElementById("menusContainer");
@@ -758,9 +809,10 @@ function renderMenus(q) {
   el.innerHTML = list.map((r) => `
     <article class="rest-card ${r.star ? "star" : ""}">
       <div class="rest-hd">
-        <h3 class="rest-name">${r.src === "plan" ? "🔴 " : "⭐ "}${esc(r.name)}</h3>
+        <h3 class="rest-name">${r.src === "plan" ? "🔴 " : (r.src === "host" ? "" : "⭐ ")}${esc(r.name)}</h3>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <span class="rest-badge ${r.src}">${r.src === "plan" ? "行程原清单" : "顺路推荐"}</span>
+          ${r.src !== "host" ? `<span class="rest-badge ${r.src}">${r.src === "plan" ? "行程原清单" : "顺路推荐"}</span>` : ""}
+          ${r.host ? `<span class="rest-badge host">🏠 民宿老板推荐</span>` : ""}
           <span class="rest-badge">${esc(r.day)}</span>
         </div>
       </div>

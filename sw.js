@@ -1,10 +1,11 @@
-/* Scoped Service Worker v11 — Safe for GitHub Pages Multi-Repo Origins + Restaurant Source Filters */
+/* Scoped Service Worker v14 — Live GPS Panorama Map & Indoor Museum Floorplans */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v11`;
+const CACHE_NAME = `${SCOPE_PREFIX}v14`;
 
 const REQUIRED_SHELL = [
   "./",
   "./index.html",
+  "./map.html",
   "./food.html",
   "./colosseum.html",
   "./borghese.html",
@@ -17,7 +18,10 @@ const REQUIRED_SHELL = [
   "./credits.html",
   "./manifest.json",
   "./assets/guide.css",
-  "./assets/guide.js"
+  "./assets/guide.js",
+  "./assets/map-data.js",
+  "./assets/leaflet/leaflet.css",
+  "./assets/leaflet/leaflet.js"
 ];
 
 const ART_IMAGES = [

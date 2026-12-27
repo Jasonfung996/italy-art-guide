@@ -10,7 +10,7 @@ try {
   if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
 } catch (e) {}
 </script>
-<title>意大利语点单 &amp; 救命发音卡 · 30句真人原声+中文谐音</title>
+<title>英意双语点单 &amp; 救命发音卡 · 30句直接说英语+意语原声</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="assets/guide.css?v=7">
 <style>
@@ -67,6 +67,51 @@ try {
   color: var(--text);
   margin: 2px 0 8px;
   letter-spacing: -0.01em;
+}
+.p-en {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--blue-soft);
+  border: 1px solid color-mix(in srgb, var(--blue) 42%, transparent);
+  border-radius: 10px;
+  padding: 8px 11px;
+  margin-bottom: 8px;
+}
+.p-en-main { min-width: 0; }
+.p-en-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 2px;
+}
+.p-en-text {
+  font-size: 15.8px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.35;
+}
+.p-en-play {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--blue) 48%, transparent);
+  background: var(--surface);
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.p-en-play:active { transform: scale(0.96); }
+.sd-en {
+  font-size: clamp(1.2rem, 4.4vw, 1.65rem);
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1.3;
+  margin: 0 0 14px;
 }
 .p-phonetic {
   display: flex;
@@ -290,8 +335,8 @@ dialog.staff-dialog::backdrop {
 
 <main class="wrap">
   <section class="card hero" id="phraseHero">
-    <h1>🗣️ 本地暗语 &amp; 急救发声备查卡</h1>
-    <p class="hero-sub">常规点餐直接说英语完全没问题！本页仅作英语搞不定时的本地暗语（站吧/无糖/三分熟/退税/急救）离线发声备查。</p>
+    <h1>🗣️ 英意双语点单 &amp; 急救发声卡</h1>
+    <p class="hero-sub">不用专门背意大利语！每句意语下面都配了<b>🇬🇧 英文直接开口版</b>（点右侧喇叭还能听英语读音跟读），进咖啡馆、餐厅照着英文说给店员听就 100% 管用！</p>
     <div class="rule-banner gold" style="margin-bottom:0;">
       <strong>🍝 想查行程每家餐厅真实菜单 &amp; 食材部位人文？</strong>直接去更实用的 👉 <a href="food.html" style="text-decoration:underline;font-weight:800;">《意大利饮食人文解剖 &amp; 四城餐厅真实菜单》↗</a>
     </div>
@@ -309,6 +354,7 @@ dialog.staff-dialog::backdrop {
   <div class="sd-card">
     <div class="sd-greeting">Per favore · Grazie mille 🇮🇹</div>
     <div class="sd-it" id="sdIt"></div>
+    <div class="sd-en" id="sdEn"></div>
     <div class="sd-divider"></div>
     <div class="sd-zh" id="sdZh"></div>
     <div class="sd-phonetic" id="sdPhonetic"></div>
@@ -342,6 +388,7 @@ const PHRASES = [
     id: "p01", num: "01", cat: "polite", catName: "👋 礼貌万能", hot: true,
     file: "01_buongiorno.m4a",
     it: "Buongiorno!",
+    en: "Good morning! / Hello!",
     phonetic: "波恩·乔尔诺",
     zh: "早上好 / 你好！（白天至下午4点前通用）",
     tip: "进任何咖啡馆、买手店、餐厅开口第一句必说！先打招呼再点单，当地店员态度会立刻热情一倍。",
@@ -351,6 +398,7 @@ const PHRASES = [
     id: "p02", num: "02", cat: "polite", catName: "👋 礼貌万能",
     file: "02_buonasera.m4a",
     it: "Buonasera!",
+    en: "Good evening!",
     phonetic: "波娜·塞拉",
     zh: "晚上好！（下午4点半以后至夜间通用）",
     tip: "意大利冬天天黑早，下午四五点进餐厅、酒吧或买冰淇淋就可以改口说 Buonasera 啦。",
@@ -360,6 +408,7 @@ const PHRASES = [
     id: "p03", num: "03", cat: "polite", catName: "👋 礼貌万能", hot: true,
     file: "03_grazie.m4a",
     it: "Grazie mille!",
+    en: "Thank you so much!",
     phonetic: "格拉齐耶 · 米勒",
     zh: "万分感谢 / 多谢！",
     tip: "注意别念成西班牙语的“格拉西”——意大利语 zie 发“齐耶”两个音，接过咖啡或问完路说这句超地道。",
@@ -369,6 +418,7 @@ const PHRASES = [
     id: "p04", num: "04", cat: "polite", catName: "👋 礼貌万能",
     file: "04_mi_scusi.m4a",
     it: "Mi scusi.",
+    en: "Excuse me.",
     phonetic: "米 · 斯库兹",
     zh: "打扰一下 / 不好意思（礼貌尊称）",
     tip: "在餐厅召唤服务员、街头问路开口前必用（切记不要对意大利服务员打响指或大声挥手喊叫）。",
@@ -378,6 +428,7 @@ const PHRASES = [
     id: "p05", num: "05", cat: "polite", catName: "👋 礼貌万能",
     file: "05_permesso.m4a",
     it: "Permesso!",
+    en: "Excuse me, coming through!",
     phonetic: "佩尔·梅索",
     zh: "借过一下 / 请让一让！",
     tip: "地铁准备下车、高铁走廊推箱子、或在许愿池和乌菲兹人群里想挤出去时喊一声，大家都会自动让道。",
@@ -387,6 +438,7 @@ const PHRASES = [
     id: "p06", num: "06", cat: "polite", catName: "👋 礼貌万能",
     file: "06_non_capisco.m4a",
     it: "Non capisco, può parlare più lentamente?",
+    en: "Sorry, I don't understand. Could you speak more slowly?",
     phonetic: "农·卡皮斯口，普奥·帕拉雷·皮乌·伦塔门特？",
     zh: "我听不懂，您能说慢一点吗？",
     tip: "遇到语速飞快的检票员或柜台大叔，点一下真人发音或全屏出示，对方会立刻放慢速度配合手势比划。",
@@ -396,6 +448,7 @@ const PHRASES = [
     id: "p07", num: "07", cat: "polite", catName: "👋 礼貌万能",
     file: "07_inglese.m4a",
     it: "Parla inglese?",
+    en: "Do you speak English?",
     phonetic: "帕拉 · 英格莱泽？",
     zh: "请问您会说英语吗？",
     tip: "先说一句 Buongiorno + Parla inglese? 比直接开口飙英语礼貌得多，四大城市景区的店员基本都能英语沟通。",
@@ -405,6 +458,7 @@ const PHRASES = [
     id: "p08", num: "08", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
     file: "08_al_banco.m4a",
     it: "Prendo al banco, grazie.",
+    en: "At the bar / counter, please. (I'll have it standing at the bar.)",
     phonetic: "普伦多 · 阿尔·班口，格拉齐耶",
     zh: "我站在吧台喝，谢谢。",
     tip: "省钱神句！老字号咖啡馆站吧喝（Al banco）浓缩仅 €1.2–€1.8，坐桌（Al tavolo）加收桌位服务费可能贵 3 倍以上！通常先去收银台（Cassa）买单拿小票，再递给吧台师。",
@@ -414,6 +468,7 @@ const PHRASES = [
     id: "p09", num: "09", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
     file: "09_un_caffe.m4a",
     it: "Un caffè, per favore.",
+    en: "One espresso, please.",
     phonetic: "乌恩·卡费，佩尔·法沃雷",
     zh: "请来一杯意式浓缩咖啡（Espresso）。",
     tip: "在意大利点 Caffè 默认就是一小杯浓缩，两三口喝完超提神；如果想喝美式，要说 Un caffè americano。",
@@ -423,6 +478,7 @@ const PHRASES = [
     id: "p10", num: "10", cat: "cafe", catName: "☕ 咖啡与冰淇淋",
     file: "10_cappuccino.m4a",
     it: "Un cappuccino e un cornetto, per favore.",
+    en: "One cappuccino and a croissant, please.",
     phonetic: "乌恩·卡普奇诺 · 埃 · 乌恩·科尔内托，佩尔·法沃雷",
     zh: "请来一杯卡布奇诺和一个牛角包。",
     tip: "意大利国民早餐标配！意式牛角包叫 Cornetto（米兰北意也叫 Brioche），有原味、开心果酱或卡仕达内馅可选。",
@@ -432,6 +488,7 @@ const PHRASES = [
     id: "p11", num: "11", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
     file: "11_senza_zucchero.m4a",
     it: "Senza zucchero, per favore.",
+    en: "No sugar, please.",
     phonetic: "森扎 · 祖克罗，佩尔·法沃雷",
     zh: "请不要放糖（无糖）。",
     tip: "罗马万神殿旁名店 Sant'Eustachio Il Caffè 点招牌咖啡前必说！他们默认会在浓缩里打入厚厚一层甜糖浆，不爱甜必须提前声明。",
@@ -441,6 +498,7 @@ const PHRASES = [
     id: "p12", num: "12", cat: "cafe", catName: "☕ 咖啡与冰淇淋",
     file: "12_granita.m4a",
     it: "Una granita di caffè con panna, per favore.",
+    en: "One iced coffee slush with whipped cream, please.",
     phonetic: "乌娜·格拉尼塔 · 迪·卡费 · 孔·潘娜，佩尔·法沃雷",
     zh: "请来一杯加鲜奶油的咖啡冰沙。",
     tip: "罗马金杯咖啡（Tazza d'Oro，万神殿旁）封神招牌！上下两层无糖鲜奶油夹着浓郁浓缩咖啡冰沙，一口惊艳。",
@@ -450,6 +508,7 @@ const PHRASES = [
     id: "p13", num: "13", cat: "cafe", catName: "☕ 咖啡与冰淇淋",
     file: "13_affogato.m4a",
     it: "Un affogato al caffè, per favore.",
+    en: "One affogato (ice cream with hot espresso), please.",
     phonetic: "乌恩·阿佛加朵 · 阿尔·卡费，佩尔·法沃雷",
     zh: "请来一份阿芙佳朵（热浓缩浇冰淇淋）。",
     tip: "佛罗伦萨 Vivoli 等百年冰淇淋名店必打卡！滚烫浓缩咖啡浇在冰凉绵密的蛋奶冰淇淋上，苦甜冷热交融。",
@@ -459,6 +518,7 @@ const PHRASES = [
     id: "p14", num: "14", cat: "cafe", catName: "☕ 咖啡与冰淇淋", hot: true,
     file: "14_gelato.m4a",
     it: "Una coppetta piccola, pistacchio e crema, per favore.",
+    en: "A small cup with pistachio and custard cream, please.",
     phonetic: "乌娜·科佩塔·皮口拉，皮斯塔奇奥 · 埃 · 克雷玛，佩尔·法沃雷",
     zh: "请来一个小纸杯冰淇淋，要开心果味和蛋奶味。",
     tip: "Coppetta 是纸杯（不怕化手），Cono 是甜筒；小杯（Piccola）通常就能拼 2 种口味。认准盖着平口铁盖桶、开心果呈暗灰绿色的手工真 Gelato！",
@@ -468,6 +528,7 @@ const PHRASES = [
     id: "p15", num: "15", cat: "dining", catName: "🍝 餐厅点菜&分食",
     file: "15_tavolo_due.m4a",
     it: "Un tavolo per due, per favore.",
+    en: "A table for two, please.",
     phonetic: "乌恩·塔沃洛 · 佩尔·杜埃，佩尔·法沃雷",
     zh: "您好，请安排一张两位的桌子。",
     tip: "进意大利正餐厅记得在门口等服务员领位，不要自己径直入座；3位把 due 换成 tre（特雷），4位换成 quattro（夸特罗）。",
@@ -477,6 +538,7 @@ const PHRASES = [
     id: "p16", num: "16", cat: "dining", catName: "🍝 餐厅点菜&分食",
     file: "16_acqua_naturale.m4a",
     it: "Acqua naturale, per favore.",
+    en: "Still water, please.",
     phonetic: "阿夸 · 娜图拉莱，佩尔·法沃雷",
     zh: "请来一瓶无气矿泉水（普通纯净水）。",
     tip: "意大利餐厅不流行端免费自来水，入座必问喝无气水（Naturale）还是气泡水（Frizzante），一大瓶 750ml 约 €2–€4。",
@@ -486,6 +548,7 @@ const PHRASES = [
     id: "p17", num: "17", cat: "dining", catName: "🍝 餐厅点菜&分食",
     file: "17_acqua_frizzante.m4a",
     it: "Acqua frizzante, per favore.",
+    en: "Sparkling water, please.",
     phonetic: "阿夸 · 弗里赞特，佩尔·法沃雷",
     zh: "请来一瓶气泡矿泉水。",
     tip: "吃佛罗伦萨大牛排、罗马培根蛋面（Carbonara）或炸海鲜时配冰镇气泡水超级解腻！部分地区也叫 Acqua gassata。",
@@ -495,6 +558,7 @@ const PHRASES = [
     id: "p18", num: "18", cat: "dining", catName: "🍝 餐厅点菜&分食", hot: true,
     file: "18_dividiamo.m4a",
     it: "Dividiamo questo piatto, grazie.",
+    en: "We'd like to share this dish, please.",
     phonetic: "迪维迪亚莫 · 奎斯托·皮亚托，格拉齐耶",
     zh: "这道菜我们分着吃，谢谢。",
     tip: "中国胃防撑救星！不必每人硬点满头盘+主菜，点一份意面加一份大肉菜时说这句，讲究的餐厅还会主动帮你在后厨分装成两盘端上来。",
@@ -504,6 +568,7 @@ const PHRASES = [
     id: "p19", num: "19", cat: "dining", catName: "🍝 餐厅点菜&分食", hot: true,
     file: "19_lampredotto.m4a",
     it: "Un panino al lampredotto con salsa verde, per favore.",
+    en: "One lampredotto sandwich with green sauce, please.",
     phonetic: "乌恩·帕尼诺 · 阿尔·兰普雷多托 · 孔·萨尔萨·维尔德，佩尔·法沃雷",
     zh: "请来一个牛肚包，加欧芹绿酱。",
     tip: "佛罗伦萨中央市场（Da Nerbone）与街头餐车灵魂美食！Salsa verde（欧芹酸豆绿酱）解腻必加；爱吃辣可补一句 e piccante（加辣油）！",
@@ -513,6 +578,7 @@ const PHRASES = [
     id: "p20", num: "20", cat: "dining", catName: "🍝 餐厅点菜&分食",
     file: "20_al_sangue.m4a",
     it: "Cottura al sangue, per favore.",
+    en: "Rare, please. (or Medium rare, please.)",
     phonetic: "科图拉 · 阿尔·桑圭，佩尔·法沃雷",
     zh: "牛排请烤三分熟（正宗外焦里嫩火候）。",
     tip: "佛罗伦萨 T 骨大牛排（Bistecca alla Fiorentina）专属行话！当地奇亚尼娜牛瘦肉紧实，超过五分熟会变柴，老派主厨只推荐 Al sangue。",
@@ -522,6 +588,7 @@ const PHRASES = [
     id: "p21", num: "21", cat: "dining", catName: "🍝 餐厅点菜&分食",
     file: "21_senza_glutine_allergia.m4a",
     it: "Sono allergico ai frutti di mare e alle noci.",
+    en: "I'm allergic to seafood and nuts.",
     phonetic: "索诺·阿莱尔吉口 · 阿伊·弗鲁蒂·迪·玛雷 · 埃 · 阿莱·诺奇",
     zh: "我对海鲜（贝壳类）和坚果过敏。",
     tip: "意大利罗勒青酱（含松子）、开心果意面及海鲜料理极多；女生可把 allergico 尾音读作 allergica，有严重忌口直接「全屏出示」给服务员核对最安全。",
@@ -531,6 +598,7 @@ const PHRASES = [
     id: "p22", num: "22", cat: "shopping", catName: "🛍️ 退税与问路", hot: true,
     file: "22_il_conto.m4a",
     it: "Il conto, per favore.",
+    en: "Could we have the bill, please?",
     phonetic: "伊尔 · 孔托，佩尔·法沃雷",
     zh: "请买单（结账）。",
     tip: "意大利餐厅默认不催客，你不喊买单服务员绝不会主动递账单；账单上的 Coperto（€2–€4/人）是合法桌布面包餐位费，无需再额外付小费。",
@@ -540,6 +608,7 @@ const PHRASES = [
     id: "p23", num: "23", cat: "shopping", catName: "🛍️ 退税与问路",
     file: "23_carta.m4a",
     it: "Posso pagare con la carta?",
+    en: "Can I pay by card?",
     phonetic: "波索 · 帕嘎雷 · 孔·拉·卡尔塔？",
     zh: "请问可以刷卡（或 Apple Pay）付款吗？",
     tip: "意大利法律规定商户须支持刷卡，连 1 欧多咖啡都能拍感应卡；刷卡机若弹出币种选择，务必选当地欧元（EUR），别选转本币（DCC 汇率巨亏）！",
@@ -549,6 +618,7 @@ const PHRASES = [
     id: "p24", num: "24", cat: "shopping", catName: "🛍️ 退税与问路", hot: true,
     file: "24_tax_free.m4a",
     it: "Posso fare il Tax Free?",
+    en: "Can I get a tax-free form, please?",
     phonetic: "波索 · 法雷 · 伊尔 · 塔克斯·弗里？",
     zh: "请问可以开退税单（Tax Free）吗？",
     tip: "意大利退税门槛已降至同店单张含税小票满 €70.01（退税率约 11%–15.5%）！付款时出示护照信息开 Global Blue / Planet 电子退税单，离境海关盖章前商品保持全新未拆用。",
@@ -558,6 +628,7 @@ const PHRASES = [
     id: "p25", num: "25", cat: "shopping", catName: "🛍️ 退税与问路",
     file: "25_quanto_costa.m4a",
     it: "Quanto costa questo?",
+    en: "How much is this?",
     phonetic: "款托 · 科斯塔 · 奎斯托？",
     zh: "请问这个多少钱？",
     tip: "逛佛罗伦萨皮具集市、威尼斯纪念品店或按克称重的熟食披萨柜台前，先指着问清价格再让切，避免称完才发现超预算。",
@@ -567,6 +638,7 @@ const PHRASES = [
     id: "p26", num: "26", cat: "shopping", catName: "🛍️ 退税与问路", hot: true,
     file: "26_bagno.m4a",
     it: "Dov'è il bagno, per favore?",
+    en: "Where is the restroom / toilet, please?",
     phonetic: "多维 · 伊尔 · 巴尼奥，佩尔·法沃雷？",
     zh: "请问洗手间在哪里？",
     tip: "意大利街头公厕极少（火车站收费公厕约 €1–€1.5）；最地道救急法是进路边咖啡馆花 €1.3 站喝一杯浓缩，顺便免费借用店内洗手间！男厕标 Signori/Uomini，女厕标 Signore/Donne。",
@@ -576,6 +648,7 @@ const PHRASES = [
     id: "p27", num: "27", cat: "shopping", catName: "🛍️ 退税与问路",
     file: "27_binario.m4a",
     it: "Scusi, da quale binario parte il treno?",
+    en: "Excuse me, which platform is this train leaving from?",
     phonetic: "斯库兹，达·夸莱·比纳里奥 · 帕尔特·伊尔·特雷诺？",
     zh: "打扰一下，这趟火车从哪个站台发车？",
     tip: "意大利高铁（Frecciarossa / Italo）常在开车前 10–15 分钟才在大屏刷出站台号（Binario）；搭区域慢车（Regionale）若是纸质票，上车前切记在站台打票机打孔校验！",
@@ -585,6 +658,7 @@ const PHRASES = [
     id: "p28", num: "28", cat: "shopping", catName: "🛍️ 退税与问路",
     file: "28_foto.m4a",
     it: "Può farci una foto, per favore?",
+    en: "Could you take a photo for us, please?",
     phonetic: "普奥 · 法尔奇 · 乌娜·佛托，佩尔·法沃雷？",
     zh: "能麻烦帮我们拍张照吗？",
     tip: "防盗铁律：在斗兽场、许愿池、圣马可广场请人拍照时，优先找同样背着相机的家庭游客或情侣互拍，切勿把手机交给主动凑上来的闲散人员。",
@@ -594,6 +668,7 @@ const PHRASES = [
     id: "p29", num: "29", cat: "sos", catName: "🆘 防坑与急救", hot: true,
     file: "29_no_grazie.m4a",
     it: "No, grazie! Basta così!",
+    en: "No thank you! Stop, that's enough!",
     phonetic: "诺，格拉齐耶！巴斯塔 · 科兹！",
     zh: "不用了，谢谢！够了，到此为止！",
     tip: "斗兽场外、米兰大教堂广场防坑第一神句！遇到硬往手腕套彩绳、往掌心塞玉米鸽粮或玫瑰花的人，双手插兜严肃大声说 Basta così（够了！）径直走开，绝不接任何“免费”物品。",
@@ -603,6 +678,7 @@ const PHRASES = [
     id: "p30", num: "30", cat: "sos", catName: "🆘 防坑与急救", hot: true,
     file: "30_aiuto.m4a",
     it: "Aiuto! Chiami la polizia!",
+    en: "Help! Please call the police!",
     phonetic: "阿尤托！基亚米 · 拉·波利齐亚！",
     zh: "救命！请帮忙报警叫警察！",
     tip: "紧急求助保命句！意大利及欧盟统一免费报警/急救总机为 112（宪兵 Carabinieri 112 / 国家警察 113 / 医疗救护 118）；在地铁关门瞬间和扶梯口最需紧护随身包。",
@@ -679,6 +755,20 @@ function speakFallback(item, rate, token) {
   } catch (e) {
     setPlayingIndicator(null, 1.0);
   }
+}
+
+function speakEnglish(phraseId) {
+  const item = PHRASES.find((p) => p.id === phraseId);
+  if (!item || !item.en || !("speechSynthesis" in window)) return;
+  try {
+    sharedAudio.pause();
+    setPlayingIndicator(null, 1.0);
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(item.en.replace(/\s*\([^)]*\)/g, ""));
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
 }
 
 function playPhrase(phraseId, rate) {
@@ -763,7 +853,7 @@ function renderPhrases() {
   const filtered = PHRASES.filter((p) => {
     if (!nq && currentCat !== "all" && p.cat !== currentCat) return false;
     if (!nq) return true;
-    const hay = normStr(p.num + " " + p.it + " " + p.phonetic + " " + p.zh + " " + p.tip + " " + p.catName + " " + p.keys);
+    const hay = normStr(p.num + " " + p.it + " " + (p.en || "") + " " + p.phonetic + " " + p.zh + " " + p.tip + " " + p.catName + " " + p.keys);
     return hay.includes(nq);
   });
 
@@ -791,6 +881,13 @@ function renderPhrases() {
           <span class="p-cat-tag">${escHtml(p.catName)}</span>
         </div>
         <div class="p-it" lang="it">${escHtml(p.it)}</div>
+        <div class="p-en">
+          <div class="p-en-main">
+            <span class="p-en-label">🇬🇧 直接说英语（开口照读）</span>
+            <div class="p-en-text" lang="en">${escHtml(p.en || "")}</div>
+          </div>
+          <button class="p-en-play" type="button" onclick="speakEnglish('${p.id}')" aria-label="听英语读音">🔊 英语</button>
+        </div>
         <div class="p-phonetic">
           <span class="p-phonetic-label">🗣️ 中文谐音</span>
           <span class="p-phonetic-text">${escHtml(p.phonetic)}</span>
@@ -818,6 +915,7 @@ function syncModalContent() {
   if (!item) return;
   document.getElementById("sdBadge").textContent = `#${item.num} · 📱 请直接把屏幕出示给店员`;
   document.getElementById("sdIt").textContent = item.it;
+  document.getElementById("sdEn").textContent = "🇬🇧 " + (item.en || "");
   document.getElementById("sdZh").textContent = item.zh;
   document.getElementById("sdPhonetic").textContent = "🗣️ 中文谐音：" + item.phonetic;
   document.getElementById("sdPrev").disabled = currentModalIdx <= 0;

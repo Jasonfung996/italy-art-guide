@@ -63,15 +63,24 @@ try {
       <h1>进馆口袋带图导览仪</h1>
       <p class="hero-sub">专为手机单手浏览打造 · 全本地真迹对照图 · 先懂馆史江湖，再按展区看懂细节</p>
       <div class="quick-entries">
-        <a class="q-btn primary" href="#venuesList"><span>🏛️</span><span>6大场馆</span></a>
-        <a class="q-btn" href="#historyPrep"><span>📖</span><span>四城预习</span></a>
+        <a class="q-btn primary" href="map.html?view=day3"><span>📍</span><span>GPS实时地图</span></a>
+        <a class="q-btn" href="#venuesList"><span>🏛️</span><span>6大场馆</span></a>
         <a class="q-btn" href="#offlinePanel"><span>⚡</span><span>离线自检</span></a>
       </div>
     </section>
 
     <section id="venuesList" style="scroll-margin-top:118px;">
-      <h2 style="font-size:17px;margin:16px 2px 6px;">🏛️ 美食人文菜单 + 露天名胜 + 6 大核心场馆</h2>
+      <h2 style="font-size:17px;margin:16px 2px 6px;">🗺️ 实时定位地图 + 美食菜单 + 6 大核心场馆</h2>
       <div class="venue-grid">
+        <a class="venue-card" href="map.html?view=day3" style="border:2px solid var(--gold);background:linear-gradient(155deg, var(--gold-soft) 0%, var(--surface) 100%);">
+          <img class="venue-thumb" src="assets/landmarks/pantheon_rome.jpg" alt="意大利实时GPS全景地图与展馆内部空间平面图" loading="eager">
+          <div class="venue-info">
+            <div class="venue-city">📍 实时蓝点定位 · 告别迷路被动</div>
+            <div class="venue-name">全景 GPS 实时导览地图 &amp; 展馆内部空间平面图</div>
+            <div class="venue-desc">默认直达「今日 Day 3 罗马顺路连线」+ 罗马/佛罗伦萨/威尼斯/米兰全景 + 博尔盖塞/梵蒂冈/古罗马广场/乌菲兹/米兰内部展厅图，点任意标点直接看导游讲解、避坑与实查菜单！</div>
+            <div class="venue-tags"><span class="v-tag">实时GPS蓝点</span><span class="v-tag">今日Day 3连线</span><span class="v-tag">5大馆内平面图</span></div>
+          </div>
+        </a>
         <a class="venue-card" href="food.html" style="border-color:var(--gold);background:linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);">
           <img class="venue-thumb" src="assets/landmarks/italy_food_cover.jpg" alt="意大利饮食人文解剖与四城餐厅菜单" loading="eager">
           <div class="venue-info">
@@ -233,6 +242,7 @@ try {
 <script src="assets/guide.js"></script>
 <script>
 const GLOBAL_INDEX = [
+  { v: "实时地图", sub: "GPS蓝点 + 馆内平面图", href: "map.html?view=day3", img: "assets/landmarks/pantheon_rome.jpg", title: "今日 Day 3 罗马连线 / 四城全景 GPS 地图 / 5大展馆内部空间图", keys: "地图 定位 gps 实时 全景 罗马 day3 内部 平面图 博尔盖塞 梵蒂冈 乌菲兹 古罗马广场" },
   { v: "斗兽场", href: "colosseum.html#z4", img: "assets/art/colosseum_ext.jpg", title: "罗马斗兽场（含Attic顶层）", keys: "colosseum attico 竞技场 顶层 地下层 弗拉维" },
   { v: "斗兽场", href: "colosseum.html#z1", img: "assets/art/palatine_hill.jpg", title: "帕拉蒂尼山皇宫遗址", keys: "palatine 帕拉蒂尼 罗慕路斯 奥古斯都" },
   { v: "斗兽场", href: "colosseum.html#z2", img: "assets/art/roman_forum.jpg", title: "古罗马广场 & 提图斯凯旋门", keys: "forum titus 广场 凯旋门 烛台 凯撒神庙 马克森提乌斯" },
@@ -298,6 +308,7 @@ const GLOBAL_INDEX = [
 ];
 
 const VENUE_ASSETS = [
+  { page: "map.html", name: "实时GPS全景地图与展馆内部图", imgs: ["assets/map-data.js", "assets/leaflet/leaflet.css", "assets/leaflet/leaflet.js"] },
   { page: "food.html", name: "饮食人文解剖与全餐厅菜单", imgs: ["assets/landmarks/italy_food_cover.jpg", "assets/landmarks/italy_cafe_cover.jpg"] },
   { page: "phrases.html", name: "意语本地暗语与急救发声卡", imgs: ["assets/audio/01_buongiorno.m4a", "assets/audio/02_buonasera.m4a", "assets/audio/03_grazie.m4a", "assets/audio/04_mi_scusi.m4a", "assets/audio/05_permesso.m4a", "assets/audio/06_non_capisco.m4a", "assets/audio/07_inglese.m4a", "assets/audio/08_al_banco.m4a", "assets/audio/09_un_caffe.m4a", "assets/audio/10_cappuccino.m4a", "assets/audio/11_senza_zucchero.m4a", "assets/audio/12_granita.m4a", "assets/audio/13_affogato.m4a", "assets/audio/14_gelato.m4a", "assets/audio/15_tavolo_due.m4a", "assets/audio/16_acqua_naturale.m4a", "assets/audio/17_acqua_frizzante.m4a", "assets/audio/18_dividiamo.m4a", "assets/audio/19_lampredotto.m4a", "assets/audio/20_al_sangue.m4a", "assets/audio/21_senza_glutine_allergia.m4a", "assets/audio/22_il_conto.m4a", "assets/audio/23_carta.m4a", "assets/audio/24_tax_free.m4a", "assets/audio/25_quanto_costa.m4a", "assets/audio/26_bagno.m4a", "assets/audio/27_binario.m4a", "assets/audio/28_foto.m4a", "assets/audio/29_no_grazie.m4a", "assets/audio/30_aiuto.m4a"] },
   { page: "landmarks.html", name: "四城户外必逛地标", imgs: ["assets/landmarks/accademia_bridge.jpg", "assets/landmarks/acqua_alta.jpg", "assets/landmarks/arco_della_pace.jpg", "assets/landmarks/bocca_verita.jpg", "assets/landmarks/bridge_of_sighs.jpg", "assets/landmarks/burano_island.jpg", "assets/landmarks/castel_sant_angelo.jpg", "assets/landmarks/love_sculpture.jpg", "assets/landmarks/murano_island.jpg", "assets/landmarks/pantheon_rome.jpg", "assets/landmarks/piazza_navona.jpg", "assets/landmarks/piazza_signoria.jpg", "assets/landmarks/piazza_venezia.jpg", "assets/landmarks/piazzale_michelangelo.jpg", "assets/landmarks/pincio_sunset.jpg", "assets/landmarks/pisa_tower.jpg", "assets/landmarks/ponte_vecchio.jpg", "assets/landmarks/rialto_bridge.jpg", "assets/landmarks/san_marco_square.jpg", "assets/landmarks/sant_ignazio.jpg", "assets/landmarks/santa_croce.jpg", "assets/landmarks/sforza_castle.jpg", "assets/landmarks/spanish_steps.jpg", "assets/landmarks/trevi_fountain.jpg"] },
@@ -384,7 +395,7 @@ async function runOfflineVerify() {
     return;
   }
 
-  const cacheKey = `italy-art-guide:${reg.scope}:v11`;
+  const cacheKey = `italy-art-guide:${reg.scope}:v14`;
   const cache = await caches.open(cacheKey);
   btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 
@@ -412,7 +423,7 @@ async function runOfflineVerify() {
           if (resp.ok) { await cache.put(assetUrl, resp.clone()); cached = resp; }
         }
         if (cached && cached.ok) {
-          if (/\.m4a$/i.test(assetPath)) {
+          if (/\.(m4a|js|css)$/i.test(assetPath)) {
             ok++;
           } else {
             const blob = await cached.blob();
@@ -441,7 +452,7 @@ async function runOfflineVerify() {
   if (totalOk === totalAll) {
     badge.style.color = "var(--olive)";
     badge.textContent = `✅ 实测缓存完整 (${nowStr})`;
-    btn.textContent = "✅ 8大页面 + 86幅高清图 + 30段真人发音已离线就绪（可复检）";
+    btn.textContent = "✅ 全部导览/地图页 + 88幅高清图 + 30段真人发音已离线就绪（可复检）";
   } else {
     badge.style.color = "var(--ruby)";
     badge.textContent = `⚠️ ${totalOk}/${totalAll} 已缓存`;
