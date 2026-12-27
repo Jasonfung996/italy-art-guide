@@ -46,9 +46,9 @@
       <div class="stat-box"><b>🎨 特展彩蛋</b>至 2027-01-10 前 20 厅展提香《圣母领报》特展（展讯核查日：2026-12-23）</div>
     </div>
     <div class="quick-entries">
-      <button class="q-btn primary" onclick="selectZone(0,true)"><span>▶</span><span>直接按展区看展</span></button>
+      <button class="q-btn primary" onclick="selectZoneById('z4')"><span>⬆️</span><span>我在二楼 (9–20厅全12厅)</span></button>
+      <button class="q-btn" onclick="selectZoneById('z1')"><span>⬇️</span><span>我在一楼 (大厅+1–8厅)</span></button>
       <button class="q-btn" onclick="openOriginCard()"><span>🏛️</span><span>馆史与人物江湖</span></button>
-      <button class="q-btn" onclick="toggleMapCard()"><span>🗺️</span><span>路线平面图</span></button>
     </div>
   </section>
 
@@ -85,62 +85,77 @@
 
   <section class="card" id="mapCard">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-      <div style="font-weight:800;font-size:16px;">🗺️ 1F 雕塑 → 2F 绘画 黄金不回头动线图</div>
+      <div style="font-weight:800;font-size:16px;">🗺️ 双向自由楼层动线图（支持 2F 9–20 厅先逛 或 1F 先逛）</div>
       <a class="ext-btn" href="map.html?indoor=borghese" style="min-height:30px;padding:3px 9px;font-size:12px;">🏛️ 切至空间平面图 ↗</a>
     </div>
-    <div class="map-hint">👆 点击图中任意展区，下方立即切换（金框 = 📍当前选择展区｜绿底 = ✓已逛）</div>
+    <div class="map-hint">👆 博尔盖塞常按现场分流先上二楼或先逛一楼！点你此刻所在的展厅区立即切换（金框 = 📍当前｜绿底 = ✓已逛）</div>
     <div class="svg-box">
       <div class="route-map" role="region" aria-label="博尔盖塞美术馆两层动线图">
-        <div class="route-stage tone-gold">
-          <div class="route-stage-hd">地面一层 · Piano Terra（1–8 号厅：雕塑与卡拉瓦乔，先从这里逛）</div>
-          <div class="route-io entry">🟢 入口 · 地下存包上</div>
+        <div class="route-stage tone-blue">
+          <div class="route-stage-hd">🔥 二楼绘画层 · Primo Piano（9–20 号厅全 12 厅 · 已全量补完画的故事+典故+背后八卦）</div>
           <div class="route-flow">
-            <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+            <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
               <span class="route-step">①</span>
               <div class="route-node-body">
-                <div class="route-node-head"><span class="route-node-title">大厅与 1 号厅</span><span class="route-node-time">约 8–12 分钟</span></div>
-                <div class="route-node-sub">卡诺瓦维纳斯卧像</div>
+                <div class="route-node-head"><span class="route-node-title">2F 9–10 号厅 · 拉斐尔 &amp; 希腊爱欲神话</span><span class="route-node-time">约 15 分钟</span></div>
+                <div class="route-node-sub">基督下葬 · 独角兽X光秘史 · 黄金雨达那厄 · 偷蜜丘比特 · 普赛克</div>
+              </div>
+            </div>
+            <div class="route-arrow">↓</div>
+            <div class="route-node svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
+              <span class="route-step">②</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">2F 11–14 号厅 · 费拉拉/酒神/名誉 &amp; 贝尔尼尼长廊</span><span class="route-node-time">约 18 分钟</span></div>
+                <div class="route-node-sub">洛托 · 双枢机裂缝胸像 · 贝尔尼尼油画自画像 · 幼年宙斯 · 众神议会</div>
+              </div>
+            </div>
+            <div class="route-arrow">↓</div>
+            <div class="route-node svg-zone" data-zone="z6" onclick="selectZoneById('z6')">
+              <span class="route-step">③</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">2F 15–19 号厅 · 黎明/花神/十日谈 · 鲁本斯 &amp; 多梅尼基诺</span><span class="route-node-time">约 18 分钟</span></div>
+                <div class="route-node-sub">巴萨诺最后晚餐 · 鲁本斯苏珊娜 · 坐牢强抢狄安娜狩猎 · 库迈女先知</div>
+              </div>
+            </div>
+            <div class="route-arrow">↓</div>
+            <div class="route-node svg-zone" data-zone="z7" onclick="selectZoneById('z7')">
+              <span class="route-step">④</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">2F 20 号厅 · 提香 &amp; 威尼斯色彩压轴神殿</span><span class="route-node-time">约 14 分钟</span></div>
+                <div class="route-node-sub">圣爱与俗爱 · 蒙眼丘比特 · 特展圣母领报 · 男版蒙娜丽莎 · 鱼群布道</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="route-bridge tone-gold">⬇ 顺楼梯下回地面一层（或先逛一楼再上二楼）</div>
+        <div class="route-stage tone-gold">
+          <div class="route-stage-hd">地面一层 · Piano Terra（大厅 + 1–8 号厅：雕塑与卡拉瓦乔）</div>
+          <div class="route-flow">
+            <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
+              <span class="route-step">⑤</span>
+              <div class="route-node-body">
+                <div class="route-node-head"><span class="route-node-title">1F 大厅与 1 号厅</span><span class="route-node-time">约 8–12 分钟</span></div>
+                <div class="route-node-sub">角斗士马赛克 · 卡诺瓦维纳斯卧像</div>
               </div>
             </div>
             <div class="route-arrow">↓</div>
             <div class="route-node svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
-              <span class="route-step">②</span>
+              <span class="route-step">⑥</span>
               <div class="route-node-body">
-                <div class="route-node-head"><span class="route-node-title">2–6 号厅贝尔尼尼</span><span class="route-node-time">约 20–30 分钟</span></div>
+                <div class="route-node-head"><span class="route-node-title">1F 2–6 号厅贝尔尼尼雕塑</span><span class="route-node-time">约 20–30 分钟</span></div>
                 <div class="route-node-sub">大卫 · 阿波罗 · 冥王 · 埃涅阿斯</div>
               </div>
             </div>
             <div class="route-arrow">↓</div>
             <div class="route-node svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
-              <span class="route-step">③</span>
+              <span class="route-step">⑦</span>
               <div class="route-node-body">
-                <div class="route-node-head"><span class="route-node-title">7–8 号厅卡拉瓦乔</span><span class="route-node-time">约 10–15 分钟</span></div>
+                <div class="route-node-head"><span class="route-node-title">1F 7–8 号厅卡拉瓦乔</span><span class="route-node-time">约 10–15 分钟</span></div>
                 <div class="route-node-sub">歌利亚大卫 · 捧果篮男孩</div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="route-bridge tone-blue">⬆ 乘楼梯上二楼绘画层</div>
-        <div class="route-stage tone-blue">
-          <div class="route-stage-hd">二楼绘画层 · Primo Piano（9–20 号厅：拉斐尔与提香压轴）</div>
-          <div class="route-flow">
-            <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
-              <span class="route-step">④</span>
-              <div class="route-node-body">
-                <div class="route-node-head"><span class="route-node-title">9–14 号厅拉斐尔 &amp; 胸像</span><span class="route-node-time">约 10–18 分钟</span></div>
-                <div class="route-node-sub">基督下葬 · 枢机大理石裂缝</div>
-              </div>
-            </div>
-            <div class="route-arrow">↓</div>
-            <div class="route-node svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
-              <span class="route-step">⑤</span>
-              <div class="route-node-body">
-                <div class="route-node-head"><span class="route-node-title">15–20 号厅提香压轴</span><span class="route-node-time">约 10–15 分钟</span></div>
-                <div class="route-node-sub">圣爱与俗爱 · 20厅特展</div>
-              </div>
-            </div>
-          </div>
-          <div class="route-io exit">🏁 出口 · 回地下取包</div>
+          <div class="route-io exit">🏁 出口 · 回地下室取寄存包</div>
         </div>
       </div>
     </div>
@@ -168,10 +183,256 @@ initVenueGuide({
   file: "borghese.html",
   zones: [
     {
-      id: "z1",
+      id: "z4",
       num: "①",
-      name: "门廊大厅 & 1号厅（帕奥莉娜厅）",
-      shortName: "大厅与1号厅",
+      name: "2F 9–10 号厅（拉斐尔 & 希腊爱欲神话大赏）",
+      shortName: "2F 9–10厅",
+      it: "Sala IX (狄多厅) & Sala X (赫拉克勒斯厅) · 偷画案、X光独角兽与黄金雨",
+      floor: "Primo Piano · 二楼绘画层（Sala IX – X）",
+      timeFast: "12分钟",
+      timeFull: "18分钟",
+      keywords: "r9 r10 sala 9 sala 10 raphael 拉斐尔 基督下葬 独角兽 科雷乔 达那厄 黄金雨 克拉纳赫 维纳斯 丘比特 普赛克 丽达 狄多 赫拉克勒斯",
+      origin: "一踏上二楼绘画层 9 号厅（狄多厅）与 10 号厅（赫拉克勒斯厅），马上进入文艺复兴盛期与希腊爱欲神话巅峰：9 号厅以拉斐尔惊天偷画案《基督下葬》与 X 光洗出原画的《独角兽少女》镇场，10 号厅则集齐宙斯变「黄金雨」、变「天鹅」、丘比特偷蜜挨蜇与普赛克偷看枕边人四大希腊重磅八卦！",
+      arts: [
+        {
+          title: "9 号厅 · 拉斐尔《基督下葬》（Deposizione Borghese）",
+          meta: "1507 年 · 拉斐尔（24 岁）· 木板油画 · Sala IX",
+          must: true,
+          img: "assets/art/raphael_deposition.jpg",
+          keywords: "raphael deposition 拉斐尔 基督下葬 佩鲁贾 偷画 r9 抹大拉 圣母",
+          relations: ["💰原金主：佩鲁贾贵族母亲阿塔兰塔", "🎭秘移黑幕：1608 年博尔盖塞枢机派人夜偷"],
+          finder: "二楼 Sala IX（9 号厅 · 狄多厅）主墙核心位置。",
+          looks: [
+            "【画演什么故事 & 人物全认】耶稣受难被从十字架卸下抬往墓穴的一瞬！左起弓腰扛腿的英俊青年=委托人惨死爱子格里丰内托的化身；中间托尸老者=尼哥底母与亚利马太约瑟；弯腰痛哭紧握耶稣垂落右手=抹大拉的马利亚；右侧悲痛昏厥倒地=圣母玛利亚与三名搀扶圣妇！远山三座十字架是各各他。",
+            "【偷画黑幕】1608 年 3 月深夜，垂涎此画的博尔盖塞枢机买通修士里应外合，连夜把画板缒出佩鲁贾城墙偷回罗马！佩鲁贾全城暴怒上书抗议，枢机的教宗舅舅保禄五世竟直接发诏将外甥偷画「合法化」，只找人画了幅临摹品打发回去！",
+            "【同厅抬头与周边】天花板绘《狄多之死》（迦太基女王狄多被罗马始祖埃涅阿斯抛弃后自焚殉情）；同厅另有拉斐尔恩师佩鲁吉诺《圣母子》、波提切利工坊《圣母子与天使圆画》、平图里乔《受难与圣杰罗姆》（身旁有狮子、拿石头捶胸的就是圣杰罗姆）。"
+          ],
+          story: "1500 年佩鲁贾豪门巴廖尼家族血腥内斗，美少年格里丰内托当街遇刺死在母亲阿塔兰塔怀中；悲恸的母亲重金聘请 24 岁拉斐尔绘成此祭坛画悼念爱子。拉斐尔借耶稣垂落右臂致敬米开朗基罗《哀悼基督》，靠这幅力作半年后便获教宗召入梵蒂冈封神。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9F%BA%E7%9D%A3%E4%B8%8B%E8%91%AC_(%E6%8B%89%E6%96%90%E5%B0%94)" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/the-deposition" }
+          ]
+        },
+        {
+          title: "9 号厅 · 拉斐尔《独角兽少女》（Dama con l'unicorno）",
+          meta: "约 1505–1506 年 · 拉斐尔 · 木板油画转布面 · Sala IX",
+          must: true,
+          keepInFast: true,
+          keywords: "raphael unicorn 独角兽少女 拉斐尔 蒙娜丽莎 x光 小狗 圣凯瑟琳 r9",
+          relations: ["🦄典故：只有处女能驯服独角兽", "🔬1935 X光惊天修复：原画竟是小狗！"],
+          finder: "二楼 Sala IX（9 号厅）侧墙（注：偶发短借，以现场展签为准）。",
+          looks: [
+            "【画演什么典故】中世纪传说凶猛的神话独角兽「只有纯洁处女才能让它温顺趴在膝头」，因此贵族新娘肖像怀抱独角兽象征纯洁贞操！构图半身坐姿+立柱远山直接致敬达·芬奇《蒙娜丽莎》。",
+            "【背后惊天反转】这幅画曾消失了整整三百年！17 世纪有人往她手上硬加了带刺车轮和棕榈叶，把她伪装成殉道圣女「圣凯瑟琳」；1935 年修复师清洗掉后加颜料，不但露出独角兽，X 光更照出最底层拉斐尔原本画的是一只代表「婚姻忠诚」的小狗，后来才改成独角兽！"
+          ],
+          story: "一幅画历经「忠诚小狗 → 贞洁独角兽 → 伪装圣女 → 1935 年洗出拉斐尔真迹」四重变身，堪称艺术修复史上最离奇的悬疑片。",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/young-woman-with-unicorn" }
+          ]
+        },
+        {
+          title: "10 号厅 · 科雷乔《达那厄（黄金雨）》& 希腊爱欲神话全解",
+          meta: "1530–1531 年 · 科雷乔 / 克拉纳赫 / 祖基 / 托西尼 · Sala X",
+          must: true,
+          keepInFast: true,
+          keywords: "correggio danae 科雷乔 达那厄 黄金雨 宙斯 克拉纳赫 维纳斯 丘比特 普赛克 丽达 天鹅 r10 sala 10",
+          relations: ["💰达那厄：献给皇帝查理五世的香艳国礼", "📖全厅皆希腊爱欲神话八卦"],
+          finder: "二楼 Sala X（10 号厅 · 赫拉克勒斯厅），紧挨 9 号厅。",
+          looks: [
+            "【科雷乔《达那厄》故事】阿尔戈斯国王听信神谕「外孙会杀自己」，把绝美女儿达那厄锁进高耸铜塔；众神之王宙斯化作一团「黄金雨」飘进天窗与她交合，生下斩杀美杜莎的大英雄珀尔修斯！画中长翼爱神丘比特帮她掀起床单接金雨，床脚两小天使拿试金石验黄金箭头纯度——这是曼图亚公爵献给神圣罗马皇帝查理五世的香艳国礼！",
+            "【老克拉纳赫《维纳斯与偷蜜被蜇的丘比特》(1531)】顽皮小爱神偷吃蜂蜜被蜇哭找赤裸戴红宽檐帽的妈维纳斯告状，维纳斯冷笑反讽：「你射出的爱情毒箭比蜜蜂蜇痛一百倍！」（画顶拉丁铭文正写此句警世毒鸡汤）。",
+            "【祖基《丘比特与普赛克》(1589) & 托西尼《丽达与天鹅》】绝美凡女普赛克每晚与蒙面丈夫欢好却不准偷看真容，半夜举油灯一照竟是爱神丘比特，一滴滚烫灯油滴醒爱神令他怒而飞走！《丽达与天鹅》演宙斯变天鹅诱惑斯巴达王后丽达生下海伦引发特洛伊战争！天花板为《赫拉克勒斯十二伟业》。"
+          ],
+          story: "10 号厅是全馆最香艳的希腊神话八卦现场：记住宙斯为了偷情无所不变（黄金雨、天鹅、公牛、萨堤尔），看到金光或大白鹅就知道是宙斯又出手了！",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/danae" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z5",
+      num: "②",
+      name: "2F 11–14 号厅（费拉拉/酒神/名誉厅 & 14 厅贝尔尼尼长廊）",
+      shortName: "2F 11–14厅",
+      it: "Sale XI–XIV · 洛托、双枢机裂缝胸像、贝尔尼尼油画自画像与众神议会天顶",
+      floor: "Primo Piano · 二楼绘画层（Sala XI – XIV）",
+      timeFast: "15分钟",
+      timeFull: "20分钟",
+      keywords: "r11 r12 r13 r14 sala 11 12 13 14 洛托 费拉拉 多索多西 酒神女祭司 名誉女神 兰弗兰科 贝尔尼尼 枢机胸像 裂缝 自画像 阿玛尔忒亚 山羊 宙斯 巴罗奇 埃涅阿斯",
+      origin: "穿过 11 号费拉拉画派厅、12 号酒神女祭司厅与 13 号名誉女神厅，你会豁然踏入二楼气场最恢宏的 14 号兰弗兰科长廊——抬头是巴洛克天顶透视开山巨作《众神议会》，眼下并排坐镇贝尔尼尼《双枢机胸像》、教宗舅舅胸像与大师极其罕见的油画自画像！",
+      arts: [
+        {
+          title: "11–13 号厅 · 费拉拉魔幻宫廷、酒神女祭司与名誉女神",
+          meta: "16 世纪 · 洛伦佐·洛托 / 多索·多西 / 加罗法洛 / 索多马 · Sale XI–XIII",
+          must: true,
+          keepInFast: true,
+          keywords: "r11 r12 r13 费拉拉 洛托 圣依纳爵 圣奥诺弗里奥 奥托拉诺 酒神女祭司 索多马 名誉女神",
+          relations: ["👑1598 教宗吞并费拉拉后扫货入藏", "🎨高饱和奇幻宫廷画风"],
+          finder: "二楼 Sala XI（11 厅）、Sala XII（12 厅）、Sala XIII（13 厅）连续三厅。",
+          looks: [
+            "【11 号厅 · 洛托《圣母子与圣依纳爵和圣奥诺弗里奥》(1508)】认出左右两位奇特圣徒：左穿红袍戴主教冠、手托燃烧红心的是安提阿圣依纳爵（传说殉道剖心见耶稣圣名）；右满身毛发像野人的是荒漠苦修 60 年的隐士圣奥诺弗里奥！同厅还有费拉拉画派奥托拉诺《哀悼基督》、加罗法洛、马佐利诺与多索·多西，1598 年费拉拉公国绝嗣归教廷后被博尔盖塞枢机打包收进别墅。",
+            "【12 号厅 · 酒神女祭司厅】抬头看天顶：三名手举常春藤与葡萄藤狂舞的是酒神巴克斯的狂欢女祭司（Baccanti）。墙上多为 16 世纪风格主义（人物故意拉长扭成 S 形、配色冷艳）宗教/神话画，如索多马《哀悼基督》等。",
+            "【13 号厅 · 名誉女神厅】抬头看 1790 年天顶：长翼吹金喇叭的是罗马名誉女神法玛（Fama），专替博尔盖塞家族扬名！墙面陈列 16–17 世纪精细肖像与小品画。"
+          ],
+          story: "认圣徒万能口诀：带狮子/拿石捶胸=圣杰罗姆；浑身插箭=圣塞巴斯蒂安；手拎大钥匙=圣彼得；手抱羔羊指十字架=施洗者圣约翰；披长发哭吻耶稣脚=抹大拉的马利亚。",
+          links: [
+            { label: "🏛️ 官网展厅", url: "https://galleriaborghese.beniculturali.it/en/il-museo/le-sale/" }
+          ]
+        },
+        {
+          title: "14 号厅 · 贝尔尼尼《双枢机胸像》、油画自画像、《幼年宙斯》与《众神议会》",
+          meta: "1615–1632 年 · 贝尔尼尼 / 兰弗兰科 / 巴罗奇 · Sala XIV",
+          must: true,
+          img: "assets/art/scipione_bust.jpg",
+          keepInFast: true,
+          keywords: "bernini scipione borghese 枢机 胸像 裂缝 扣子 自画像 教宗 保禄五世 山羊 阿玛尔忒亚 宙斯 巴罗奇 埃涅阿斯 兰弗兰科 众神议会 r14 sala 14",
+          relations: ["💰金主：博尔盖塞枢机 & 教宗保禄五世", "🎨贝尔尼尼雕塑+罕见油画同厅看"],
+          finder: "二楼 Sala XIV（14 号厅 · 兰弗兰科长廊），全二楼最宽敞的大厅。",
+          looks: [
+            "【两尊枢机胸像的裂缝传奇(1632)】凑近第一尊额头：贯穿眉骨的灰黑天然大理石裂纹清晰可见！贝尔尼尼收尾惊见石裂，秘不发声火速熬夜重雕第二尊完美版（传记有「15 夜」和「3 天」两说），揭幕先亮裂缝版再掀布献完美版！盯紧领口第二颗故意没扣严实的松扣，宛如活人刚转头开口说话！",
+            "【贝尔尼尼罕见油画真迹 + 教宗保禄五世胸像】雕塑之神居然也画油画！找他《年轻自画像》与《中年自画像》，几笔潇洒笔触眼神像穿透画布；旁边威严老者是枢机的靠山舅舅教宗保禄五世。",
+            "【神童首作《山羊阿玛尔忒亚喂养幼年宙斯》(c.1615，注：偶移楼下)】贝尔尼尼十几岁雕就！典故：老神王克洛诺斯怕被儿子篡位见一个吞一个，妻子藏起婴儿宙斯交给神山羊阿玛尔忒亚哺乳，折断的羊角化成「丰饶之角」。",
+            "【巴罗奇《埃涅阿斯逃离特洛伊》(1598) & 兰弗兰科巨幅天顶《众神议会》(1624)】画里特洛伊火海冲天，埃涅阿斯背瘫痪老父安喀塞斯、牵幼子阿斯卡尼俄斯、身后失散妻子克瑞乌萨奔逃——和楼下 6 厅雕塑是同一场罗马建城大戏！抬头看巨幅天顶：宙斯骑鹰居中，海神波塞冬举三叉戟、赫拉克勒斯与河神议事，堪称巴洛克云霄透视天顶鼻祖！"
+          ],
+          story: "14 号长廊最初是俯瞰秘密花园的敞开式凉廊，后来封窗才成为全馆唯一能同时朝圣「贝尔尼尼雕塑 + 贝尔尼尼油画 + 巴洛克开山天顶」的梦幻长厅。",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Bust_of_Cardinal_Scipione_Borghese" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/portrait-of-cardinal-scipione-borghese" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z6",
+      num: "③",
+      name: "2F 15–19 号厅（黎明/花神/十日谈 · 鲁本斯 & 多梅尼基诺强抢案）",
+      shortName: "2F 15–19厅",
+      it: "Sale XV–XIX · 巴萨诺、鲁本斯《苏珊娜》、坐牢抢来的《狄安娜的狩猎》与《库迈女先知》",
+      floor: "Primo Piano · 二楼绘画层（Sala XV – XIX）",
+      timeFast: "14分钟",
+      timeFull: "20分钟",
+      keywords: "r15 r16 r17 r18 r19 sala 15 16 17 18 19 黎明女神 花神 巴萨诺 最后的晚餐 安茹伯爵 十日谈 鲁本斯 基督下葬 苏珊娜 长老 多梅尼基诺 狄安娜 狩猎 坐牢 库迈女先知 珀尔修斯 海伦 帕里斯",
+      origin: "穿过 15 号黎明女神厅、16 号花神厅与 17 号安茹伯爵厅，18 号厅迎来 25 岁鲁本斯留学罗马的爆发神作，19 号厅更坐镇着博尔盖塞枢机把画家直接关进大牢硬抢来的《狄安娜的狩猎》！",
+      arts: [
+        {
+          title: "15–17 号厅 · 黎明女神、花神典故、巴萨诺《最后的晚餐》与《十日谈》",
+          meta: "16–18 世纪 · 达尔皮诺 / 巴萨诺 / 洪特霍斯特 / 保罗·布里尔 · Sale XV–XVII",
+          must: true,
+          keepInFast: true,
+          keywords: "r15 r16 r17 黎明女神 奥罗拉 达尔皮诺 花神 芙罗拉 巴萨诺 最后的晚餐 安茹伯爵 十日谈 烛光",
+          relations: ["📖每厅天顶一则完整神话/文学故事", "🔥达尔皮诺=1607年被抄家百幅画的倒霉老板"],
+          finder: "二楼 Sala XV（15 厅）、Sala XVI（16 厅）、Sala XVII（17 厅）。",
+          looks: [
+            "【15 号厅 · 黎明女神厅】天顶绘黎明女神奥罗拉驾战车撒花驱散黑夜。墙上留意「卡瓦列雷·达尔皮诺」作品——正是当年雇 22 岁穷小子卡拉瓦乔画水果的大老板，1607 年被教宗以私藏火枪偷税罪名查抄画室百幅画全赐给博尔盖塞枢机！",
+            "【16 号厅 · 花神厅】天顶绘花神芙罗拉（原本是仙女克洛里斯，被西风神追逐迎娶化作百花女神，正是乌菲兹《春》的同款典故！）。重点看雅各布·巴萨诺《最后的晚餐》(1546)：把神圣晚餐搬进拥挤昏暗的乡间农舍，耶稣刚说出「有人出卖我」，满桌门徒乱成一团，前景握钱袋躲闪的就是叛徒犹大！",
+            "【17 号厅 · 安茹伯爵厅】1787 年天顶演薄伽丘《十日谈》第二日第八篇：法国安茹伯爵拒绝王后勾引反遭诬陷流亡，多年后洗冤与失散儿女重逢！墙面多为 17 世纪卡拉瓦乔派烛光夜景（如洪特霍斯特）与佛兰德斯/博洛尼亚风景叙事画。"
+          ],
+          story: "看完 16 厅巴萨诺喧闹接地气的农舍版《最后的晚餐》，几天后去米兰看达·芬奇庄严肃穆的《最后的晚餐》，你会瞬间懂什么叫威尼斯写实风！",
+          links: [
+            { label: "🏛️ 官网展厅", url: "https://galleriaborghese.beniculturali.it/en/il-museo/le-sale/" }
+          ]
+        },
+        {
+          title: "18 号厅 · 鲁本斯《基督下葬》&《苏珊娜与长老》",
+          meta: "1602–1607 年 · 彼得·保罗·鲁本斯（25 岁留学罗马）· Sala XVIII",
+          must: true,
+          keepInFast: true,
+          keywords: "rubens 鲁本斯 基督下葬 苏珊娜 长老 但以理 宙斯 安提俄珀 萨堤尔 r18 sala 18",
+          relations: ["🎨25 岁鲁本斯留学罗马融合提香+卡拉瓦乔", "📖《苏珊娜》=圣经最强反转庭审戏"],
+          finder: "二楼 Sala XVIII（18 号厅 · 朱庇特与安提俄珀厅）。",
+          looks: [
+            "【鲁本斯《基督下葬》(1602)】耶稣遗体刚从十字架卸下，老尼哥底母、亚利马太约瑟托起苍白身躯，圣母哭红双眼，金发抹大拉跪地痛哭，脚边散落荆棘冠与染血铁钉——25 岁鲁本斯初到罗马就把威尼斯浓彩、古罗马雕塑肌群与卡拉瓦乔聚光灯打光融为一炉！",
+            "【鲁本斯《苏珊娜与长老》(1607) 圣经罗生门典故】巴比伦美少妇苏珊娜在花园洗澡，两名色眯眯老法官偷窥并威逼「不从就诬告你通奸判石刑」！苏珊娜宁死不屈真被判死刑，幸亏年轻先知但以理冲进法庭将两老贼隔离分开审问「在哪棵树下捉奸」，两人供词对不上当场反杀处死！",
+            "【天花板《宙斯与安提俄珀》】好色宙斯又变身了——这次化成羊角羊蹄的山林色鬼萨堤尔，趁底比斯公主熟睡揭衣偷香！"
+          ],
+          story: "鲁本斯是佛兰德斯巴洛克之王，这间厅是他 25 岁在意大利「偷师全明星」后交出的满分答卷。",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/the-deposition-rubens" }
+          ]
+        },
+        {
+          title: "19 号厅 · 多梅尼基诺《狄安娜的狩猎》（把画家关进监狱抢画！）&《库迈女先知》",
+          meta: "1616–1617 年 · 多梅尼基诺 / 圭多·雷尼 / 马内蒂 · Sala XIX",
+          must: true,
+          keepInFast: true,
+          keywords: "domenichino 多梅尼基诺 狄安娜 狩猎 坐牢 强抢 库迈女先知 阿波罗 珀尔修斯 安德洛墨达 帕里斯 海伦 r19 sala 19",
+          relations: ["⛓️全馆最狠强抢案：枢机抓画家坐牢逼交画", "🔮库迈女先知：求永生忘求青春的悲剧"],
+          finder: "二楼 Sala XIX（19 号厅 · 海伦与帕里斯厅），紧邻最后压轴 20 厅。",
+          looks: [
+            "【《狄安娜的狩猎》故事与人物】额头戴弯月发饰、高举弓箭的正是月亮与狩猎处女神狄安娜，正率纯洁仙女射树顶白鸽比赛（左有人射断绳、中有人射穿鸽、右女戏水），右下角草丛居然躲着两个色眯眯偷窥洗澡的牧羊人！",
+            "【全馆最霸道八卦】此画原本是政敌阿多布兰迪尼枢机订的，博尔盖塞枢机看上眼强行截胡，多梅尼基诺死活不给，枢机竟派教廷警卫直接把大画家**抓进监狱关了几天**，直到画家屈服把画交出来才放人！",
+            "【多梅尼基诺《库迈女先知》(1617)】阿波罗爱慕女先知赐她实现一愿，她抓起一把沙子求「活到跟沙粒一样多的年头」，却忘了求「青春永驻」！结果越活越老缩成干瘪老太装在瓶里挂树上哀叹「我想死」——画中正是她青春华美望天吟诵预言的瞬间。",
+            "【同厅其他典故】马内蒂《珀尔修斯解救安德洛墨达》（英雄提美杜莎头颅石化海怪救下锁在礁石的公主）、圭多·雷尼《乡间舞蹈》、天花板《帕里斯拐走斯巴达王后海伦》（十年特洛伊战争导火索！）。"
+          ],
+          story: "如果说 9 号厅拉斐尔是博尔盖塞半夜「偷」来的，19 号厅这幅《狄安娜的狩猎》就是他仗着教宗靠山光天化日「关人硬抢」来的！",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/the-hunt-of-diana" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z7",
+      num: "④",
+      name: "2F 20 号厅（提香·梅西纳·委罗内塞·贝利尼·洛托 威尼斯压轴神殿）",
+      shortName: "2F 20厅 提香",
+      it: "Sala XX (普赛克厅) · 圣爱与俗爱、蒙眼丘比特、男版蒙娜丽莎与鱼群布道",
+      floor: "Primo Piano · 二楼绘画层压轴（Sala XX 20号厅）",
+      timeFast: "12分钟",
+      timeFull: "18分钟",
+      keywords: "titian 提香 圣爱与俗爱 维纳斯 蒙眼 丘比特 圣母领报 特展 2027 安东内洛 梅西纳 男子肖像 委罗内塞 圣安东尼 鱼群 洛托 骷髅 贝利尼 r20 sala 20",
+      specialBanner: "<strong>✨ 20 号厅限时特展彩蛋：</strong>至 <strong>2027-01-10</strong> 前，Sala XX 展出从<strong>特雷维索主教座堂</strong>借展的提香祭坛巨作<strong>《圣母领报》（约 1520 年）</strong>，与镇馆之宝《圣爱与俗爱》同厅辉映！",
+      specialTone: "gold",
+      origin: "二楼压轴 20 号厅（普赛克厅，天花板绘丘比特与普赛克历经考验终成眷属）是威尼斯色彩画派的巅峰核爆厅：不止提香两幅绝世真迹与期间特展，同厅还暗藏「男版蒙娜丽莎」梅西纳、提香亲师父贝利尼、忧郁骷髅绅士洛托与神迹鱼群布道委罗内塞！",
+      arts: [
+        {
+          title: "20 号厅 · 提香《神圣与世俗之爱》&《维纳斯蒙住丘比特的双眼》",
+          meta: "1514 年 & 约 1565 年 · 提香（Tiziano Vecellio）· Sala XX",
+          must: true,
+          img: "assets/art/sacred_profane_love.jpg",
+          keywords: "titian sacred profane love 提香 圣爱与俗爱 维纳斯 蒙眼 丘比特 安忒罗斯 r20",
+          relations: ["💰罗斯柴尔德开价超全馆总估值求购遭拒", "🎨25 岁巅峰 vs 75 岁晚年同厅对照"],
+          finder: "二楼最后一间 Sala XX（20 号厅）主墙 C 位。",
+          looks: [
+            "【《圣爱与俗爱》(1514) 反常识真相】石棺喷泉边坐着长得一模一样的两位女神，中间小丘比特伸手搅水调和灵肉。别猜反——左边穿奢华新娘白缎礼服、戴手套的是「世俗/人间婚姻之爱」，右边赤身裸体高举永恒圣火的才是纯洁无瑕的「神圣/天国之爱」！左背景上坡城堡+多产兔子=尘世繁衍，右背景牧场+教堂=永恒宁静。",
+            "【背后政治联姻 & 天价八卦】1514 年威尼斯权臣奥雷利奥迎娶年轻寡妇劳拉（她亲爹五年前刚被威尼斯处决！），用此画化解世仇庆贺新婚。1899 年博尔盖塞家族破产，罗斯柴尔德豪掷 400 万里拉欲单买这一幅画——出价竟高于整座别墅加全馆估值！意大利政府咬牙于 1902 年整体买断才守住国宝。",
+            "【同厅提香晚年神作《维纳斯蒙住丘比特的双眼》(c.1565)】爱神维纳斯正给顽皮丘比特蒙上眼罩（寓意「爱情是盲目的」），右肩靠着另一只小爱神安忒罗斯（掌管「双向奔赴的回馈之爱」），身后两侍女捧弓箭待命——看 75 岁提香奔放自由的晚年神级笔触！"
+          ],
+          story: "25 岁的青春提香与 75 岁的沧桑提香隔墙相望：前者光泽细腻如丝绸宝石，后者狂放洒脱开启现代油画先河。",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E7%88%B1%E4%B8%8E%E4%BF%97%E7%88%B1" },
+            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/sacred-and-profane-love" }
+          ]
+        },
+        {
+          title: "20 号厅 · 四大必认威尼斯大师（梅西纳、委罗内塞、洛托、贝利尼）& 提香特展",
+          meta: "1475–1580 年 · Sala XX 同厅全集（含至 2027-01-10《圣母领报》特展）",
+          must: true,
+          img: "assets/art/titian_annunciation.jpg",
+          imgContain: true,
+          keepInFast: true,
+          keywords: "提香 圣母领报 特展 安东内洛 梅西纳 男子肖像 男版蒙娜丽莎 委罗内塞 圣安东尼 鱼群 洛托 绅士 骷髅 贝利尼 圣母子 r20",
+          relations: ["👁️梅西纳=男版蒙娜丽莎", "🐟委罗内塞=鱼群听布道神迹", "📅特展至 2027-01-10"],
+          finder: "二楼 Sala XX（20 号厅）四周墙面，看完即顺出口楼梯下楼。",
+          looks: [
+            "【安东内洛·达·梅西纳《男子肖像》(1475)】走近盯紧他微微挑起的一边嘴角与深邃眼神——艺史界称他「男版蒙娜丽莎」！西西里大师梅西纳把北方佛兰德斯精细油画技法带进意大利，画中皮肤毛孔与胡茬如真人呼吸。",
+            "【委罗内塞《圣安东尼向鱼群布道》(c.1580) 神奇典故】异端分子嘲笑并拒绝听帕多瓦圣安东尼讲道，圣人转身走到海边对大海布道，万千海鱼竟然齐刷刷把头探出水面列队静听神迹，羞得岸上异端无地自容！",
+            "【洛伦佐·洛托《绅士肖像》(c.1535) 暗黑细节】黑衣大胡子忧郁绅士一手按胸，另一手压在一堆凋零玫瑰花瓣与一颗「微型白骨骷髅头」上——借花谢骨枯暗叹人生苦短与丧妻之痛！",
+            "【乔瓦尼·贝利尼《圣母子》& 提香特展《圣母领报》】贝利尼正是提香的亲师父、威尼斯色彩学派奠基人；旁边的期间借展《圣母领报》打破常规让大天使加百列撕裂云层金光飞扑，右侧柱后还藏着偷看神迹的金主神父！"
+          ],
+          story: "20 号厅每一面墙都是教科书封面，绝别只拍完《圣爱与俗爱》就急着转身离开——梅西纳的冷笑、洛托手下的微型骷髅头、委罗内塞探头听道的鱼群全是行家必看彩蛋！",
+          links: [
+            { label: "🏛️ 官网最新展览公告", url: "https://galleriaborghese.beniculturali.it/en/mostre/" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "z1",
+      num: "⑤",
+      name: "1F 门廊大厅 & 1号厅（帕奥莉娜厅）",
+      shortName: "1F 大厅与1厅",
       it: "Salone Mariano Rossi & Sala I · 新古典主义绝美卧像",
       floor: "Piano Terra · 地面一层（Sala I）",
       timeFast: "8分钟",
@@ -220,9 +481,9 @@ initVenueGuide({
     },
     {
       id: "z2",
-      num: "②",
+      num: "⑥",
       name: "1F 贝尔尼尼四大雕塑区（2–6号厅）",
-      shortName: "2–6号厅 贝尔尼尼",
+      shortName: "1F 2–6厅",
       it: "Sale II–VI · 20岁天才把石头雕成血肉与风",
       floor: "Piano Terra · 地面一层（Sala II, III, IV, VI）",
       timeFast: "20分钟",
@@ -316,9 +577,9 @@ initVenueGuide({
     },
     {
       id: "z3",
-      num: "③",
+      num: "⑦",
       name: "1F 卡拉瓦乔真迹区（7–8号厅）",
-      shortName: "7–8号厅 卡拉瓦乔",
+      shortName: "1F 7–8厅",
       it: "Sale VII–VIII · 全球最集中的卡拉瓦乔暗黑剧场",
       floor: "Piano Terra · 地面一层（Sala VIII 西莱诺斯厅）",
       timeFast: "10分钟",
@@ -364,115 +625,6 @@ initVenueGuide({
           links: [
             { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8D%A7%E6%9E%9C%E7%AF%AE%E7%9A%84%E7%94%B7%E5%AD%A9" },
             { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/boy-with-a-basket-of-fruit" }
-          ]
-        }
-      ]
-    },
-    {
-      id: "z4",
-      num: "④",
-      name: "2F 拉斐尔与枢机双胸像（9–14号厅）",
-      shortName: "9–14号厅 拉斐尔",
-      it: "Sale IX–XIV · 文艺复兴黄金构图与双胸像大理石传奇",
-      floor: "Primo Piano · 二楼绘画层（从 8 厅旁旋转楼梯上楼）",
-      timeFast: "10分钟",
-      timeFull: "18分钟",
-      keywords: "raphael 拉斐尔 基督下葬 独角兽 枢机胸像 裂缝 r9 r14 sala 9 sala 14",
-      origin: "顺着窄巧螺旋楼梯登上二楼画廊层（Primo Piano），空间氛围顿时从一楼气势逼人的大理石剧场，切换成私密雅致的文艺复兴与巴洛克名画长卷。这一片区藏着博尔盖塞枢机一生最富戏剧张力的两桩艺坛掌故：9 号厅高悬着 1608 年在枢机授意下自佩鲁贾连夜秘密移走、后经舅舅教宗下诏合法化的拉斐尔转型巨作《基督下葬》；行至 14 号兰弗兰科凉廊，两尊并肩而立的枢机胸像则以一道肉眼可见的前额石裂纹，定格了贝尔尼尼闪电重雕替身的传世佳话。",
-      arts: [
-        {
-          title: "《基督下葬》（Deposizione Borghese）",
-          meta: "1507 年 · 拉斐尔（24 岁）· 木板油画",
-          must: true,
-          img: "assets/art/raphael_deposition.jpg",
-          keywords: "raphael deposition 拉斐尔 基督下葬 佩鲁贾 偷画 r9",
-          relations: ["💰原金主：佩鲁贾贵族母亲阿塔兰塔", "🎭秘移入藏：1608 年受博尔盖塞枢机指使自佩鲁贾夜移"],
-          finder: "Primo Piano 二楼绘画层 Sala IX（9号厅）主墙核心位置。",
-          looks: [
-            "把画一分为二看两组情绪：左侧是抬运遗体的力量感，右侧是昏厥的圣母与搀扶人群。",
-            "看基督垂落的右臂：构图直接致敬了前辈米开朗基罗在圣彼得大教堂的《哀悼基督》。",
-            "留意画面左侧红衣青年脚步：拉斐尔在此完成了从「佛罗伦萨静态优雅」到「罗马戏剧张力」的蜕变。"
-          ],
-          story: "1500 年佩鲁贾统治豪门巴廖尼家族爆发血腥内斗，美少年格里福内当街遇刺惨死在母亲阿塔兰塔怀中；悲恸的母亲重金礼聘年仅 24 岁的拉斐尔绘成这幅祭坛巨作，供奉于当地圣方济各修道院家族礼拜堂，拉斐尔也借此画融汇米开朗基罗的动态张力，半年后便获召进军罗马。百年后希皮奥内·博尔盖塞枢机对此画垂涎欲滴，在他的幕后授意与指使下，修道院修士与行动人员里应外合，于 1608 年 3 月 18 至 19 日深夜将沉重画板秘密拆走缒出佩鲁贾城墙，快马加鞭运抵罗马！佩鲁贾市民震怒抗议、屡次上书索还，不料教宗保禄五世竟颁布专诏将外甥对画作的占有彻底「合法化」，仅命阿尔皮诺骑士画了一幅临摹品打发当地。",
-          links: [
-            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9F%BA%E7%9D%A3%E4%B8%8B%E8%91%AC_(%E6%8B%89%E6%96%90%E5%B0%94)" },
-            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/the-deposition" }
-          ]
-        },
-        {
-          title: "贝尔尼尼《希皮奥内·博尔盖塞枢机双胸像》",
-          meta: "1632 年 · 贝尔尼尼 · 两尊一模一样的大理石半身像",
-          must: true,
-          img: "assets/art/scipione_bust.jpg",
-          keepInFast: true,
-          keywords: "bernini scipione borghese 枢机 胸像 裂缝 扣子 r14 sala 14",
-          relations: ["💰金主：晚年博尔盖塞枢机", "🎨作者：贝尔尼尼（传记载 15 夜或 3 天重雕第二尊）"],
-          finder: "Primo Piano 二楼绘画层 Sala XIV（14号厅 · 兰弗兰科凉廊 Lanfranco Loggia）中央基座上并排陈列。",
-          looks: [
-            "凑近第一尊额头：一道贯穿前额的暗灰色天然大理石裂缝清晰可见！",
-            "再看紧挨着的第二尊：贝尔尼尼发现石料暗裂后秘密闪电重雕的完美替身（传记有 15 夜与 3 天两说）。",
-            "盯紧胸前披肩第二颗纽扣：故意雕成「没扣好」的歪斜状态，像枢机刚转头准备开口说话！"
-          ],
-          story: "1632 年，34 岁的贝尔尼尼为年近花甲的大恩人博尔盖塞枢机雕凿肖像：微启的嘴角与发福胸前那颗欲脱未脱的歪斜纽扣，首创了巴洛克「抓拍说话瞬间」的活人胸像神韵。谁料最后打磨时，大理石前额内部竟显露出一道横贯眉骨的天然灰黑裂纹——正是眼前首尊胸像额头上清晰可见的那条真裂缝！贝尔尼尼秘不发声，火速寻来新石料闭门复刻出第二尊无瑕替身（关于赶工时长，传记家巴尔迪努奇记载为熬战「15 个夜晚」，贝尔尼尼之子多梅尼科的传记则渲染为神速「3 天」，具体日数已成著名传记佳话）。揭幕时大师先亮出裂纹版试探，见枢机虽难掩失望仍宽厚安慰，随即潇洒掀开绿布献上完美新像，令枢机大喜过望。",
-          links: [
-            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Bust_of_Cardinal_Scipione_Borghese" },
-            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/portrait-of-cardinal-scipione-borghese" }
-          ]
-        }
-      ]
-    },
-    {
-      id: "z5",
-      num: "⑤",
-      name: "2F 巴洛克与提香特展压轴（15–20号厅）",
-      shortName: "15–20号厅 提香压轴",
-      it: "Sale XV–XX · 威尼斯色彩之王与 20 号厅收官",
-      floor: "Primo Piano · 二楼绘画层（Sala XX 20号厅）",
-      timeFast: "12分钟",
-      timeFull: "18分钟",
-      keywords: "titian 提香 圣爱与俗爱 圣母领报 特展 r20 sala 20 暂未展 避坑",
-      specialBanner: "<strong>✨ 20 号厅限时特展彩蛋：</strong>至 <strong>2027-01-10</strong> 前，Sala XX 展出从<strong>特雷维索主教座堂（Duomo di Treviso）</strong>借展的提香祭坛巨作<strong>《圣母领报》（Annunciazione，约 1520 年）</strong>，与镇馆之宝《圣爱与俗爱》同厅辉映！（展讯核查日：2026-12-23，以现场展签为准）",
-      specialTone: "gold",
-      origin: "穿过二楼西翼 15 至 19 号厅鲁本斯、多梅尼基诺与柯雷乔交相辉映的巴洛克画廊，整趟限时两小时的博尔盖塞之旅将在最后一间 20 号威尼斯画派厅（Sala XX）迎来最绚烂的色彩终章。如果说罗马与佛罗伦萨大师靠严谨素描与解剖塑形统治画坛，威尼斯宗师提香则以层层罩染的饱满油彩与金色光线彻底解放了感官。这里不仅坐镇着曾被欧洲银行巨擘天价求购的《圣爱与俗爱》，更在特展档期内汇聚威尼斯教堂重宝，让你带着满眼流光溢彩从容离场。",
-      arts: [
-        {
-          title: "《圣爱与俗爱》（Amor Sacro e Amor Profano）",
-          meta: "1514 年 · 提香（Tiziano Vecellio）· 布面油画",
-          must: true,
-          img: "assets/art/sacred_profane_love.jpg",
-          keywords: "titian sacred profane love 提香 圣爱与俗爱 维纳斯 结婚礼 r20",
-          relations: ["💰金主：威尼斯名门奥雷利奥（新婚贺礼）", "🎨作者：提香（25 岁成名巅峰）"],
-          finder: "Primo Piano 二楼绘画层最后一间 Sala XX（20号厅）正墙中央。",
-          looks: [
-            "反转常识：别被名字骗了！穿华丽婚纱的是「俗爱（人间婚姻）」，全裸托圣火的才是纯洁无瑕的「圣爱」。",
-            "看中间的小丘比特：正把小手伸进古罗马石棺水池里搅水，把两种爱意调和在一起。",
-            "细看左右背景风景暗喻：左侧上坡城堡配兔子（多子多福），右侧平缓牧场与教堂（宁静永恒）。"
-          ],
-          story: "1514 年，威尼斯共和国十人委员会秘书长尼科洛·奥雷利奥迎娶帕多瓦名门年轻寡妇劳拉·巴加罗托——极具宿命感的是，新娘生父五年前刚因叛国罪被威尼斯执政团处决，这桩政治联姻承载着化解世仇的微妙深意。二十五岁左右的提香受聘绘成这幅横幅婚庆杰作：左侧白缎华服、头戴爱神桃金娘花冠的新娘手按珠宝盆，象征开枝散叶的人间婚姻之爱（俗爱）；右侧不着寸缕、高举长明火炬的女神则化身新柏拉图主义哲学中纯粹永恒的天界真美（圣爱）。1899 年博尔盖塞家族濒临破产时，罗斯柴尔德银行家族曾豪掷 400 万里拉欲单买此画——出价竟超过整座别墅及全部馆藏的评估总值！幸亏意大利政府严禁国宝出境并于 1902 年整体买断全馆，才保住这件无价之宝。",
-          links: [
-            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%9C%A3%E7%88%B1%E4%B8%8E%E4%BF%97%E7%88%B1" },
-            { label: "🏛️ 官网馆藏", url: "https://collezionegalleriaborghese.it/en/opere/sacred-and-profane-love" }
-          ]
-        },
-        {
-          title: "提香特展：《圣母领报》及可能外借/调整作品提示",
-          meta: "展讯动态核查（核查日：2026-12-23）",
-          must: true,
-          img: "assets/art/titian_annunciation.jpg",
-          imgContain: true,
-          keepInFast: true,
-          alert: "⚠️ 找画避坑提醒：馆藏部分作品因特展轮换、修复或外借可能暂离原厅（如贝尔尼尼《真理》、拉斐尔《抱独角兽的女子》、卡拉瓦乔《圣母圣子与圣安妮》或《圣杰罗姆》偶发外借/调整），现场若空位不必反复绕厅寻找！",
-          keywords: "提香 圣母领报 特展 2027 避坑 暂未展 借展 真理 独角兽",
-          relations: ["📅特展展期：至 2027-01-10（Sala XX）", "🔍建议：入场前可快速看大堂借展公告板"],
-          finder: "Sala XX（20号厅）提香专区内，出 20 厅即顺楼梯下回地下室取包离场。",
-          looks: [
-            "特展看点：细看提香《圣母领报》中大天使降临时破云而出的金光笔触，感受晚年威尼斯画派的奔放油彩。",
-            "时间管理：距 2 小时清场铃声前 10 分钟从 20 厅下楼，留足时间逛地下室商店与取寄存包。",
-            "避坑心态：博尔盖塞常年与全球大馆互借名作，若遇某幅画标注 On Loan 实属常态，把时间留给眼前真迹。"
-          ],
-          story: "这幅难得离开原址、自威尼斯近郊特雷维索主教座堂借展而来的祭坛画《圣母领报》（约 1520 年），展现了盛年提香颠覆传统的戏剧导演功力：他大胆打破了文艺复兴「天使居左、圣母居右」的平铺构图，让圣母玛利亚跪立于前景黑白透视方砖最前端骤然侧身，大天使加百列则背沐撕裂阴云的炽烈圣光自景深处飞扑而至；若凑近右侧暗部廊柱，还能逮住出资赞助人马尔基奥尼神父偷偷探头见证神迹的写实肖像！作为全球馆藏密度最高的小型殿堂，博尔盖塞常与欧美顶级大馆互借国宝级名作或轮换养护，现场偶遇某件常设画作标注外借不必焦虑折返，细品当季同堂特展正是行家之乐。",
-          links: [
-            { label: "🏛️ 官网最新展览公告", url: "https://galleriaborghese.beniculturali.it/en/mostre/" }
           ]
         }
       ]

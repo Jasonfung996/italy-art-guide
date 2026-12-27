@@ -1,6 +1,6 @@
-/* Scoped Service Worker v16 — GPT-Audited Canonical Caching + Full Day 3-10 Map */
+/* Scoped Service Worker v17 — Borghese 2F Full 12 Rooms Stories & Myths Wave 1 */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v16`;
+const CACHE_NAME = `${SCOPE_PREFIX}v17`;
 
 const REQUIRED_SHELL = [
   "./",
