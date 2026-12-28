@@ -26,7 +26,7 @@
     </div>
     <div class="mode-bar">
       <button class="seg-btn" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（150分钟）</button>
-      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（34图全解）</button>
+      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（48图全解）</button>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
   </div>
@@ -35,13 +35,13 @@
 <main class="wrap">
   <section class="card hero">
     <h1>圣彼得大教堂 · 梵蒂冈博物馆 · 西斯廷礼拜堂</h1>
-    <p class="hero-sub">Basilica di San Pietro · Musei Vaticani · Cappella Sistina · 34 张一画一图全展厅故事与典故</p>
+    <p class="hero-sub">Basilica di San Pietro · Musei Vaticani · Cappella Sistina · 48 张一画一图全展厅故事与典故（v21 终极全集）</p>
     <div class="rule-banner">
       <strong>🚫 两处独立入口 + 着装/禁拍铁律：</strong>① <strong>圣彼得大教堂</strong>免费入内，与<strong>梵蒂冈博物馆</strong>入口隔着城墙相距步行约 15 分钟，请务必分开规划；② 全域<strong>严禁露肩与膝上短裤/短裙</strong>；③ <strong>西斯廷礼拜堂内绝对禁止拍照、录像及亮屏看手机！</strong>
     </div>
     <div class="grid-2">
       <div class="stat-box"><b>🪪 实名核验</b>梵蒂冈博物馆门票严格实名，须带护照原件；按票面通道提前 20 分钟到北墙入口</div>
-      <div class="stat-box"><b>🖼️ 34 张一画一图</b>涵盖大教堂 7 宝 + 雕塑馆 8 宝 + 三大长廊 + 拉斐尔全部 4 室 + 西斯廷 5 大看点 + 绘画馆彩蛋</div>
+      <div class="stat-box"><b>🖼️ 48 张一画一图</b>涵盖大教堂 7 宝 + 绘画馆 3 宝 + 埃及/新翼/雕塑/战车 16 宝 + 三大长廊 + 拉斐尔全 4 室 9 壁画 + 博尔吉亚&amp;梵高 + 西斯廷 6 大看点</div>
       <div class="stat-box"><b>🚪 严守指示牌</b>出地图长廊盯紧「Stanze di Raffaello」，别误走直达西斯廷的快捷通道错过《雅典学院》！</div>
       <div class="stat-box"><b>📱 西斯廷预习法</b>切记在展区⑥门外走廊先看完 5 张真迹图，记准全部彩蛋再锁屏进门！</div>
     </div>
@@ -394,17 +394,72 @@ initVenueGuide({
     {
       id: "z2",
       num: "②",
-      name: "1F 松果庭院 & 庇护-克莱门特雕塑馆（8 大传世古雕）",
-      shortName: "② 庭院与雕塑馆",
-      it: "Cortile della Pigna · Cortile Ottagono · Muse · Rotonda · Croce Greca",
-      floor: "Piano Terra · 梵蒂冈博物馆地面层单向主线（全 8 宝逐件带图！）",
-      timeFast: "30分钟",
-      timeFull: "45分钟",
-      keywords: "pigna 松果 破碎地球 球中之球 laocoon 拉奥孔 apollo 阿波罗 canova 珀尔修斯 美杜莎 torso 残躯 尼禄 浴缸 镀金 赫拉克勒斯 斑岩 石棺 君士坦丁",
-      origin: "穿过松果庭院踏入庇护-克莱门特馆，你就走上了 1506 年点燃罗马盛期文艺复兴的「大师练功走廊」：从八角庭院《拉奥孔》《美景宫阿波罗》《卡诺瓦珀尔修斯》，经缪斯厅让米开朗基罗跪服的《残躯》，一路杀进小万神殿圆形厅（尼禄 13 米紫红浴缸 + 雷击埋藏千年的镀金大力神）与希腊十字厅的君士坦丁皇室紫斑岩巨棺！",
+      name: "1F 埃及馆 · 新翼厅 · 雕塑馆 · 双马战车厅（16 大传世真迹！）",
+      shortName: "② 埃及/雕塑/战车",
+      it: "Egizio · Braccio Nuovo · Pigna · Ottagono · Animali · Muse · Rotonda · Biga",
+      floor: "Piano Terra → 2F 入口 · 梵蒂冈博物馆前半程全部 16 宝逐件带图！",
+      timeFast: "35分钟",
+      timeFull: "55分钟",
+      keywords: "egizio 埃及馆 木乃伊 安提诺乌斯 奥西里斯 奥古斯都 尼罗河 16个娃娃 pigna 松果 破碎地球 laocoon 拉奥孔 apollo 阿波罗 珀尔修斯 阿里阿德涅 捕蜥蜴 动物厅 残躯 尼禄 浴缸 赫拉克勒斯 斑岩石棺 双马战车 掷铁饼者",
+      origin: "穿过检票扶梯进入一楼雕塑世界，这一长段汇聚了梵蒂冈博物馆最震撼的 16 件古代文明国宝：从古埃及木乃伊馆、新翼厅罗马开国大帝《第一门奥古斯都》与爬满 16 个胖娃娃的《尼罗河河神》，到松果金球、八角庭院三宝、雕像长廊《沉睡阿里阿德涅》、彩石动物厅、缪斯厅《残躯》、圆形厅尼禄紫红浴缸与雷劈镀金大力神、希腊十字厅皇室巨棺，最后登楼梯即见《双马战车》与《掷铁饼者》！",
       arts: [
         {
-          title: "1/8 · 松果庭院：4 米古罗马青铜松果 & 波莫多罗《球中之球（破碎地球）》",
+          title: "1/16 · 古埃及馆：真木乃伊、拉美西斯之母 &《安提诺乌斯化身奥西里斯》",
+          meta: "公元前 2000 年–公元 2 世纪 · 古埃及石棺木乃伊与哈德良时期雕像 · Museo Gregoriano Egizio",
+          must: true,
+          img: "assets/art/vt_antinous_osiris.jpg",
+          keepInFast: true,
+          keywords: "egizio 埃及馆 木乃伊 哈德良 安提诺乌斯 奥西里斯 图娅 拉美西斯",
+          relations: ["⚰️馆内展有真实古埃及木乃伊与彩绘人形木棺", "💔哈德良皇帝最爱美少年溺亡尼罗河后被封神！"],
+          finder: "检票进馆一楼最先经过的古埃及主题大厅（蓝黑石墙与棕榈柱极好认！）。",
+          looks: [
+            "【必看三大奇宝】① 玻璃柜内保存完好的**古埃及真实木乃伊与彩绘内棺**（看棺盖上用象形文字写的《亡灵书》护身咒语）；② 巨大黑花岗岩《拉美西斯二世之母图娅王后雕像》；③ 戴法老头巾的白色大理石俊美男神**《安提诺乌斯化身奥西里斯》**！",
+            "【背后惊世帝王绝恋】罗马皇帝哈德良极度宠爱希腊美少年安提诺乌斯，公元 130 年少年在尼罗河离奇溺水身亡，悲痛欲绝的皇帝直接宣布他成神，按埃及冥神奥西里斯形象立像供奉在自己的蒂沃利行宫，还以他名字在埃及建了一座城！"
+          ],
+          story: "罗马帝国吞并埃及后疯狂迷恋法老神庙美学，直接把大量真埃及方尖碑、狮身人面像与石棺船运回罗马装点皇宫，后来全成了梵蒂冈珍宝。",
+          links: [
+            { label: "🏛️ 官网埃及馆", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-gregoriano-egizio.html" }
+          ]
+        },
+        {
+          title: "2/16 · 新翼雕塑厅①：《第一门奥古斯都》（罗马开国大帝颜值与胸甲密码！）",
+          meta: "公元 1 世纪初 · 白色大理石（原全身彩绘！）· Braccio Nuovo",
+          must: true,
+          img: "assets/art/vt_augustus_prima_porta.jpg",
+          imgContain: true,
+          keepInFast: true,
+          keywords: "augustus prima porta 第一门奥古斯都 屋大维 丘比特 海豚 胸甲 新翼厅",
+          relations: ["👑罗马帝国开国皇帝奥古斯都（屋大维）最经典全身像", "👶脚边小丘比特骑海豚=炫耀自己是爱神维纳斯后裔！"],
+          finder: "位于松果庭院南侧「新翼大厅（Braccio Nuovo，与基亚拉蒙蒂长廊相连）」主位，右手高举号令天下的大帝！",
+          looks: [
+            "【盯紧三大政治宣传暗号】① **胸甲浮雕**：正中刻帕提亚敌国恭敬归还抢走的罗马鹰旗，上下环绕太阳神、大地女神——炫耀他不战屈人之兵缔造「罗马和平」；② **光脚站立**：古罗马只有神明光脚，暗喻大帝已是半神；③ **右腿边骑海豚的小胖孩是爱神丘比特**——奥古斯都借凯撒家族血统大肆宣传自己是「维纳斯的直系后代」！",
+            "【颠覆认知真相】今天你看到的纯白大理石，2000 年前其实涂满了大红披风、金蓝彩绘胸甲，考古学家在石缝里检测出了当年绚丽颜料微粒！"
+          ],
+          story: "1863 年在罗马北郊奥古斯都妻子利维娅别墅（第一门 Prima Porta）出土，成为两千年西方帝王雕像的终极模板。",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/braccio-nuovo/augusto-di-prima-porta.html" }
+          ]
+        },
+        {
+          title: "3/16 · 新翼雕塑厅②：《尼罗河河神与 16 个胖娃娃》（16 个娃藏着丰收密码！）",
+          meta: "公元 1 世纪古罗马大理石巨雕 · Braccio Nuovo",
+          must: true,
+          img: "assets/art/vt_nile_god.jpg",
+          keepInFast: true,
+          keywords: "nile 尼罗河 河神 16个娃娃 鳄鱼 狮身人面像 丰饶角 新翼厅",
+          relations: ["👶全身爬满 16 个玩耍小胖孩=每年泛滥 16 腕尺丰收黄金水位！", "🐊脚下卧狮身人面像、鳄鱼与河马"],
+          finder: "就在新翼大厅（《第一门奥古斯都》同厅！）最醒目的半圆神龛中央。",
+          looks: [
+            "【数一数他身上爬着几个娃娃？正好 16 个！】留大胡子、斜倚着狮身人面像、怀抱满载谷物「丰饶之角」的慈祥老者是**尼罗河河神**！古埃及人测出尼罗河每年洪水上涨正好 **16 腕尺（约 8.4 米）**时肥沃淤泥最完美、全国大丰收——所以雕塑家雕了 **16 个顽皮小胖娃娃**从他脚踝一路爬上肩膀头顶，连最顶端那个小娃都从丰饶角里探出头庆祝！",
+            "【底座神细节】石座四周刻满尼罗河芦苇丛里矮人与鳄鱼、河马大战的生动浮雕！"
+          ],
+          story: "1513 年在罗马伊西斯神庙遗址出土，和另一尊《台伯河神》（现藏卢浮宫）原本是一对双璧，是文艺复兴后罗马最受欢迎的古董巨雕之一。",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/braccio-nuovo/nilo.html" }
+          ]
+        },
+        {
+          title: "4/16 · 松果庭院：4 米古罗马青铜松果 & 波莫多罗《球中之球（破碎地球）》",
           meta: "公元 1–2 世纪古罗马巨松果 & 1990 年波莫多罗青铜金球 · Cortile della Pigna",
           must: true,
           img: "assets/art/vt_pigna_sphere.jpg",
@@ -422,7 +477,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "2/8 · 八角庭院①：《拉奥孔与儿子们》（梵蒂冈博物馆诞生日！）",
+          title: "5/16 · 八角庭院①：《拉奥孔与儿子们》（梵蒂冈博物馆诞生日！）",
           meta: "约公元前 1 世纪 · 古希腊罗德岛三雕塑家 · 白色大理石 · Cortile Ottagono",
           must: true,
           img: "assets/art/laocoon.jpg",
@@ -440,7 +495,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "3/8 · 八角庭院②：《美景宫的阿波罗》（西方古典男神颜值绝对标准！）",
+          title: "6/16 · 八角庭院②：《美景宫的阿波罗》（西方古典男神颜值绝对标准！）",
           meta: "公元 2 世纪古罗马大理石摹本（原作公元前 4 世纪莱奥卡雷斯）· Cortile Ottagono",
           must: true,
           img: "assets/art/vt_apollo_belvedere.jpg",
@@ -459,7 +514,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "4/8 · 八角庭院③：卡诺瓦《手提美杜莎头颅的珀尔修斯》（拿破仑抢走阿波罗后的顶班神作！）",
+          title: "7/16 · 八角庭院③：卡诺瓦《手提美杜莎头颅的珀尔修斯》（拿破仑抢走阿波罗后的顶班神作！）",
           meta: "1800–1801 年 · 安东尼奥·卡诺瓦 · 白色大理石 · Cortile Ottagono",
           must: true,
           img: "assets/art/vt_canova_perseus.jpg",
@@ -478,7 +533,61 @@ initVenueGuide({
           ]
         },
         {
-          title: "5/8 · 缪斯厅：《美景宫的残躯》（米开朗基罗自称「我是它的学生」！）",
+          title: "8/16 · 动物厅（Sala degli Animali）：满屋彩色大理石「石头动物园」",
+          meta: "公元 1–3 世纪古罗马动物彩石雕 + 18 世纪修复 · Sala degli Animali",
+          must: true,
+          img: "assets/art/vt_room_animals.jpg",
+          keepInFast: true,
+          keywords: "sala degli animali 动物厅 石头动物园 墨勒阿格罗斯 野猪 狮子 猎犬",
+          relations: ["🦁教宗庇护六世打造的 18 世纪「大理石动物园」", "🐗必找《持猎犬的墨勒阿格罗斯》与彩石猛兽群雕"],
+          finder: "离开八角庭院正前方必穿的宽敞大厅，满眼狮子、雄鹿、野猪、猎犬与河马石雕！",
+          looks: [
+            "【为什么满屋都是彩色石头动物？】18 世纪教宗庇护六世把古罗马各地出土的彩石动物残片汇集一堂，用深绿斑岩、雪花石膏、黑灰大理石拼成一座永恒不会枯萎的「石头动物园」！",
+            "【必认人物典故】找厅内经典美男猎手《墨勒阿格罗斯与猎犬和野猪头》：他斩杀肆虐卡吕冬的巨型神猪，把猪皮送给心爱的女猎手阿塔兰塔，竟惹怒舅舅爆发家族血案，最终被亲妈烧掉「生命木柴」悲剧丧命！"
+          ],
+          story: "动物厅一侧直接连着雕像长廊（《沉睡的阿里阿德涅》），另一侧直通缪斯厅（《美景宫残躯》）。",
+          links: [
+            { label: "🏛️ 官网动物厅", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/sala-degli-animali.html" }
+          ]
+        },
+        {
+          title: "9/16 · 雕像长廊①：《沉睡的阿里阿德涅》（帮渣男走出迷宫反被抛弃的公主！）",
+          meta: "公元 2 世纪古罗马大理石摹本（原作公元前 2 世纪希腊化时期）· Galleria delle Statue",
+          must: true,
+          img: "assets/art/vt_sleeping_ariadne.jpg",
+          keepInFast: true,
+          keywords: "sleeping ariadne 沉睡的阿里阿德涅 忒修斯 迷宫 米诺陶洛斯 酒神 雕像长廊",
+          relations: ["🧶拿线团帮英雄忒修斯杀牛头怪出迷宫，却被渣男丢在荒岛！", "🍇命运反转：被路过的酒神狄俄尼索斯一见倾心迎娶为后"],
+          finder: "动物厅旁「雕像长廊（Galleria delle Statue）」尽头醒目深红墙前，侧卧举臂的绝美大雕像！",
+          looks: [
+            "【雕塑演什么渣男+反转爽剧】克里特公主**阿里阿德涅**爱上雅典英雄忒修斯，冒死偷来**一团红毛线**帮他杀掉迷宫牛头怪米诺陶洛斯并成功逃出迷宫！谁料两人逃到纳克索斯岛过夜，渣男忒修斯竟趁她熟睡偷偷开船跑了！画的就是她不安扭身沉睡的一瞬——但结局超爽：天亮后路过的**酒神狄俄尼索斯**被她美貌惊呆，立刻迎娶她为天界酒神王后，把她的婚冠抛上夜空化作北冕座！",
+            "【搞笑历史乌龙】因她左臂缠着一条蛇形金臂环，从 1512 年买回来的三百年间，连教宗和米开朗基罗都误以为她是「被毒蛇咬死的埃及艳后克利奥帕特拉」！"
+          ],
+          story: "流云瀑布般起伏的湿衣褶皱，是古希腊化时期最顶尖的大理石刻衣神技。",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/galleria-delle-statue-e-sala-dei-busti/arianna-addormentata.html" }
+          ]
+        },
+        {
+          title: "10/16 · 雕像长廊②：《捕蜥蜴的阿波罗》（少年太阳神的顽皮瞬间）",
+          meta: "古罗马大理石摹本（原作公元前 4 世纪普拉克西特列斯）· Galleria delle Statue",
+          must: true,
+          img: "assets/art/vt_apollo_sauroctonus.jpg",
+          imgContain: true,
+          keepInFast: true,
+          keywords: "apollo sauroctonus 捕蜥蜴的阿波罗 普拉克西特列斯 雕像长廊",
+          relations: ["🦎青涩少年太阳神倚树干、右手持箭戏弄爬树小蜥蜴", "💫古希腊大师普拉克西特列斯首创柔和 S 形曲线"],
+          finder: "雕像长廊中段（《沉睡阿里阿德涅》同廊），仔细看树干上正往上爬的小蜥蜴！",
+          looks: [
+            "【颠覆威严神明形象】没有弓箭杀戮，只有 16 岁柔美青涩的阿波罗斜靠树干、像调皮少年一样拿着细箭准备戳树皮上的小蜥蜴！学界认为这既象征他当年射杀巨蟒皮同的童年趣版，也暗示蜥蜴在古希腊象征预言与太阳光。"
+          ],
+          story: "普拉克西特列斯彻底打破古希腊严肃肌肉硬汉风，把神明拉回鲜活温柔的少年人间。",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Apollo_Sauroctonus" }
+          ]
+        },
+        {
+          title: "11/16 · 缪斯厅：《美景宫的残躯》（米开朗基罗自称「我是它的学生」！）",
           meta: "公元前 1 世纪 · 雅典阿波罗尼奥斯署名 · 白色大理石 · Sala delle Muse",
           must: true,
           img: "assets/art/belvedere_torso.jpg",
@@ -496,7 +605,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "6/8 · 圆形厅（小万神殿）：暴君尼禄 13 米紫红斑岩巨浴缸",
+          title: "12/16 · 圆形厅（小万神殿）：暴君尼禄 13 米紫红斑岩巨浴缸",
           meta: "公元 1 世纪 · 整块埃及帝国紫红斑岩 · 周长逾 13 米 · Sala Rotonda",
           must: true,
           img: "assets/art/vt_nero_basin.jpg",
@@ -514,7 +623,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "7/8 · 圆形厅墙龛：《被雷劈后埋葬 1800 年的镀金青铜赫拉克勒斯》",
+          title: "13/16 · 圆形厅墙龛：《被雷劈后埋葬 1800 年的镀金青铜赫拉克勒斯》",
           meta: "公元 2 世纪 · 古罗马镀金青铜巨像（高近 4 米）· Sala Rotonda",
           must: true,
           img: "assets/art/vt_gilded_hercules.jpg",
@@ -533,7 +642,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "8/8 · 希腊十字厅：君士坦丁大帝之母圣海伦娜 & 女儿康斯坦丁娜的紫红斑岩帝棺",
+          title: "14/16 · 希腊十字厅：君士坦丁大帝之母圣海伦娜 & 女儿康斯坦丁娜的紫红斑岩帝棺",
           meta: "公元 320–340 年 · 整块埃及紫红斑岩巨型石棺 · Sala a Croce Greca",
           must: true,
           img: "assets/art/vt_porphyry_sarcophagus.jpg",
@@ -548,6 +657,41 @@ initVenueGuide({
           story: "看完希腊十字厅即顺着宏伟西蒙内蒂阶梯登上二楼（Primo Piano），一头扎进 300 米长的三大黄金长廊！",
           links: [
             { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/sala-a-croce-greca.html" }
+          ]
+        },
+        {
+          title: "15/16 · 双马战车厅①：《古罗马大理石双马战车》（当了 250 年教宗宝座！）",
+          meta: "公元 1 世纪战车厢 + 1788 年拼复双骏马 · Sala della Biga",
+          must: true,
+          img: "assets/art/vt_biga_chariot.jpg",
+          keepInFast: true,
+          keywords: "sala della biga 双马战车厅 战车 圣马可 教宗宝座",
+          relations: ["🐎公元 1 世纪祭祀太阳神的大理石双马战车", "💺中世纪起竟在罗马圣马可教堂被当主教宝座坐了 250 年！"],
+          finder: "出希腊十字厅登西蒙内蒂宏伟阶梯刚上二楼右手边圆形大厅正中央！",
+          looks: [
+            "【超离奇的「宝座变战车」身世】眼前这辆腾空跃起的华丽大理石双马战车，中世纪时只剩下刻满麦穗、罂粟（象征农业女神刻瑞斯）的孤零零车厢，竟从 1516 年起一直在罗马圣马可教堂被当成**红衣主教大理石宝座**坐了整整两百五十多年！直到 1788 年教宗庇护六世把它迎进梵蒂冈，请雕塑家配回古罗马残马与双轮，才恢复它驰骋苍穹的霸气原貌！"
+          ],
+          story: "别急着上二楼就直冲烛台长廊，右手边转进去 30 秒就能看见这辆超级帅气的大理石双马战车和《掷铁饼者》！",
+          links: [
+            { label: "🏛️ 官网战车厅", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/sala-della-biga.html" }
+          ]
+        },
+        {
+          title: "16/16 · 双马战车厅②：《掷铁饼者》（中小学教科书封面真迹复刻！）",
+          meta: "公元 2 世纪古罗马大理石摹本（原作公元前 5 世纪古希腊米隆青铜像）· Sala della Biga",
+          must: true,
+          img: "assets/art/vt_discobolus.jpg",
+          imgContain: true,
+          keepInFast: true,
+          keywords: "discobolus 掷铁饼者 米隆 双马战车厅 奥运",
+          relations: ["🏅古希腊雕塑宗师米隆最负盛名体育巨作", "🌀定格蓄力扭身零点一秒的极致动能平衡"],
+          finder: "就在双马战车厅（战车侧面墙龛），一眼认出全身蓄力弯弓挥饼的经典身影！",
+          looks: [
+            "【教科书真迹看细节】原作是公元前 450 年古希腊米隆的青铜像（早已失传），靠古罗马贵族狂热定制大理石摹本才流传后世！盯紧他如拉满弹簧的折线身躯与紧绷小腿——米隆捕捉的不是起手也不是出手，而是身体回摆到极限、即将猛甩铁饼的静止零点一秒！（注：梵蒂冈这尊的头部在 18 世纪修复时被安成了朝前看，原作其实应扭头回望手中铁饼！）"
+          ],
+          story: "出双马战车厅立刻左转，一头扎进全长 300 米的三大黄金长廊！",
+          links: [
+            { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8E%B7%E9%93%81%E9%A5%BC%E8%80%85" }
           ]
         }
       ]
@@ -583,7 +727,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "2/3 · 挂毯长廊（Galleria degli Arazzi）：《基督复活》裸眼 3D 追踪眼神迹！",
+          title: "2/4 · 挂毯长廊①：《基督复活》裸眼 3D 追踪眼神迹！",
           meta: "1525–1531 年 · 拉斐尔门徒画稿 · 布鲁塞尔彼得·范·艾尔斯特工坊织造",
           must: true,
           img: "assets/art/vt_tapestry_resurrection.jpg",
@@ -601,7 +745,25 @@ initVenueGuide({
           ]
         },
         {
-          title: "3/3 · 120 米金色《地图长廊》（Galleria delle Carte Geografiche）",
+          title: "3/4 · 挂毯长廊②：《屠杀无辜婴儿》（希律王血洗伯利恒惨烈挂毯）",
+          meta: "1524–1531 年 · 拉斐尔门徒画稿 · 布鲁塞尔手工金银丝织造 · Galleria degli Arazzi",
+          must: true,
+          img: "assets/art/vt_tapestry_innocents.jpg",
+          keepInFast: true,
+          keywords: "strage innocenti massacre innocents 屠杀无辜婴儿 希律王 挂毯长廊",
+          relations: ["⚔️希律王害怕预言中的「犹太新王」诞生下令血洗男婴", "🧵用百万根彩色丝线织出油画级肌肉爆发与绝望哭喊"],
+          finder: "就在挂毯长廊中段（《基督复活》同侧墙面），一幅充满刀光与抱婴奔逃母亲的巨幅挂毯！",
+          looks: [
+            "【挂毯演什么《马太福音》悲剧】东方三博士追随伯利恒之星来朝拜刚出生的「犹太人之王」耶稣；心胸狭隘的犹太国王**希律王**听闻后惊恐王位不保，竟下令把伯利恒城里**两岁以下全部男婴屠杀殆尽**！幸亏天使在梦中提前通知约瑟连夜带着圣母与圣婴逃往埃及躲过一劫！",
+            "【拉斐尔派戏剧张力】走近看丝线织出的母亲拼死拽住士兵佩剑、抱着婴儿奔逃的肌理，连背景都暗藏古罗马圆形废墟！"
+          ],
+          story: "挂毯长廊共有十余幅演绎耶稣一生的巨幅「新学派」布鲁塞尔挂毯，走过尽头即豁然踏入金光炸裂的 120 米地图长廊！",
+          links: [
+            { label: "🏛️ 官网挂毯长廊", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/galleria-degli-arazzi.html" }
+          ]
+        },
+        {
+          title: "4/4 · 120 米金色《地图长廊》（Galleria delle Carte Geografiche）",
           meta: "1580–1585 年 · 地理学家丹蒂主持绘制 · 全长 120 米 · 40 幅意大利全图",
           must: true,
           img: "assets/art/gallery_maps.jpg",
@@ -688,6 +850,42 @@ initVenueGuide({
           ]
         },
         {
+          title: "第 2 间 · 埃利奥多罗室③：《博尔塞纳滴血弥撒》（圣饼渗血神迹 + 瑞士近卫队！）",
+          meta: "1512 年 · 拉斐尔 · 湿壁画 · Stanza di Eliodoro",
+          must: true,
+          img: "assets/art/vt_mass_bolsena.jpg",
+          keepInFast: true,
+          keywords: "mass bolsena 博尔塞纳弥撒 圣饼滴血 儒略二世 瑞士近卫队 埃利奥多罗室",
+          relations: ["🩸1263 年怀疑圣餐的神父掰开圣饼竟奇迹涌出鲜血！", "💂右下角蹲着穿标志彩条制服的「教宗瑞士近卫队」！"],
+          finder: "就在第 2 间埃利奥多罗室另一侧窗墙正上方，高台祭坛上神父与红衣教宗隔桌相望！",
+          looks: [
+            "【画演什么震撼神迹】1263 年一名波希米亚神父在博尔塞纳做弥撒时，心里偷偷怀疑「面包和酒真的能变成耶稣圣体圣血吗？」——话音刚落，他手里的圣餐饼竟奇迹般渗出滚烫鲜血滴满洁白祭布（引发整个天主教设立「圣体圣血节」）！",
+            "【两大必找历史彩蛋】① 祭坛右侧虔诚下跪的大胡子老教宗又是穿越时空抢镜的**金主儒略二世**；② 快看画面**右下方台阶**：跪坐着一排穿华丽撞色灯笼袖制服的**教宗瑞士近卫队**——正是 1506 年儒略二世亲手创立、今天还在梵蒂冈站岗的全球最小军队！"
+          ],
+          story: "拉斐尔再次把一面不对称的偏心窗巧妙隐藏进高低台阶里，且色彩丰润炽烈，显出他向威尼斯画派偷师的惊人进步！",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-di-eliodoro/messa-di-bolsena.html" }
+          ]
+        },
+        {
+          title: "第 2 间 · 埃利奥多罗室④：《大教宗利奥一世劝退上帝之鞭阿提拉》",
+          meta: "1513–1514 年 · 拉斐尔 · 湿壁画 · Stanza di Eliodoro",
+          must: true,
+          img: "assets/art/vt_leo_attila.jpg",
+          keepInFast: true,
+          keywords: "leo attila 利奥一世 阿提拉 匈奴王 上帝之鞭 圣彼得 圣保罗 埃利奥多罗室",
+          relations: ["🐎右侧黑马惊慌勒缰的是横扫欧洲的「上帝之鞭」匈奴王阿提拉", "⚔️天降持剑圣彼得与圣保罗吓退铁骑救下罗马城！"],
+          finder: "第 2 间埃利奥多罗室正对《逐出埃利奥多罗》的整堵大墙，满屏战马奔腾与云端持剑圣徒！",
+          looks: [
+            "【画演什么东西方史诗对决】公元 452 年，令人闻风丧胆的匈奴王**阿提拉（上帝之鞭）**率铁骑兵临罗马城下，大教宗利奥一世手无寸铁骑白骡出城和平谈判——传说匈奴王抬头惊见半空降下**手持宝剑的圣彼得与圣保罗**怒目威慑，阿提拉瞬间吓得勒住黑马掉头撤兵，罗马免遭屠城！",
+            "【教宗换脸神八卦】画到一半金主儒略二世突然驾崩、美第奇家族的新教宗**利奥十世**登基，拉斐尔灵机一动，赶紧把左侧白骡上的古代教宗的脸改画成了**新老板利奥十世**本人（更搞笑的是画最左边还保留了他登基前当红衣主教的自己，新老板一个人客串了俩角色！）"
+          ],
+          story: "第 2 间四堵墙全看完后，一步迈入全馆巅峰第 3 间「签字厅」！",
+          links: [
+            { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-di-eliodoro/incontro-di-leone-magno-con-attila.html" }
+          ]
+        },
+        {
           title: "第 3 间 · 签字厅①（巅峰 C 位）：拉斐尔《雅典学院》（哲学之墙 · 认人全攻略）",
           meta: "1509–1511 年 · 拉斐尔（26 岁）· 湿壁画 · Stanza della Segnatura",
           must: true,
@@ -754,9 +952,45 @@ initVenueGuide({
             "【画演什么历史神迹】公元 847 年梵蒂冈外侧的博尔戈老城区爆发吞天大火，绝望百姓涌向教堂广场呼救；看背景正中远处高台——**教宗利奥四世**现身阳台对着烈火画了个十字圣号，熊熊大火竟奇迹般瞬间熄灭！",
             "【两大行家彩蛋】① **背景远处的教堂正立面**画的正是拆毁前的千年「老圣彼得大教堂」珍贵真容！② 看**画面最左侧前景**：全身肌肉暴起的壮汉扛起老父、领着幼童和老母从烈火废墟奔逃——拉斐尔直接借用了特洛伊王子《埃涅阿斯背父逃难》（你昨天博尔盖塞 6 厅与 14 厅刚看过！）的英雄典故，展示罗马新教廷不灭血脉！"
           ],
-          story: "走出这第 4 间房，再穿过现代宗教艺术走廊下楼梯，前方就是整趟意大利之行的终极核爆现场——**西斯廷礼拜堂**！请立刻点下一区先在门外看完图再锁屏！",
+          story: "走出这第 4 间房，再穿过博尔吉亚寓所与现代宗教艺术走廊下楼梯，前方就是西斯廷礼拜堂！",
           links: [
             { label: "🏛️ 官网馆藏", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-dell-incendio-di-borgo/incendio-di-borgo.html" }
+          ]
+        },
+        {
+          title: "拉斐尔 → 西斯廷必经① · 博尔吉亚寓所：《毒药教宗亚历山大六世的秘密黄金宫》",
+          meta: "1492–1494 年 · 平图里乔（Pinturicchio）· 湿壁画 · Appartamento Borgia",
+          must: true,
+          img: "assets/art/vt_borgia_pinturicchio.jpg",
+          keepInFast: true,
+          keywords: "borgia 博尔吉亚寓所 亚历山大六世 卢克雷齐娅 切萨雷 平图里乔 毒药教宗",
+          relations: ["☠️欧洲史上最臭名昭著的「毒药教宗」博尔吉亚家族旧居", "🎭传言壁画里的美少女《圣凯瑟琳》原型是教宗私生女卢克雷齐娅！"],
+          finder: "走出拉斐尔第 4 室下楼梯通往西斯廷的**必经彩绘拱顶套房**，满屋耀眼金箔红蓝壁画极华丽！",
+          looks: [
+            "【为什么楼上儒略二世宁死不住这层绝美豪宅？】这里正是文艺复兴最具争议的**博尔吉亚教宗亚历山大六世**（马基雅维利《君主论》原型切萨雷·博尔吉亚与绝世美人卢克雷齐娅的亲爹！）的起居宫殿！继任教宗儒略二世恨透了这位政敌，发誓「看他一眼画像就恶心」，赌气搬去楼上才请拉斐尔画出了《雅典学院》！",
+            "【圣徒厅必找八卦】壁画《圣凯瑟琳的辩论》中，站在古罗马凯旋门前舌战五十位异教哲学家的金发圣女，几个世纪以来罗马人盛传原型正是教宗最宠爱的女儿**卢克雷齐娅·博尔吉亚**！连天顶都画满博尔吉亚家族的「红公牛」徽章！"
+          ],
+          story: "今天博尔吉亚寓所与现代宗教艺术馆打通，一边欣赏 15 世纪奢华金箔壁画，一边偶遇 20 世纪大师真迹。",
+          links: [
+            { label: "🏛️ 官网博尔吉亚寓所", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/appartamento-borgia.html" }
+          ]
+        },
+        {
+          title: "拉斐尔 → 西斯廷必经② · 现代宗教艺术馆：梵高《哀悼基督》+ 达利/马蒂斯/培根",
+          meta: "1889 年 · 文森特·梵高（圣雷米精神病院作）· Collezione d'Arte Contemporanea",
+          must: true,
+          img: "assets/art/vt_vangogh_pieta.jpg",
+          keepInFast: true,
+          keywords: "van gogh pieta 梵高 哀悼基督 现代艺术馆 达利 马蒂斯 培根 西斯廷前",
+          relations: ["🌻梵高在圣雷米精神病院把基督胡须染成自己的红发！", "🎨西斯廷入口前最后走廊，顺看马蒂斯、达利、夏加尔与培根"],
+          finder: "紧接博尔吉亚寓所通往西斯廷门前的现代艺术走廊展厅（别光低头赶路，墙上竟挂着梵高真迹！）。",
+          looks: [
+            "【梵高《哀悼基督（临德拉克洛瓦）》扎心故事】1889 年梵高被关在法国圣雷米精神病院，把一张德拉克洛瓦的黑白版画不小心掉进油彩里弄脏，索性凭记忆用狂乱旋转的柠檬黄与钴蓝笔触重画成油画——细看耶稣那头**标志性的橘红头发与红胡须**，饱受精神折磨的梵高竟把受苦的基督画成了**自己**！",
+            "【同走廊大牌顺眼扫】1973 年教宗保禄六世创办了这座藏馆，短短几分钟路程里就能撞见**马蒂斯**（设计教堂彩色花窗草稿）、**萨尔瓦多·达利**、**夏加尔**与**弗朗西斯·培根**扭曲呐喊的教宗肖像！"
+          ],
+          story: "走出这间现代艺术走廊再下几步台阶——前方大门就是**西斯廷礼拜堂**！请立刻停步看完下一区 6 张西斯廷全图再锁屏！",
+          links: [
+            { label: "🏛️ 官网现代艺术馆", url: "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/collezione-d-arte-contemporanea.html" }
           ]
         }
       ]
@@ -831,7 +1065,7 @@ initVenueGuide({
           ]
         },
         {
-          title: "4/5 · 南北两侧墙（90% 人只抬头漏掉的绝世神作！）：佩鲁吉诺《交付天国钥匙》& 波提切利",
+          title: "4/6 · 南北两侧墙①（北墙）：佩鲁吉诺《交付天国钥匙》（教宗统治权「房产证」！）",
           meta: "1481–1482 年 · 佩鲁吉诺 / 波提切利 / 吉兰达约 · 西斯廷侧墙",
           must: true,
           img: "assets/art/vt_delivery_keys.jpg",
@@ -850,7 +1084,25 @@ initVenueGuide({
           ]
         },
         {
-          title: "5/5 · 祭坛整面西墙：《最后的审判》（人皮自画像 + 驴耳礼仪官 + 遮羞布丑闻！）",
+          title: "5/6 · 南北两侧墙②（南墙）：波提切利《摩西的试炼》（一幅画连演 7 幕出埃及大片！）",
+          meta: "1481–1482 年 · 桑德罗·波提切利（乌菲兹《春》大师！）· 西斯廷南墙",
+          must: true,
+          img: "assets/art/vt_botticelli_moses.jpg",
+          keepInFast: true,
+          alert: "📵 仅限门外阅读！进西斯廷后平视南墙（与佩鲁吉诺《交付钥匙》斜对面），穿黄袍绿披风的主角全是摩西！",
+          keywords: "botticelli moses 波提切利 摩西 燃烧荆棘 牧羊女 西斯廷 南墙",
+          relations: ["🎬一幅画连演摩西 7 个人生高光瞬间（全是黄绿袍同一人！）", "🎨后天去佛罗伦萨乌菲兹前，先在罗马见识波提切利巨幅壁画"],
+          finder: "西斯廷礼拜堂左侧（南墙）中层大幅壁画，一眼认出反复出现 7 次的黄袍绿披风青年摩西！",
+          looks: [
+            "【从右往左 10 秒看懂 7 幕连环画】① 最右下角：摩西拔剑杀死虐待希伯来奴隶的埃及监工；② 逃亡米甸旷野；③ 正中水井边：英雄救美赶跑欺负祭司女儿的恶霸牧羊人，帮美女打水饮羊（后来就娶了画里这位绝美牧羊女西坡拉！）；④ 左上角山顶：上帝在**燃烧却不毁的荆棘**中向摩西说话，摩西赤脚脱鞋聆听神谕；⑤ 左下角：率以色列百姓浩浩荡荡踏上出埃及之路！"
+          ],
+          story: "波提切利在西斯廷一共亲手画了三幅巨型壁画（《摩西的试炼》《基督受试探》《惩罚叛逆者》），优雅灵动的人物衣褶提前预告了你后天在乌菲兹要看的《春》与《维纳斯的诞生》！",
+          links: [
+            { label: "📚 维基百科", url: "https://en.wikipedia.org/wiki/Events_in_the_Life_of_Moses" }
+          ]
+        },
+        {
+          title: "6/6 · 祭坛整面西墙：《最后的审判》（人皮自画像 + 驴耳礼仪官 + 遮羞布丑闻！）",
           meta: "1536–1541 年 · 米开朗基罗（61–66 岁）· 湿壁画",
           must: true,
           img: "assets/art/last_judgment.jpg",
