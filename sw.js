@@ -1,6 +1,6 @@
-/* Scoped Service Worker v23 — Real Food/Env Dual Photos (34 food imgs) + 9 Florence Shops */
+/* Scoped Service Worker v24 — Full Galleria dell Accademia Guide (21 Accademia Cards + 16 New Art Photos) */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v23`;
+const CACHE_NAME = `${SCOPE_PREFIX}v24`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -99,6 +99,22 @@ const ART_IMAGES = [
   "./assets/art/primavera.jpg",
   "./assets/art/proserpina.jpg",
   "./assets/art/rape_sabine.jpg",
+  "./assets/art/acc_allori_annunciation.jpg",
+  "./assets/art/acc_bartolini_fiducia.jpg",
+  "./assets/art/acc_botticelli_mare.jpg",
+  "./assets/art/acc_bronzino_deposition.jpg",
+  "./assets/art/acc_cassone_adimari.jpg",
+  "./assets/art/acc_cristofori_spinet.jpg",
+  "./assets/art/acc_lippi_deposition.jpg",
+  "./assets/art/acc_lorenzo_monaco.jpg",
+  "./assets/art/acc_orcagna_pentecost.jpg",
+  "./assets/art/acc_pacino_tree.jpg",
+  "./assets/art/acc_perugino_vallombrosa.jpg",
+  "./assets/art/acc_pieta_palestrina.jpg",
+  "./assets/art/acc_pontormo_venus.jpg",
+  "./assets/art/acc_san_matteo.jpg",
+  "./assets/art/acc_taddeo_gaddi.jpg",
+  "./assets/art/acc_uccello_thebaid.jpg",
   "./assets/art/raphael_deposition.jpg",
   "./assets/art/raphael_goldfinch.jpg",
   "./assets/art/roman_forum.jpg",

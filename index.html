@@ -134,8 +134,8 @@ try {
           <div class="venue-info">
             <div class="venue-city">🎨 佛罗伦萨 · 双馆分入口</div>
             <div class="venue-name">学院美术馆（大卫）· 圣母百花大教堂建筑群</div>
-            <div class="venue-desc">大卫真迹 + 463级穹顶攀登 + 大教堂博物馆《天堂之门》原件。</div>
-            <div class="venue-tags"><span class="v-tag">12幅真迹对照图</span><span class="v-tag warn">学院无存包/百花38r存包</span></div>
+            <div class="venue-desc">学院全厅21件（大卫+巨像厅油画+圣马太+庞托尔莫+石膏+金底画+古乐器）+ 百花穹顶与博物馆。</div>
+            <div class="venue-tags"><span class="v-tag">28幅全厅对照图</span><span class="v-tag warn">学院无存包/百花38r存包</span></div>
           </div>
         </a>
 
@@ -227,12 +227,12 @@ try {
         <span id="offlineBadge" style="font-size:12.5px;font-weight:700;color:var(--gold);">点击下方一键预下载</span>
       </div>
       <p style="font-size:13.5px;color:var(--text-muted);margin:6px 0 10px;">
-        全站 10 大导览/地图/美食页 + 187 幅高清实景真迹图 + 30 段意大利语真人原声合计约 <strong>30.6 MB</strong>。出发前连 Wi-Fi 点一次，进厚墙展厅或地下餐厅断网也能秒开看图听发音。
+        全站 10 大导览/地图/美食页 + 203 幅高清实景真迹图 + 30 段意大利语真人原声合计约 <strong>32.6 MB</strong>。出发前连 Wi-Fi 点一次，进厚墙展厅或地下餐厅断网也能秒开看图听发音。
       </p>
       <button class="seg-btn active" id="btnPrecache" style="width:100%;min-height:44px;font-size:14.5px;" onclick="runOfflineVerify()">⚡ 一键预下载并核验真实离线缓存</button>
       <div id="offlineList" style="margin-top:10px;"></div>
       <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-muted);">
-        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（187张） ↗</a>
+        <a href="credits.html" style="color:var(--blue);font-weight:600;">📄 图片来源与 CC 授权署名（203张） ↗</a>
         <button class="seg-btn" style="flex:0;min-height:30px;padding:2px 10px;font-size:12px;" onclick="clearLocalProgress()">重置本机打卡</button>
       </div>
     </section>
@@ -242,6 +242,9 @@ try {
 <script src="assets/guide.js"></script>
 <script>
 const GLOBAL_INDEX = [
+  {"v": "学院美术馆", "sub": "① 巨像厅名画", "href": "florence.html#z1", "img": "assets/art/acc_cassone_adimari.jpg", "title": "Lo Scheggia《阿迪马里婚礼彩箱画》+ 波提切利《海之圣母》+ 佩鲁吉诺《圣母升天》", "keys": "巨像厅 阿迪马里婚礼 波提切利 海之圣母 佩鲁吉诺 利皮 下十字架 乌切洛 底比斯"},
+  {"v": "学院美术馆", "sub": "② 俘虏与大卫两翼", "href": "florence.html#z1b", "img": "assets/art/acc_pontormo_venus.jpg", "title": "米开朗基罗《圣马太》+《帕莱斯特里纳哀悼基督》+ 庞托尔莫《维纳斯与丘比特》+ 布龙齐诺 & 阿洛里", "keys": "圣马太 帕莱斯特里纳 哀悼基督 庞托尔莫 维纳斯 丘比特 布龙齐诺 阿洛里 圣母领报 大卫两翼"},
+  {"v": "学院美术馆", "sub": "③ 石膏/金底画/古乐器", "href": "florence.html#z2", "img": "assets/art/acc_pacino_tree.jpg", "title": "巴托里尼《信任上帝》+ 帕奇诺《生命之树》+ 塔代奥加迪 + 奥尔卡尼亚 + 洛伦佐莫纳科 + 克里斯托福里古钢琴", "keys": "信任上帝 巴托里尼 石膏 生命之树 金底画 塔代奥加迪 乔托 奥尔卡尼亚 圣灵降临 洛伦佐莫纳科 钢琴 克里斯托福里 斯特拉迪瓦里"},
   {"v": "佛罗伦萨购物", "sub": "9大精品/药妆/皮具/陶瓷地图", "href": "map.html?view=day5", "img": "assets/food/env_smn_pharmacy.jpg", "title": "佛罗伦萨购物9宝：SMN修道院香水 / 蕾丽欧 / Il Bisonte / Viviani / Taddei / Emma Draghi / FirenzeRaku / KIKO / 比诺曹", "keys": "购物 伴手礼 护肤 香水 皮具 陶瓷 冰箱贴 钟表 彩妆 木偶 蕾丽欧 erbolario smn santa maria novella il bisonte viviani taddei simone emma draghi firenzeraku kiko 比诺曹 pinocchio bartolucci marionette"},
   {"v": "实时地图", "sub": "GPS蓝点 + 6大展馆卡", "href": "map.html", "img": "assets/landmarks/pantheon_rome.jpg", "title": "Day 3–10 逐日连线 / 四城全景 GPS 地图 / 6大展馆参观顺序卡", "keys": "地图 定位 gps 实时 全景 罗马 day3 day4 day5 day6 day7 day8 day9 day10 内部 平面图 博尔盖塞 梵蒂冈 乌菲兹 古罗马广场 百花"},
   {"v": "斗兽场", "sub": "帕拉蒂尼山 · 点击直达", "href": "colosseum.html#z1/palatine_hill", "img": "assets/art/palatine_hill.jpg", "title": "帕拉蒂尼山皇宫遗址与北侧全景露台", "keys": "① 帕拉蒂尼山 Colle Palatino · 罗马建城起点与历代皇宫 公元 1 世纪 · 弗拉维宫 & 奥古斯都宫（Domus Flavia / Domus Augustana） palatine 帕拉蒂尼 皇宫 露台 观景 法尔内塞花园"},
@@ -413,7 +416,7 @@ const VENUE_ASSETS = [
   { page: "colosseum.html", name: "斗兽场与广场", imgs: ["assets/art/arch_constantine.jpg", "assets/art/arch_titus.jpg", "assets/art/basilica_maxentius.jpg", "assets/art/colosseum_attic.jpg", "assets/art/colosseum_ext.jpg", "assets/art/colosseum_hypogeum.jpg", "assets/art/house_of_augustus.jpg", "assets/art/palatine_hill.jpg", "assets/art/roman_forum.jpg", "assets/art/temple_caesar.jpg"] },
   { page: "borghese.html", name: "博尔盖塞美术馆（全20厅39图）", imgs: ["assets/art/aeneas_anchise.jpg", "assets/art/apollo_daphne.jpg", "assets/art/bernini_david.jpg", "assets/art/bg_amalthea.jpg", "assets/art/bg_barocci_aeneas.jpg", "assets/art/bg_bassano_supper.jpg", "assets/art/bg_bernini_self.jpg", "assets/art/bg_bernini_truth.jpg", "assets/art/bg_cranach_venus.jpg", "assets/art/bg_cumaean_sibyl.jpg", "assets/art/bg_curtius.jpg", "assets/art/bg_danae.jpg", "assets/art/bg_diana_hunt.jpg", "assets/art/bg_dossi_melissa.jpg", "assets/art/bg_hermaphroditus.jpg", "assets/art/bg_lanfranco_gods.jpg", "assets/art/bg_lotto_gentleman.jpg", "assets/art/bg_lotto_madonna.jpg", "assets/art/bg_messina_man.jpg", "assets/art/bg_palafrenieri.jpg", "assets/art/bg_rubens_deposition.jpg", "assets/art/bg_rubens_susanna.jpg", "assets/art/bg_satyr_dolphin.jpg", "assets/art/bg_sick_bacchus.jpg", "assets/art/bg_st_jerome.jpg", "assets/art/bg_st_john.jpg", "assets/art/bg_titian_blindfold.jpg", "assets/art/bg_unicorn.jpg", "assets/art/bg_veronese_fishes.jpg", "assets/art/bg_zucchi_psyche.jpg", "assets/art/borghese_mosaic.jpg", "assets/art/boy_basket_fruit.jpg", "assets/art/caravaggio_david.jpg", "assets/art/paolina_venus.jpg", "assets/art/proserpina.jpg", "assets/art/raphael_deposition.jpg", "assets/art/sacred_profane_love.jpg", "assets/art/scipione_bust.jpg", "assets/art/titian_annunciation.jpg"] },
   { page: "vatican.html", name: "圣彼得与梵蒂冈（全48图）", imgs: ["assets/art/baldachin_bernini.jpg", "assets/art/belvedere_torso.jpg", "assets/art/bramante_staircase.jpg", "assets/art/creation_of_adam.jpg", "assets/art/gallery_maps.jpg", "assets/art/laocoon.jpg", "assets/art/last_judgment.jpg", "assets/art/pieta_michelangelo.jpg", "assets/art/school_of_athens.jpg", "assets/art/st_peters_square.jpg", "assets/art/vt_alexander_vii.jpg", "assets/art/vt_antinous_osiris.jpg", "assets/art/vt_apollo_belvedere.jpg", "assets/art/vt_apollo_sauroctonus.jpg", "assets/art/vt_augustus_prima_porta.jpg", "assets/art/vt_biga_chariot.jpg", "assets/art/vt_borgia_pinturicchio.jpg", "assets/art/vt_botticelli_moses.jpg", "assets/art/vt_candelabri.jpg", "assets/art/vt_canova_perseus.jpg", "assets/art/vt_caravaggio_entombment.jpg", "assets/art/vt_cathedra_petri.jpg", "assets/art/vt_deliverance_peter.jpg", "assets/art/vt_delivery_keys.jpg", "assets/art/vt_delphic_sibyl.jpg", "assets/art/vt_discobolus.jpg", "assets/art/vt_disputa.jpg", "assets/art/vt_fire_borgo.jpg", "assets/art/vt_gilded_hercules.jpg", "assets/art/vt_heliodorus.jpg", "assets/art/vt_leo_attila.jpg", "assets/art/vt_leonardo_jerome.jpg", "assets/art/vt_longinus.jpg", "assets/art/vt_mass_bolsena.jpg", "assets/art/vt_milvian_bridge.jpg", "assets/art/vt_nero_basin.jpg", "assets/art/vt_nile_god.jpg", "assets/art/vt_parnassus.jpg", "assets/art/vt_pigna_sphere.jpg", "assets/art/vt_porphyry_sarcophagus.jpg", "assets/art/vt_room_animals.jpg", "assets/art/vt_sistine_fall.jpg", "assets/art/vt_sleeping_ariadne.jpg", "assets/art/vt_st_peter_bronze.jpg", "assets/art/vt_tapestry_innocents.jpg", "assets/art/vt_tapestry_resurrection.jpg", "assets/art/vt_transfiguration.jpg", "assets/art/vt_vangogh_pieta.jpg"] },
-  { page: "florence.html", name: "佛罗伦萨大卫与穹顶", imgs: ["assets/art/dome_fresco.jpg", "assets/art/donatello_magdalene.jpg", "assets/art/florence_dome.jpg", "assets/art/florence_pieta.jpg", "assets/art/gates_of_paradise.jpg", "assets/art/gipsoteca_bartolini.jpg", "assets/art/medici_viola.jpg", "assets/art/michelangelo_david.jpg", "assets/art/michelangelo_prisoners.jpg", "assets/art/rape_sabine.jpg", "assets/art/santa_reparata_crypt.jpg", "assets/art/uccello_clock.jpg"] },
+  { page: "florence.html", name: "学院美术馆全厅(21件)与百花建筑群", imgs: ["assets/art/acc_allori_annunciation.jpg", "assets/art/acc_bartolini_fiducia.jpg", "assets/art/acc_botticelli_mare.jpg", "assets/art/acc_bronzino_deposition.jpg", "assets/art/acc_cassone_adimari.jpg", "assets/art/acc_cristofori_spinet.jpg", "assets/art/acc_lippi_deposition.jpg", "assets/art/acc_lorenzo_monaco.jpg", "assets/art/acc_orcagna_pentecost.jpg", "assets/art/acc_pacino_tree.jpg", "assets/art/acc_perugino_vallombrosa.jpg", "assets/art/acc_pieta_palestrina.jpg", "assets/art/acc_pontormo_venus.jpg", "assets/art/acc_san_matteo.jpg", "assets/art/acc_taddeo_gaddi.jpg", "assets/art/acc_uccello_thebaid.jpg", "assets/art/dome_fresco.jpg", "assets/art/donatello_magdalene.jpg", "assets/art/florence_dome.jpg", "assets/art/florence_pieta.jpg", "assets/art/gates_of_paradise.jpg", "assets/art/gipsoteca_bartolini.jpg", "assets/art/medici_viola.jpg", "assets/art/michelangelo_david.jpg", "assets/art/michelangelo_prisoners.jpg", "assets/art/rape_sabine.jpg", "assets/art/santa_reparata_crypt.jpg", "assets/art/uccello_clock.jpg"] },
   { page: "uffizi.html", name: "乌菲兹美术馆", imgs: ["assets/art/annunciation_leonardo.jpg", "assets/art/bacchus_caravaggio.jpg", "assets/art/birth_of_venus.jpg", "assets/art/donitondo.jpg", "assets/art/lippi_madonna.jpg", "assets/art/medusa_caravaggio.jpg", "assets/art/ognissanti_madonna.jpg", "assets/art/primavera.jpg", "assets/art/raphael_goldfinch.jpg", "assets/art/urbino_diptych.jpg", "assets/art/venus_urbino.jpg"] },
   { page: "milan.html", name: "米兰大教堂与晚餐", imgs: ["assets/art/galleria_vittorio.jpg", "assets/art/last_supper.jpg", "assets/art/milan_duomo.jpg", "assets/art/milan_duomo_interior.jpg", "assets/art/montorfano_crucifixion.jpg", "assets/art/san_bernardino_ossa.jpg", "assets/art/st_bartholomew.jpg"] },
 ];
@@ -518,7 +521,7 @@ async function runOfflineVerify() {
       return;
     }
 
-    const cacheKey = `italy-art-guide:${reg.scope}:v23`;
+    const cacheKey = `italy-art-guide:${reg.scope}:v24`;
     const cache = await caches.open(cacheKey);
     btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 
@@ -575,7 +578,7 @@ async function runOfflineVerify() {
     if (totalOk === totalAll) {
       badge.style.color = "var(--olive)";
       badge.textContent = `✅ 实测缓存完整 (${nowStr})`;
-      btn.textContent = "✅ 全部导览/地图页 + 187幅图 + 30段发音已离线就绪（街道底图需联网）";
+      btn.textContent = "✅ 全部导览/地图页 + 203幅图 + 30段发音已离线就绪（街道底图需联网）";
     } else {
       badge.style.color = "var(--ruby)";
       badge.textContent = `⚠️ ${totalOk}/${totalAll} 已缓存`;

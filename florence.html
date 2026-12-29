@@ -23,12 +23,12 @@
         <button class="theme-btn" id="btnTheme" onclick="toggleTheme()" aria-label="切换明暗主题">🌙</button>
       </div>
       <div class="search-row">
-        <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜展区 / 大卫 / 穹顶 / 天堂之门 / 存包...">
+        <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜大卫 / 圣马太 / 波提切利 / 庞托尔莫 / 金底画 / 石膏 / 钢琴...">
         <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清空搜索">✕</button>
       </div>
       <div class="mode-bar">
-        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（8件核心·约2.5h）</button>
-        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（12件全收录·约4h）</button>
+        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（16件核心·约3h）</button>
+        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 全厅全览（28件雕塑+油画+乐器·约4.5h）</button>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -112,22 +112,30 @@
       <div class="svg-box">
         <div class="route-map" role="region" aria-label="学院美术馆与圣母百花大教堂双馆路线图">
           <div class="route-stage tone-gold">
-            <div class="route-stage-hd">馆区 A · 学院美术馆（Via Ricasoli 58/60 · 无存包处）</div>
-            <div class="route-io entry">🟢 入口 · 学院美术馆检票</div>
+            <div class="route-stage-hd">馆区 A · 学院美术馆全厅（雕塑 + 13–16 世纪名画 + 石膏 + 乐器 · 21 件）</div>
+            <div class="route-io entry">🟢 入口 · 学院美术馆检票（无存包处）</div>
             <div class="route-flow">
               <div class="route-node svg-zone" data-zone="z1" onclick="selectZoneById('z1')">
                 <span class="route-step">①</span>
                 <div class="route-node-body">
-                  <div class="route-node-head"><span class="route-node-title">巨像厅与大卫</span></div>
-                  <div class="route-node-sub">俘虏长廊 · 5.17米真迹</div>
+                  <div class="route-node-head"><span class="route-node-title">巨像厅（雕塑 + 5 幅 15 世纪名画）</span></div>
+                  <div class="route-node-sub">萨宾妇女 · 阿迪马里婚礼 · 波提切利 · 佩鲁吉诺</div>
+                </div>
+              </div>
+              <div class="route-arrow">↓</div>
+              <div class="route-node svg-zone" data-zone="z1b" onclick="selectZoneById('z1b')">
+                <span class="route-step">②</span>
+                <div class="route-node-body">
+                  <div class="route-node-head"><span class="route-node-title">俘虏长廊 &amp; 大卫圆厅两翼（7 件）</span></div>
+                  <div class="route-node-sub">四俘虏 · 圣马太 · 大卫 · 维纳斯与丘比特 · 布龙齐诺</div>
                 </div>
               </div>
               <div class="route-arrow">↓</div>
               <div class="route-node svg-zone" data-zone="z2" onclick="selectZoneById('z2')">
-                <span class="route-step">②</span>
+                <span class="route-step">③</span>
                 <div class="route-node-body">
-                  <div class="route-node-head"><span class="route-node-title">石膏与古乐器</span></div>
-                  <div class="route-node-sub">吉普索泰卡 · 斯特拉迪瓦里</div>
+                  <div class="route-node-head"><span class="route-node-title">巴托里尼石膏厅 · 金底祭坛画 · 古乐器馆（8 件）</span></div>
+                  <div class="route-node-sub">信任上帝 · 生命之树 · 斯特拉迪瓦里 · 钢琴之父</div>
                 </div>
               </div>
             </div>
@@ -137,7 +145,7 @@
             <div class="route-stage-hd">馆区 B · 圣母百花大教堂建筑群（先去 38/r 免费存大包）</div>
             <div class="route-flow">
               <div class="route-node svg-zone" data-zone="z3" onclick="selectZoneById('z3')">
-                <span class="route-step">③</span>
+                <span class="route-step">④</span>
                 <div class="route-node-body">
                   <div class="route-node-head"><span class="route-node-title">463 级百花穹顶</span></div>
                   <div class="route-node-sub">北侧杏仁门 · 末日审判壁画</div>
@@ -145,7 +153,7 @@
               </div>
               <div class="route-arrow">↓</div>
               <div class="route-node svg-zone" data-zone="z4" onclick="selectZoneById('z4')">
-                <span class="route-step">④</span>
+                <span class="route-step">⑤</span>
                 <div class="route-node-body">
                   <div class="route-node-head"><span class="route-node-title">圣母百花大教堂博物馆</span></div>
                   <div class="route-node-sub">天堂之门原件 · 晚年哀悼基督</div>
@@ -153,7 +161,7 @@
               </div>
               <div class="route-arrow">↓</div>
               <div class="route-node svg-zone" data-zone="z5" onclick="selectZoneById('z5')">
-                <span class="route-step">⑤</span>
+                <span class="route-step">⑥</span>
                 <div class="route-node-body">
                   <div class="route-node-head"><span class="route-node-title">圣雷帕拉塔地宫 · 主教堂内部 · 洗礼堂</span></div>
                   <div class="route-node-sub">古罗马地基 · 钟楼与广场外观 · 🏁 出口</div>
@@ -189,33 +197,33 @@
         {
           id: "z1",
           num: "①",
-          name: "【馆区A】巨像厅、俘虏长廊与《大卫》圆厅",
-          shortName: "A·大卫圆厅",
-          it: "Sala del Colosso · Galleria dei Prigioni · Tribuna del David",
-          floor: "学院美术馆 · Piano Terra 地面一层",
-          timeFast: "30 分钟",
-          timeFull: "45 分钟",
-          keywords: "学院美术馆 Accademia 大卫 David 俘虏 掠夺萨宾妇女 巨像厅 米开朗基罗",
-          specialBanner: "<strong>🎒 学院美术馆硬规：</strong>馆内无衣帽间！大包与背包受严格限制、水瓶不超过 500ml（建议轻装仅背小斜挎包，确需存包可查馆外 MyAccademia 寄存）。入馆穿过巨像厅直通俘虏长廊，尽头采光圆厅就是《大卫》真迹，建议顺时针绕雕像走满 360°。",
+          name: "【馆区A】巨像厅（雕塑 + 5 幅 15 世纪佛罗伦萨名画）",
+          shortName: "A·巨像厅名画",
+          it: "Sala del Colosso（蓝墙入口大厅）",
+          floor: "学院美术馆 · 地面一层第 1 厅",
+          timeFast: "20 分钟",
+          timeFull: "35 分钟",
+          keywords: "学院美术馆 Accademia 巨像厅 萨宾妇女 詹博洛尼亚 阿迪马里婚礼 乌切洛 波提切利 海之圣母 佩鲁吉诺 利皮",
+          specialBanner: "<strong>📍 现场秒定位：</strong>如果你现在已经站在<strong>《大卫》圆厅</strong>，请直接点上方 <strong>「② A·俘虏与大卫两翼」</strong> 看大卫左右两翼油画与米爷其他雕塑，或点 <strong>「③ A·石膏/金底画/乐器」</strong> 继续往右侧和二楼逛；往回走一步就是本厅（淡蓝墙入口大厅）的 5 幅文艺复兴名画！",
           specialTone: "gold",
-          origin: "这条中轴线原本是中世纪医院与修道院大厅；1873 年建筑师德·法布里斯为保护《大卫》，在长廊尽头专门加建了一座带天窗的半圆神龛（Tribuna），形成一路朝圣的视觉轴线。",
+          origin: "进馆第一厅原本陈列着古罗马巨像石膏复制品，故名「巨像厅」。2022 年全面翻修刷成优雅灰蓝墙面，中央矗立詹博洛尼亚《掠夺萨宾妇女》原始泥塑，四周墙面挂满 15 世纪至 16 世纪初佛罗伦萨最顶尖的湿壁/木板祭坛画与世俗风俗画。",
           arts: [
             {
               must: true,
               fast: true,
-              title: "1/3 · 入口巨像厅：《掠夺萨宾妇女》（原寸泥塑母本）",
+              title: "1/6 · 巨像厅正中：詹博洛尼亚《掠夺萨宾妇女》（原寸泥塑母本）",
               meta: "Ratto delle Sabine · Giambologna · 1582 · 原始泥塑模型 · 巨像厅正中",
               keywords: "掠夺萨宾妇女 詹博洛尼亚 巨像厅 Sala del Colosso 蛇形构图",
               img: "assets/art/rape_sabine.jpg",
               imgContain: true,
               relations: ["💰 金主：美第奇大公弗朗切斯科一世", "🎨 作者：詹博洛尼亚", "🔗 风格：样式主义螺旋构图巅峰"],
-              finder: "一进学院美术馆的第一个大厅（巨像厅 Sala del Colosso）正中央——按真实步行顺序最先看到的就是它（领主广场凉廊大理石版的原始 1:1 泥塑母本）。",
+              finder: "一进学院美术馆第一个蓝墙大厅（Sala del Colosso）正中央——领主广场大理石成品的 1:1 原始泥塑母本。",
               looks: [
-                "三个人物拧成一根螺旋火炬：老父跪底、壮汉居中、少女托举到顶。",
-                "没有“唯一正面”：绕行一圈 360°，每个角度都能看到完整的戏剧张力。",
-                "表面保留泥塑刻痕与修补痕迹：比露天大理石版更直观感受雕塑家的手劲。"
+                "**人物一眼认清**：最底部绝望屈膝的老父、中间强行托举的罗马青年战士、顶端高举双臂呼救的萨宾少女。",
+                "**360° 火焰蛇形构图**：没有唯一正面，绕行一整圈每个角度都能看到完整的肌肉扭转与戏剧张力。",
+                "**大师亲手痕迹**：这是生土泥塑母本（非大理石），表面仍保留着詹博洛尼亚 1582 年亲手刮削的指印与刻痕！"
               ],
-              story: "佛兰德斯雕塑家詹博洛尼亚是美第奇宫廷的首席炫技王：他雕这组巨作时最初压根没想好讲什么神话故事，纯粹为了回应同行挑衅，证明自己能「用一整块完整大理石凿出老、中、青三个人体如火焰般螺旋纠缠上升」！成品揭幕时震撼了整个佛罗伦萨，连美第奇大公弗朗切斯科一世都拍案叫绝，最后由宫廷人文主义学者临时翻出古罗马建城初期的典故，赐名《掠夺萨宾妇女》。领主广场佣兵凉廊里摆的是大理石成品，而你眼前这尊则是保留着大师亲手指印与刮刀刻痕的 1:1 原始泥塑母本。",
+              story: "佛兰德斯雕塑家詹博洛尼亚是美第奇宫廷首席炫技王：他做这组群像时最初压根没想好讲什么故事，纯粹为回击同行嘲讽，证明自己能「用一整块大理石凿出老、中、青三个人体如火焰般螺旋纠缠上升」！揭幕时全城惊呆，宫廷人文主义学者才临时翻出罗马建城初期「罗马建城缺女性、设宴抢夺邻族萨宾女子」的典故为它赐名。领主广场凉廊摆的是大理石成品，眼前这尊则是更珍贵的原寸手工泥塑母本。",
               links: [
                 { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%8E%A0%E5%A4%BA%E8%90%A8%E5%AE%BE%E5%A6%87%E5%A5%B3" },
                 { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/ratto-delle-sabine-giambologna/" }
@@ -224,74 +232,58 @@
             {
               must: true,
               fast: true,
-              title: "2/3 · 俘虏长廊：米开朗基罗《四座未完成的俘虏》",
-              meta: "I Prigioni（四奴隶）· Michelangelo · 1519–1534 · 大理石 · 俘虏长廊两侧",
-              keywords: "俘虏 奴隶 Prigioni 未完成 non-finito 尤利乌斯二世 陵墓",
-              img: "assets/art/michelangelo_prisoners.jpg",
-              imgContain: true,
-              relations: ["💰 金主：教皇尤利乌斯二世（陵墓计划）", "🎨 作者：米开朗基罗", "💡 理念：灵魂早已藏在石头里"],
-              finder: "从巨像厅穿过拱门即步入通往《大卫》的宽阔长廊，左右两侧夹道列阵四座：觉醒者、年轻奴隶、大胡子奴隶、阿特拉斯。",
+              title: "2/6 · 巨像厅镇厅风俗画：Lo Scheggia《阿迪马里婚礼彩箱画》",
+              meta: "Cassone Adimari · Lo Scheggia（马萨乔亲弟）· 约 1450 · 长条木板蛋彩画",
+              keywords: "阿迪马里 婚礼 彩箱 Cassone Adimari 马萨乔 弟弟 洗礼堂 风俗画",
+              img: "assets/art/acc_cassone_adimari.jpg",
+              relations: ["🎨 作者：Lo Scheggia（绘画先驱马萨乔亲弟弟）", "🏛️ 实景：百花洗礼堂前贵族婚宴", "👗 价值：15 世纪佛罗伦萨时尚百科"],
+              finder: "巨像厅侧墙玻璃柜中极窄长的一幅横幅彩画——画面色彩艳丽、满眼华丽锦缎长裙，一眼就能认出背景黑白条纹的圣乔瓦尼洗礼堂！",
               looks: [
-                "上半身被原石死死咬住：像活生生的人拼命从大理石里挣脱出来。",
-                "齿凿刻痕清晰可见：能直接看懂文艺复兴雕塑家如何一层层“剥出”人体。",
-                "阿特拉斯扛着未雕琢的巨石块：未完成态反而比打磨光滑更有窒息力量感。"
+                "**570 年前的佛罗伦萨街头实景**：背景左侧黑白绿大理石八角建筑就是你下午要去看的**圣乔瓦尼洗礼堂**，红白条纹天篷搭在广场正中！",
+                "**中世纪豪门婚宴直播**：身穿石榴纹金线锦袍（当时比黄金还贵）的贵族男女正牵手跳宫廷舞，左侧号手吹着挂有佛罗伦萨红百合城徽的银号。",
+                "**家具变名画**：它原本是一口豪门嫁妆木箱（Cassone）的正面板，用来装新娘的丝绸嫁衣！"
               ],
-              story: "米开朗基罗早年在“伟大的洛伦佐”德·美第奇的雕塑花园里受训，一生坚信「雕像原本就活在石头里，雕塑家只是把多余的石料凿掉」。1505 年他接下教宗儒略二世宏伟陵墓的订单，却因教廷政治风波、经费缩水与西斯廷壁画插队，前前后后被这桩苦差折磨了整整 40 年（他本人称之为“陵墓悲剧”）。这四座原本用来衬托陵墓底座的《俘虏》半途停工，他去世后被侄子献给美第奇大公装点波波里花园的假山石窟，直到 1909 年迁入长廊，今天反而被尊为表现人类灵魂与宿命搏斗的「未完成美学（Non-finito）」最高神作。",
+              story: "在满馆严肃宗教画里，这幅长条画是难得一见的「15 世纪佛罗伦萨贵族真人秀」！作者洛·斯凯贾（Lo Scheggia，绰号“木片”，因又瘦又高得名）正是开启文艺复兴透视革命的天才马萨乔的亲弟弟。画中描绘了阿迪马里与里卡索利两大豪门在百花广场露天办婚宴的奢华场景——男仆捧着盛满肉羹的银盆小跑穿行，贵妇头戴极高马鞍形头饰（当时佛罗伦萨政府屡次颁布禁奢令都管不住的爆款）。你今天走出美术馆步行 8 分钟，就能站到这幅画 570 年前取景的同一块石板地上！",
               links: [
-                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A5%B4%E9%9A%B6_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" }
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
               ]
             },
             {
               must: true,
               fast: true,
-              title: "3/3 · 采光圆厅压轴：米开朗基罗《大卫》（真迹）",
-              meta: "David · Michelangelo Buonarroti · 1501–1504 · 卡拉拉大理石 · 高 5.17 米（含底座）",
-              keywords: "David 大卫 米开朗基罗 Tribuna 圆厅 弹弓 歌利亚 三大卫对比",
-              img: "assets/art/michelangelo_david.jpg",
+              title: "3/6 · 巨像厅必看：波提切利《海之圣母》",
+              meta: "Madonna del Mare · Sandro Botticelli（或工坊）· 约 1477 · 木板蛋彩",
+              keywords: "波提切利 海之圣母 Madonna del Mare 石榴 圣母子 巨像厅",
+              img: "assets/art/acc_botticelli_mare.jpg",
               imgContain: true,
-              relations: ["💰 金主：大教堂工程管理机构/羊毛行会", "🎨 作者：米开朗基罗（26岁）", "⚔️ 跨城对照：罗马贝尔尼尼《大卫》"],
-              finder: "沿俘虏长廊笔直走到尽头采光圆厅（Tribuna）正中央，抬头仰视；务必顺时针绕行 360° 观察右后方与正面 45°。",
+              relations: ["🎨 作者：波提切利（明天乌菲兹《春》《维纳斯》同款画师）", "🍎 象征：石榴=受难流血与复活"],
+              finder: "巨像厅 15 世纪名画墙面，圣母身穿深蓝长袍温柔托起小耶稣，窗外是一片泛着微光的宁静海景。",
               looks: [
-                "紧锁双眉向左远眺：不是打完胜仗，而是迎战巨人歌利亚前 1 秒的冷静蓄力。",
-                "**三大《大卫》跨城秒懂**：眼前米开朗基罗雕「**战前凝视**」→ 前两天罗马博尔盖塞贝尔尼尼雕「**甩石瞬间**」→ 多纳泰罗青铜《大卫》雕「**战后脚踩头颅**」（注：多纳泰罗版藏于巴杰罗国家博物馆，不在本馆）。",
-                "故意放大右手与头颅（原计划放教堂屋顶以抵消仰视透视），绕至右侧近看手背暴起青筋与血管。"
+                "**提前预习明天乌菲兹主角**：看圣母忧郁柔美的瓜子脸与纤细手指，跟明天乌菲兹《维纳斯的诞生》一脉相承！",
+                "**手里拿的不是苹果是石榴**：幼年耶稣抓着一颗裂开的红石榴——在基督教图像学里，鲜红多籽的石榴既预言他日后钉十字架流血，也象征教会永生繁衍。",
+                "**圣母为何面露忧伤**：背景辽阔大海呼应圣母头衔「海洋之星（Stella Maris）」，她眼神温柔却暗含母爱的不安，因她已预知孩子的受难命运。"
               ],
-              story: "这块重达数吨的卡拉拉大理石其实是个被两任雕塑家凿坏、在院子里风吹雨打躺了整整 40 年的「废料」，因为厚度极窄，全城大师都不敢接手。26 岁的米开朗基罗接下挑战，用极致压缩的侧身蓄力姿势，硬生生把废石雕成了人类雕塑史上的巅峰。原本大家计划把大卫吊上百花大教堂屋顶扶壁（所以他故意把右手和头颅雕大以抵消仰视透视），但包括达·芬奇、波提切利在内的选址委员会看完真迹惊为天人，经过委员会讨论与不同位置方案争论后，最终定址领主广场市政厅门口当城市守护神，直到 1873 年才迁入学院美术馆防风避雨。",
+              story: "在去乌菲兹看波提切利惊世骇俗的希腊神话《春》与《维纳斯的诞生》之前，先在这里看他 30 出头画的宗教圣母像最绝妙！当时佛罗伦萨富商与修道院疯狂抢购波提切利画的圣母子像，他把修道院里庄严刻板的圣母画得像活生生忧郁而温柔的托斯卡纳贵族少女，连圣母头纱的透明薄纱质感都用极细金线一笔笔描出。",
               links: [
-                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8D%AB_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
-                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" }
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
               ]
-            }
-          ]
-        },
-        {
-          id: "z2",
-          num: "②",
-          name: "【馆区A】石膏模型馆与美第奇古乐器馆",
-          shortName: "A·石膏与乐器",
-          it: "Gipsoteca Bartolini & Museo degli Strumenti Musicali",
-          floor: "学院美术馆 · Piano Terra 地面一层东翼",
-          timeFast: "15 分钟",
-          timeFull: "30 分钟",
-          keywords: "石膏模型 巴托利尼 Gipsoteca 古乐器 斯特拉迪瓦里 钢琴 学院美术馆",
-          optional: true,
-          origin: "学院美术馆本就是 1784 年建成的美院教学馆，因此藏有 19 世纪雕塑大师巴托利尼的整间石膏翻模工坊，以及美第奇大公宫廷乐团的顶级古乐器藏品。",
-          arts: [
+            },
             {
-              must: false,
-              fast: false,
-              title: "巴托利尼石膏像大厅（Gipsoteca）",
-              meta: "Gipsoteca Lorenzo Bartolini · 19 世纪 · 数百尊原寸石膏半身像与群雕",
-              keywords: "石膏 巴托利尼 Gipsoteca 金属点 翻模 雕塑工坊",
-              img: "assets/art/gipsoteca_bartolini.jpg",
-              relations: ["🎨 作者：洛伦佐·巴托利尼与潘帕洛尼", "🏛️ 空间：原圣马太医院女病房"],
-              finder: "从《大卫》圆厅右侧拐入淡蓝绿色墙壁的长大厅，整面阶梯展架排满雪白石膏像。",
+              must: true,
+              fast: true,
+              title: "4/6 · 巨像厅巨幅名画：佩鲁吉诺《瓦隆布罗萨圣母升天祭坛画》",
+              meta: "Pala di Vallombrosa（Assunzione della Vergine）· Pietro Perugino · 1500 · 415×246cm",
+              keywords: "佩鲁吉诺 拉斐尔老师 瓦隆布罗萨 圣母升天 祭坛画 巨像厅",
+              img: "assets/art/acc_perugino_vallombrosa.jpg",
+              imgContain: true,
+              relations: ["👨‍🏫 作者：佩鲁吉诺（拉斐尔亲恩师！）", "⛪ 原址：托斯卡纳瓦隆布罗萨修道院"],
+              finder: "巨像厅极高大醒目的一幅巨型祭坛画（高超 4 米），画面上下分明：杏仁状金光圈托起蓝袍圣母，底排四位圣徒左右对称排开。",
               looks: [
-                "凑近看石膏像脸上的小黑钉：那是雕塑家转刻大理石时的“三维坐标定位点”。",
-                "莫兰迪色墙面配满墙洁白头像：学院美术馆里最出片、最安静的冷门宝藏厅。",
-                "观察 19 世纪贵妇的卷发与蕾丝衣领：细腻度不输大理石原作。"
+                "**拉斐尔画风的亲源头**：看那清澈渐变、远山如黛的淡蓝天空与温柔宁静的天使脸庞——17 岁的拉斐尔当年正是在佩鲁吉诺画室学出这套「天国光影」！",
+                "**四位底排圣徒认人（从左到右）**：持拐杖的白胡子老修士圣贝尔纳多 → 创办瓦隆布罗萨修会的圣乔瓦尼·瓜尔贝托 → 修道院之父圣本笃 → 穿闪亮铠甲踩恶魔的大天使圣米迦勒！",
+                "**天使乐队大合奏**：圣母周围飘浮着奏竖琴、鲁特琴、小提琴的天使，构成最工整的文艺复兴黄金对称构图。"
               ],
-              story: "在没有激光 3D 扫描仪的 19 世纪，为什么欧洲皇室名流不用天天坐在冰冷画室里，雕塑家也能凿出分毫不差的大理石肖像？秘密全在这间原圣马太医院女病房改建的巴托利尼石膏厅里：大师先用软泥快速塑出神态并翻成原寸石膏像，随后在石膏表面密密麻麻钉上细小的黑色金属定位钉（repères），学徒再用三脚分规卡尺精准量出每个点在大理石上的长宽高深浅，一锤一凿复刻过去！满墙莫兰迪灰蓝背景配数百尊雪白新古典贵族半身像，让你一秒穿越进两百年前最真实的意大利雕塑流水线工坊。",
+              story: "1500 年佩鲁吉诺是全意大利最抢手的「顶流大画家」，连美第奇家族和教宗都排队请他。他在画这幅 4 米高的祭坛画时，其实连底稿都带点「流水线复刻」——因为订单实在太多，他把画得最完美的圣母、大天使姿势做成透写纸反复复用，结果后来被眼光毒辣的年轻米开朗基罗当面嘲讽是「老古董画匠」（佩鲁吉诺气得把米开朗基罗告上了佛罗伦萨法庭，结果还败诉了！）。但你站在画前，依然会被那份极度清澄的蓝天与对称美震撼。",
               links: [
                 { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
               ]
@@ -299,19 +291,351 @@
             {
               must: false,
               fast: false,
-              title: "斯特拉迪瓦里“美第奇”中提琴 & 最早古钢琴",
-              meta: "Tenor Viola 'Medici' · Antonio Stradivari · 1690 / Cristofori 羽管键琴",
-              keywords: "斯特拉迪瓦里 Stradivarius 提琴 古钢琴 克里斯托福里 美第奇乐器",
+              title: "5/6 · 巨像厅双大师接力：菲利皮诺·利皮 & 佩鲁吉诺《下十字架》",
+              meta: "Pala della Santissima Annunziata · Filippino Lippi & Perugino · 1504–1507",
+              keywords: "菲利皮诺 利皮 佩鲁吉诺 下十字架 接力 巨像厅",
+              img: "assets/art/acc_lippi_deposition.jpg",
+              imgContain: true,
+              relations: ["🎨 上半部：菲利皮诺·利皮（激情动感）", "🎨 下半部：佩鲁吉诺（安静工整）"],
+              finder: "就在佩鲁吉诺巨画旁边的另一幅大型十字架祭坛画——仔细看画面上下半截的画风居然像两个人画的！",
+              looks: [
+                "**肉眼现场找「画风分界线」**：**上半截**梯子上翻飞扭动的衣袍、紧绷的手臂充满戏剧张力，出自菲利皮诺·利皮；**下半截**跪地昏厥的圣母与垂头抹大拉突然变得静谧柔滑，是佩鲁吉诺接棒画完的！",
+                "**人物一眼认清**：梯子上扶耶稣遗体的是亚利马太的约瑟与尼哥底母，下方穿红袍跪地抱住十字架底座的是抹大拉，晕倒被众人扶住的是圣母玛利亚。"
+              ],
+              story: "这是一幅活生生的「文艺复兴画室交接现场」！原本佛罗伦萨领报圣母教堂请了达·芬奇画这幅祭坛画，结果达·芬奇拖延症发作放了鸽子；教堂改请波提切利的高徒菲利皮诺·利皮，利皮刚把上半部极具张力的解下遗体动作画完，就在 1504 年突发高烧猝逝！教堂只好急请当时最稳妥的佩鲁吉诺收尾画完下半部，留下艺术史上独一无二的「一画双师」拼图。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: false,
+              fast: false,
+              title: "6/6 · 巨像厅奇书风：保罗·乌切洛《底比斯隐士生活》",
+              meta: "Tebaide · Paolo Uccello · 约 1460 · 木板蛋彩 · 83×118cm",
+              keywords: "乌切洛 底比斯 隐士 Tebaide 圣方济各 圣杰罗姆 巨像厅",
+              img: "assets/art/acc_uccello_thebaid.jpg",
+              relations: ["🎨 作者：透视狂魔保罗·乌切洛", "📜 题材：中世纪沙漠隐修士群像"],
+              finder: "巨像厅中下墙面，整幅画灰绿山岩像折纸一样层层叠起，满画面散落着几十个穿白袍/棕袍的小小隐修士。",
+              looks: [
+                "**像《清明上河图》一样寻宝**：左上角红屋旁是圣方济各领受圣伤；右下角修道院庭院里穿白袍的修士围成一圈祈祷；左下方山洞里正拿石头捶胸苦修的是圣杰罗姆！",
+                "**童话折纸透视**：作者乌切洛（就是下午百花大教堂里画逆时针大钟的那位！）痴迷几何透视，把荒山岩石画得像锐利的折纸舞台布景。"
+              ],
+              story: "「底比斯（Thebaid）」指古埃及沙漠里最早一批苦修隐士聚居地。15 世纪的托斯卡纳修道院特别爱把这种「全景百科式」隐士画挂在餐厅或走廊，让修士们一边吃饭一边在画里找偶像圣人的苦修事迹。乌切洛根本不管真实比例，把圣杰罗姆、圣本笃、圣方济各等跨越千年的偶像全塞进同一座梦幻奇峰里。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z1b",
+          num: "②",
+          name: "【馆区A】俘虏长廊 & 大卫圆厅两翼（雕塑 + 16 世纪名画）",
+          shortName: "A·俘虏与大卫两翼",
+          it: "Galleria dei Prigioni & Tribuna del David",
+          floor: "学院美术馆 · 地面一层中轴与大卫穹顶主厅",
+          timeFast: "35 分钟",
+          timeFull: "55 分钟",
+          keywords: "大卫 David 俘虏 奴隶 圣马太 帕莱斯特里纳 哀悼基督 庞托尔莫 维纳斯 丘比特 布龙齐诺 阿洛里 米开朗基罗",
+          specialBanner: "<strong>👀 你正站在大卫像前看这里！</strong>别只拍完大卫就走——大卫身后的中轴走廊除了 4 座《俘虏》，还有米爷亲凿的<strong>《圣马太》</strong>、巨型<strong>《帕莱斯特里纳哀悼基督》</strong>与米爷亲自画底稿的<strong>《维纳斯与丘比特》</strong>；大卫<strong>左右两翼展厅</strong>则挂满受米爷影响的布龙齐诺、阿洛里 16 世纪巨幅油画！",
+          specialTone: "gold",
+          origin: "这条长廊串联起米开朗基罗从 26 岁巅峰到暮年挣扎的雕塑全脉络，1873 年专门扩建的采光圆厅（Tribuna）把《大卫》捧上艺术神坛，左右两翼则挂满 16 世纪佛罗伦萨样式主义（Mannerism）巨幅油画，向这位巨人致敬。",
+          arts: [
+            {
+              must: true,
+              fast: true,
+              title: "1/7 · 俘虏长廊：米开朗基罗《四座未完成的俘虏》",
+              meta: "I Prigioni（四奴隶）· Michelangelo · 1519–1534 · 大理石 · 俘虏长廊两侧",
+              keywords: "俘虏 奴隶 Prigioni 未完成 non-finito 尤利乌斯二世 陵墓 阿特拉斯 觉醒者",
+              img: "assets/art/michelangelo_prisoners.jpg",
+              imgContain: true,
+              relations: ["💰 金主：教宗儒略二世陵墓", "🎨 作者：米开朗基罗", "💡 理念：未完成美学 Non-finito"],
+              finder: "通往《大卫》的宽阔中轴长廊两侧，左右共四座半隐在原石中的巨人。",
+              looks: [
+                "**四座逐个认名**：① **年轻奴隶**（左臂遮脸、最接近完成）；② **大胡子奴隶**（胸腹肌极度精雕、像要破墙而出）；③ **阿特拉斯**（头与双肩死死扛着一整块未雕琢巨石，窒息力量感第一！）；④ **觉醒者**（全身仍被原石紧咬，拼命扭腰挣脱）。",
+                "**看米爷怎么雕石头**：表面密布斜向齿凿痕迹，你能亲眼看见他是像「浮雕一样从正面一层层往里剥出活人」，而不是四面同时凿！"
+              ],
+              story: "1505 年米开朗基罗接下教宗儒略二世宏伟陵墓订单，却因教廷政治风波、经费一砍再砍和西斯廷天顶插队，前前后后被这桩项目折磨了 40 年（他自称“陵墓悲剧”）。这四座原本用来支撑陵墓底座的《俘虏》半途停工，去世后被侄子献给美第奇大公塞进波波里花园当假山石窟装饰，1909 年才迁入这里。今天反而成为表现人类灵魂拼命挣脱物质牢笼的「未完成美学」最高神作。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A5%B4%E9%9A%B6_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "2/7 · 俘虏长廊必看：米开朗基罗《圣马太》",
+              meta: "San Matteo · Michelangelo · 1505–1506 · 卡拉拉大理石 · 高 2.71 米",
+              keywords: "圣马太 San Matteo 米开朗基罗 十二使徒 未完成 俘虏长廊",
+              img: "assets/art/acc_san_matteo.jpg",
+              imgContain: true,
+              relations: ["💰 金主：圣母百花大教堂工程局", "🎨 作者：米开朗基罗（30岁）", "⚡ 特色：十二使徒计划唯一动工之作"],
+              finder: "就在俘虏长廊左侧靠近大卫一端——比四座俘虏更早创作，单腿踏上高石台、头猛向左扭转的那尊巨像！",
+              looks: [
+                "**为什么只有他一个人？**大教堂原本订了全套 12 尊使徒像（一年交一尊），结果米爷刚凿出这尊《圣马太》的轮廓，就被教宗儒略二世强行征召去罗马修陵墓，后面 11 个使徒全黄了！",
+                "**震撼的扭转爆发力**：左脚踩高石、脊柱 S 型扭转、右肩肌肉炸裂，连还没凿出五官的粗石脸都透着一股极强的神圣焦虑感。"
+              ],
+              story: "做完《大卫》后，佛罗伦萨大教堂管理处乐坏了，立刻给 28 岁的米开朗基罗签下超级大单：替他免费在城里盖房子建工坊，条件是 12 年内交出 12 尊巨型使徒像。米爷刚从卡拉拉矿山挑好大理石、热火朝天凿出《圣马太》的雏形，罗马教宗儒略二世就发来急诏把他抓去修陵墓和画西斯廷。这尊半成品却成了拉斐尔当年天天跑来写生临摹的「解剖教科书」！",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "3/7 · 俘虏长廊压迫感雕塑：《帕莱斯特里纳圣母哀悼基督》",
+              meta: "Pietà di Palestrina · 米开朗基罗派/曾长期归其名下 · 约 1555 · 高 2.53 米",
+              keywords: "帕莱斯特里纳 哀悼基督 Pieta di Palestrina 米开朗基罗 俘虏长廊",
+              img: "assets/art/acc_pieta_palestrina.jpg",
+              imgContain: true,
+              relations: ["🏛️ 展位：俘虏长廊右侧近大卫端", "🔍 悬案：米爷亲作还是高手追随者？"],
+              finder: "俘虏长廊右侧（与《圣马太》隔廊相望），三个人物死死挤在一块方正粗石里——圣母与抹大拉艰难托举着高大沉重的耶稣遗体。",
+              looks: [
+                "**绕到雕塑背面看奇观**：背面竟然还留着**古罗马建筑的精雕檐口花纹**！说明这尊雕像直接是用一块古罗马废石柱料二次改雕的！",
+                "**与梵蒂冈版天壤之别**：前天你在圣彼得看到的 24 岁版《哀悼基督》光滑如玉；眼前这座粗粝压抑，耶稣躯干沉重得仿佛要把圣母压垮。",
+                "**艺术史真伪悬案**：1939 年墨索里尼政府花天价当成米开朗基罗真迹买下，但现代学者细查比例与凿法，普遍认为出自 16 世纪后期受米爷晚年风格影响的雕塑家之手。"
+              ],
+              story: "这座高 2.53 米的巨像最早放在罗马郊外帕莱斯特里纳的巴贝里尼家族小教堂里，数百年间被当成米开朗基罗晚年遗作膜拜。尽管今天学界对它是否全出米爷亲手仍有争论，但它那种「沉重到令人窒息的悲痛量感」与背面裸露的古罗马石雕残纹，让你站在面前依然会头皮发麻。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "4/7 · 采光圆厅压轴：米开朗基罗《大卫》（真迹）",
+              meta: "David · Michelangelo Buonarroti · 1501–1504 · 卡拉拉大理石 · 高 5.17 米（含底座）",
+              keywords: "David 大卫 米开朗基罗 Tribuna 圆厅 弹弓 歌利亚 三大卫对比",
+              img: "assets/art/michelangelo_david.jpg",
+              imgContain: true,
+              relations: ["💰 金主：大教堂工程管理机构/羊毛行会", "🎨 作者：米开朗基罗（26岁）", "⚔️ 跨城对照：罗马贝尔尼尼《大卫》"],
+              finder: "采光圆厅（Tribuna）正中央天窗下，请务必顺时针绕行 360° 看右后背、手背青筋与正面 45°！",
+              looks: [
+                "**紧锁双眉向左远眺**：不是打完胜仗，而是迎战巨人歌利亚前 1 秒的冷静蓄力——左肩搭着投石带，右手紧攥石块。",
+                "**三大《大卫》跨城对比**：眼前米开朗基罗雕「**战前凝视**」→ 前两天罗马博尔盖塞贝尔尼尼雕「**甩石瞬间**」→ 多纳泰罗青铜《大卫》雕「**战后脚踩头颅**」（藏巴杰罗博物馆）。",
+                "**故意雕大的右手与头颅**：原计划吊上百花大教堂屋顶以抵消仰视透视；绕到右侧看垂落右手背上暴起的血管青筋，与后背微微绷紧的肩胛骨！"
+              ],
+              story: "这块重达数吨的卡拉拉大理石其实是被两任雕塑家凿坏、在院子里风吹雨打躺了 40 年的「瘦长废料」，全城大师无人敢碰。26 岁的米开朗基罗闭关三年，用极致压缩的侧身蓄力姿势雕出人类雕塑史巅峰。原本打算吊上百花大教堂屋顶，结果达·芬奇、波提切利等 30 位评委看完真迹惊为天人，最终定址领主广场市政厅门口当共和国守护神，直到 1873 年才迁入这座专属采光神龛。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8D%AB_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "5/7 · 全馆最八卦油画：庞托尔莫《维纳斯与丘比特》（米开朗基罗亲画底稿！）",
+              meta: "Venere e Amore · Pontormo（按 Michelangelo 素描底稿绘制）· 约 1533 · 128×194cm",
+              keywords: "庞托尔莫 Pontormo 维纳斯与丘比特 Venere e Amore 米开朗基罗 底稿 审查 油画",
+              img: "assets/art/acc_pontormo_venus.jpg",
+              relations: ["✏️ 构图底稿：米开朗基罗亲自设计！", "🎨 上色绘制：样式主义怪才庞托尔莫", "😳 八卦：曾被审查涂布遮羞300年"],
+              finder: "位于学院美术馆 16 世纪佛罗伦萨绘画区（俘虏长廊/大卫周边厅），画面横幅极大：雪白健壮的裸体维纳斯斜卧，长着双翅的丘比特俯身亲吻她！",
+              looks: [
+                "**为什么维纳斯像女健美冠军？**因为构图素描是**米开朗基罗亲笔画的**！看那结实的背阔肌与雕塑般扭转的腰胯，完全是《大卫》和西斯廷先知的同款人体！",
+                "**左侧诡异道具暗藏玄机**：画左侧挂着两张**戏剧面具**（一张丑陋一张俊美）、装满箭的箭袋和一碗花——暗喻「世俗肉欲之爱虚幻如戏、终会凋零」，只有理性高洁的爱才永恒。",
+                "**被遮羞 300 年才洗回原貌**：16 世纪美第奇公爵觉得维纳斯太露骨，命画师往她身上强行涂了大块绿布遮体，直到 1850 年代修复师才把后涂的“遮羞布”洗掉！"
+              ],
+              story: "米开朗基罗一辈子最讨厌画油画（曾放狠话“油画是娘们儿和懒汉干的活”），但为了好哥们银行家贝蒂尼的新婚卧室，他破例亲手画了一张 1:1 巨幅素描底稿，交给自己最欣赏的怪才画师庞托尔莫上色！画刚完工就被垂涎美色的佛罗伦萨暴君亚历山德罗·德·美第奇强行夺走，后来又在反宗教改革道德审查中被强加衣裙遮羞，堪称全馆最具戏剧八卦的一幅油画。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "6/7 · 大卫圆厅翼廊油画：布龙齐诺《基督下十字架 / 哀悼基督》",
+              meta: "Deposizione di Cristo · Agnolo Bronzino · 约 1561 · 木板油画 · 大卫圆厅侧翼",
+              keywords: "布龙齐诺 Bronzino 哀悼基督 下十字架 大卫圆厅 两翼 油画 样式主义",
+              img: "assets/art/acc_bronzino_deposition.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：美第奇首席御用画师布龙齐诺", "📍 展位：大卫圆厅侧翼展廊（Ali della Tribuna）"],
+              finder: "站在《大卫》圆厅往左右两翼展廊走几步，满墙 16 世纪佛罗伦萨巨幅祭坛画里最冷峻华丽的一幅！",
+              looks: [
+                "**瓷器般冰冷的「样式主义」**：看耶稣宛如大理石雕像般冰冷光滑的躯体，与周围人物亮蓝、玫红、柠檬黄的高饱和金属色衣袍——这正是美第奇宫廷最迷恋的高冷审美！",
+                "**人物一眼认清**：怀抱耶稣的是圣母玛利亚，右侧低头托住耶稣左臂的是抹大拉，周围拥挤着泪眼婆娑的使徒与天使，整幅画几乎不留一丝天空空隙。"
+              ],
+              story: "为什么大卫左右两翼要挂布龙齐诺、阿洛里、桑蒂·迪·蒂托这批 16 世纪画家的巨幅油画？馆方特意策展让你看完《大卫》立刻看懂「米开朗基罗的后劲有多猛」——布龙齐诺是庞托尔莫的养子兼高徒、科西莫一世大公首席御用画师，他笔下每一个人物紧绷的肌肉线条和雕塑般冷艳的轮廓，全都深深打上了眼前这座《大卫》的烙印。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: false,
+              fast: false,
+              title: "7/7 · 大卫圆厅翼廊油画：亚历山德罗·阿洛里《圣母领报》",
+              meta: "Annunciazione · Alessandro Allori · 1572–1578 · 木板油画 · 大卫圆厅侧翼",
+              keywords: "阿洛里 Alessandro Allori 圣母领报 大卫圆厅 侧翼 油画",
+              img: "assets/art/acc_allori_annunciation.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：阿洛里（布龙齐诺义子兼继承人）", "📍 展位：大卫圆厅侧翼展廊"],
+              finder: "大卫圆厅左右翼廊中另一幅极精致的巨幅祭坛画：左侧手持雪白百合花的大天使加百列脚踏云团降临，右侧红蓝长袍圣母举起双手吃惊回望。",
+              looks: [
+                "**细节控狂喜的日常小物**：低头看圣母脚边的编织针线篮、精美绸缎褶皱与书桌雕花——16 世纪后期反宗教改革要求宗教画必须让普通信众一看就懂、贴近生活！",
+                "**色彩与手势戏**：加百列高举象征纯洁的白百合，圣母张开双臂既有惊诧又有谦卑顺服，人物比例依然带着米开朗基罗式的厚重体格。"
+              ],
+              story: "亚历山德罗·阿洛里自幼丧父，被大画家布龙齐诺收为义子倾囊相授，后来成为美第奇大公御用画师与艺术学院核心导师。在大卫圆厅两翼把他的《圣母领报》《圣母加冕》与布龙齐诺、桑蒂·迪·蒂托的《下十字架》并列展出，完整呈现出佛罗伦萨在米开朗基罗去世后如何把雕塑力量转化为画布上的庄严仪式感。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "z2",
+          num: "③",
+          name: "【馆区A】巴托里尼石膏厅 · 金底圣像画厅 · 美第奇古乐器馆",
+          shortName: "A·石膏/金底画/乐器",
+          it: "Gipsoteca Bartolini · Sale del '200/'300 · Strumenti Musicali",
+          floor: "学院美术馆 · 地面层东/西侧翼 + 二楼哥特金底厅",
+          timeFast: "30 分钟",
+          timeFull: "55 分钟",
+          keywords: "石膏模型 巴托利尼 信任上帝 金底画 生命之树 乔托 塔代奥加迪 奥尔卡尼亚 洛伦佐莫纳科 斯特拉迪瓦里 钢琴 克里斯托福里",
+          origin: "90% 的游客拍完《大卫》就直接出门，结果错过了学院美术馆另外三大世界级宝藏：① 满墙莫兰迪灰蓝的 19 世纪巴托里尼石膏雕塑厅；② 全球藏量最全的 13–14 世纪金箔祭坛画展厅（含二楼）；③ 收藏 1690 斯特拉迪瓦里绝世提琴与现代钢琴发明者真品的古乐器馆！",
+          arts: [
+            {
+              must: true,
+              fast: true,
+              title: "1/8 · 巴托里尼石膏像大厅全景（Gipsoteca）",
+              meta: "Gipsoteca Lorenzo Bartolini · 19 世纪 · 数百尊原寸石膏半身像与群雕",
+              keywords: "石膏 巴托利尼 Gipsoteca 金属点 翻模 雕塑工坊 马基雅维利",
+              img: "assets/art/gipsoteca_bartolini.jpg",
+              relations: ["🎨 作者：洛伦佐·巴托利尼 & 潘帕洛尼", "🏛️ 空间：原圣马太医院女病房"],
+              finder: "从《大卫》圆厅右侧拱门拐入淡蓝绿色长大厅，整面阶梯架排满雪白石膏像（全馆最安静、最出片的宝藏厅！）。",
+              looks: [
+                "**凑近看石膏像脸上的「小黑钉」**：千万别以为那是雀斑！那是 19 世纪雕塑工坊往大理石转刻时的「三维坐标定位钉（repères）」，学徒用三脚卡尺量每个黑钉的深浅一毫米不差复刻到石头上！",
+                "**顺手找熟人**：展厅里藏着《马基雅维利》立像以及广场雕塑《布鲁内莱斯基》《阿诺尔福》的 1:1 原始石膏母本，还有 19 世纪浪漫主义油画挂在四壁！"
+              ],
+              story: "在没有 3D 扫描仪的 19 世纪，欧洲皇室名流不用天天枯坐画室当模特，雕塑家也能凿出分毫不差的大理石肖像？秘密全在这间 19 世纪雕塑大师洛伦佐·巴托里尼（佛罗伦萨美院教授）的真实工坊复原厅里：大师先用泥塑抓准神态、翻成石膏像并钉满金属坐标钉，再交给工坊技师按坐标点阵打坯、自己最后精修收刀，宛如两百年前的「手工 3D 打印机」！",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "2/8 · 石膏厅代表作：巴托里尼《信任上帝》",
+              meta: "La Fiducia in Dio · Lorenzo Bartolini · 1835 · 石膏/大理石代表作",
+              keywords: "巴托里尼 信任上帝 La Fiducia in Dio 裸女 跪姿 石膏厅",
+              img: "assets/art/acc_bartolini_fiducia.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：洛伦佐·巴托里尼", "💡 理念：反抗僵硬古典，追求自然真实美"],
+              finder: "在巴托里尼石膏大厅重点展区中，寻找那尊双膝跪地、双手交叠置腿、抬头微张双唇凝望上苍的纯洁少女雕像。",
+              looks: [
+                "**极简却直击灵魂的线条**：没有任何繁复衣褶或道具，全靠柔润脊背弧线、微仰脖颈与安静交叠的手指表达「历经丧亲后把灵魂交付上天」的静谧哀伤。",
+                "**真人模特灵感**：据说巴托里尼是在画室休息时，偶然瞥见一位疲惫的女模特无意间双膝跪地仰头喘息的瞬间，立刻喊她别动，定格成 19 世纪意大利最动人的雕塑之一！"
+              ],
+              story: "1833 年米兰一位年轻丧夫的贵族夫人委托巴托里尼为亡夫做一座悼念雕像。巴托里尼没有雕惯常的哭泣天使，而是用一尊赤身纯洁、跪地抬头仰望天穹的少女象征「灵魂赤诚坦荡地信任上帝」。大理石成品现藏米兰波尔迪·佩佐利博物馆，而学院美术馆里这尊石膏厅作品正是巴托里尼打破冷冰冰新古典教条、开启「自然主义雕塑」的成名宣言。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "3/8 · 金底祭坛画镇厅奇观：帕奇诺·迪·博纳圭达《生命之树》",
+              meta: "Albero della Vita · Pacino di Bonaguida · 约 1305–1310 · 金箔木板蛋彩 · 248×151cm",
+              keywords: "生命之树 帕奇诺 金底画 14世纪 圣经 连环画 48圆章",
+              img: "assets/art/acc_pacino_tree.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：帕奇诺（乔托同时代佛罗伦萨大师）", "📖 蓝本：圣波拿文图拉《生命之树》神学书"],
+              finder: "进入「13–14 世纪金底祭坛画展区（Duecento & Trecento）」，一幅尖顶巨型金箔画瞬间吸睛：被钉十字架的耶稣化身一棵参天大树，左右伸出 12 根树枝挂满 48 枚小圆章！",
+              looks: [
+                "**中世纪超高清「圣经连环画」**：最底部画的是亚当夏娃创世纪与偷吃禁果；沿着十字架树干往上长出 12 根枝桠，挂着 **48 枚迷你圆章**，像电影胶片一样演完耶稣诞生、奇迹、受难到复活，最顶端是天堂金色宝座！",
+                "**看懂纯金背景的秘密**：中世纪教堂没电灯，画家在木板上贴满真金箔，摇曳烛光一照整面墙金碧辉煌，仿佛天国降临！"
+              ],
+              story: "在普通人不识字的 1300 年代，大教堂和修道院的祭坛画就是最直观的「图文电子书」。这幅受方济各会神学家圣波拿文图拉著作启发画出的《生命之树》，构思奇绝到像一张中世纪「神学思维导图」：每根树枝挂 4 颗果实（对应 4 个圣经场景），树顶还飞着一只用嘴啄破胸口用鲜血喂雏鸟的**鹈鹕**——中世纪欧洲人深信鹈鹕会自残喂雏，因此把它奉为耶稣流血救世的最高图腾！",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: false,
+              fast: false,
+              title: "4/8 · 乔托大弟子神作：塔代奥·加迪《圣十字圣器室连环画板》",
+              meta: "Formelle dell'armadio di Santa Croce · Taddeo Gaddi · 约 1335 · 四叶花形金底木板",
+              keywords: "塔代奥加迪 Taddeo Gaddi 乔托 弟子 圣十字教堂 圣方济各 四叶花",
+              img: "assets/art/acc_taddeo_gaddi.jpg",
+              imgContain: true,
+              relations: ["👨‍🏫 师承：跟随乔托 24 年的首席大弟子", "⛪ 原址：佛罗伦萨圣十字教堂圣器室橱柜门"],
+              finder: "14 世纪佛罗伦萨厅中一整排极其醒目的**四叶花边框（Quatrefoil）**小型金底连环画，左右对比讲述耶稣生平与圣方济各神迹！",
+              looks: [
+                "**寻找最著名那一格「教宗之梦」**：教宗英诺森三世躺在红被窝里睡觉，梦见摇摇欲坠的拉特兰大教堂，而穿棕色粗布袍的小修士圣方济各正用瘦弱肩膀死死扛住整座教堂！",
+                "**为什么它很牛？**看画里人物不再像纸片人，床榻、建筑和衣褶都有了实打实的立体空间感——这就是乔托学派亲手终结中世纪平面画法的铁证！"
+              ],
+              story: "塔代奥·加迪是「西方绘画之父」乔托的教子兼跟班 24 年的首席大弟子。这组原本镶嵌在圣十字教堂圣器室大衣柜门上的四叶花彩画，把「圣方济各一生」与「耶稣一生」一一对称排布（证明圣方济各是“第二基督”）。哪怕历经近七百年，里面的金箔、朱红床幔与人物生动的微表情依然鲜活得像昨天刚画完。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: false,
+              fast: false,
+              title: "5/8 · 黑死病后的庄严金画：奥尔卡尼亚《圣灵降临三联画》",
+              meta: "Pentecoste · Andrea di Cione（Orcagna）· 约 1362–1365 · 金底木板三联画",
+              keywords: "奥尔卡尼亚 Orcagna 圣灵降临 三联画 黑死病 金底画",
+              img: "assets/art/acc_orcagna_pentecost.jpg",
+              relations: ["🎨 作者：奥尔卡尼亚（14 世纪中期佛罗伦萨头号大师）", "🕊️ 题材：圣灵化作白鸽与火舌降临"],
+              finder: "14 世纪金底画厅中一幅三拱尖顶的巨型金底三联祭坛画，正中央圣母居中高立，头顶白鸽散射出金色火焰光芒落向四周十二使徒！",
+              looks: [
+                "**寻找使徒头顶的「小火苗」**：每个使徒头顶都跳动着一簇金色火舌——按《使徒行传》，耶稣升天后第 50 天（五旬节）圣灵降临，门徒瞬间听懂并会说各国语言，开启全球传教！",
+                "**黑死病后的美学大逆转**：1348 年佛罗伦萨刚被黑死病夺去一半人口，市民吓坏了，奥尔卡尼亚的画风也从乔托的世俗亲切回归庄严、肃穆、充满威严感的金色仪式感。"
+              ],
+              story: "奥尔卡尼亚（本名安德烈亚·迪·乔内，绰号意思是“大天使”）是黑死病浩劫之后佛罗伦萨全能第一人——集画家、雕塑家与建筑师于一身（圣米歇尔教堂的大理石祭坛就是他的神作）。看这幅《圣灵降临》，红蓝橙金的鲜艳长袍在三联金箔拱门下宛如彩色宝石，威严感拉满。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "6/8 · 国际哥特华丽巅峰：洛伦佐·莫纳科《奥利维托山祭坛画》等金画群",
+              meta: "Pala di Monte Oliveto · Lorenzo Monaco · 1410 · 二楼/哥特金底厅核心",
+              keywords: "洛伦佐莫纳科 Lorenzo Monaco 国际哥特 金底画 二楼 祭坛画",
+              img: "assets/art/acc_lorenzo_monaco.jpg",
+              imgContain: true,
+              relations: ["🎨 作者：修士画家洛伦佐·莫纳科", "✨ 风格：国际哥特（International Gothic）极致优雅"],
+              finder: "顺楼梯上二楼（First Floor）或哥特展厅即可见到一整排极其精致繁复的金色尖顶祭坛画——洛伦佐·莫纳科是学院美术馆二楼绝对主角！",
+              looks: [
+                "**一眼认出「国际哥特」**：像丝绸一样层层波浪卷曲的垂坠衣褶、用天价阿富汗青金石磨出的**极品宝蓝色**圣母斗篷、拉长优雅如仙子般的人物身姿！",
+                "**中世纪最后的黄金晚霞**：画于 1410 年，短短十几年后马萨乔与透视学就会横扫佛罗伦萨，这正是哥特金底艺术谢幕前最璀璨的一次回光返照！"
+              ],
+              story: "洛伦佐·莫纳科本身就是佛罗伦萨天使修道院的卡玛尔多利会修士（Monaco 意即“修士”），也是早期文艺复兴巨匠安杰利科修士的灵感前辈。由于修道院极富足，他舍得用最昂贵的纯金箔打底、青金石调蓝、细腻如微雕般在金箔上敲出蕾丝光环，上二楼看这一整厅金光闪闪的祭坛画，人极少、氛围安静得像私人宫殿。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "7/8 · 美第奇古乐器馆镇馆之宝：斯特拉迪瓦里 1690《美第奇中提琴》",
+              meta: "Tenor Viola 'Medici' · Antonio Stradivari · 1690 · 恒温玻璃柜",
+              keywords: "斯特拉迪瓦里 Stradivarius 提琴 美第奇 古乐器馆 弦乐五重奏",
               img: "assets/art/medici_viola.jpg",
               imgContain: true,
-              relations: ["💰 金主：美第奇王子费迪南多", "🎻 制琴大师：安东尼奥·斯特拉迪瓦里"],
-              finder: "穿过主展厅通往出口侧的“古乐器馆（Museo degli Strumenti Musicali）”，恒温独立玻璃柜中。",
+              relations: ["💰 金主：美第奇大王子费迪南多", "🎻 制琴之神：安东尼奥·斯特拉迪瓦里"],
+              finder: "地面层独立展翼「古乐器馆（Museo degli Strumenti Musicali）」，暗灯光恒温玻璃柜 C 位——凑近看琴背镶嵌的美第奇六圆球家族徽章！",
               looks: [
-                "1690 年美第奇中提琴：琴头与侧板带精美漆面，被誉为保存最完好的斯特拉迪瓦里之一。",
-                "克里斯托福里制椭圆形羽管键琴：正是这位美第奇宫廷技师在佛罗伦萨发明了现代钢琴。",
-                "旁边多媒体屏可看音色与结构解析：不用专业乐理也能听懂巴洛克宫廷音色。"
+                "**全球罕见「原装未改」孤品**：绝大部分斯特拉迪瓦里提琴在 19 世纪都被拉长了琴颈以适应现代交响乐，唯独这把 1690 年美第奇中提琴 330 多年从未拆改，保留了制琴之神最原始的手工漆面与音色结构！",
+                "**看展厅多媒体与周边古琴**：同馆还藏有斯特拉迪瓦里 1690 大提琴与制琴师祖师爷阿马蒂（Niccolò Amati）1650 大提琴！"
               ],
-              story: "美第奇末代大王子费迪南多是个不爱江山爱音乐的骨灰级发烧友：1690 年他豪掷千金向克雷莫纳制琴之神安东尼奥·斯特拉迪瓦里定制了一整套皇家弦乐五重奏，眼前这把带有美第奇盾徽的次中音中提琴历经三百多年仍未更换过原装琴颈，是全球保存最完好的斯特拉迪瓦里无价孤品！不仅如此，王子还把帕多瓦乐器巨匠克里斯托福里挖到佛罗伦萨宫廷发工资搞研发——克里斯托福里嫌传统羽管键琴只能弹出同一种音量，硬是在这里发明出用小木槌敲弦、能自由控制轻重强弱音（gravicembalo col piano e forte）的机器，这正是今天全世界所有现代钢琴（Piano）的亲祖宗！",
+              story: "美第奇末代大王子费迪南多是个不爱江山爱音乐的顶级发烧友：1690 年他豪掷千金向克雷莫纳制琴之神斯特拉迪瓦里定制了一整套皇家弦乐五重奏（含中提琴、大提琴、小提琴），用象牙、乌木与珍珠母在琴身上镶嵌美第奇王徽。如今哪怕一把普通斯特拉迪瓦里拍卖价都动辄上千万欧元，而眼前这把原装无改的皇家孤品更是彻头彻尾的无价之宝。",
+              links: [
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "8/8 · 现代钢琴诞生之地：克里斯托福里 1700 前乌木羽管键琴 & 钢琴发明史",
+              meta: "Clavicembalo d'ebano / Spinetta ovale · Bartolomeo Cristofori · 约 1690–1700",
+              keywords: "克里斯托福里 Bartolomeo Cristofori 钢琴 发明者 羽管键琴 椭圆形 古乐器馆",
+              img: "assets/art/acc_cristofori_spinet.jpg",
+              relations: ["🎹 发明家：巴托洛梅奥·克里斯托福里（现代钢琴之父！）", "💰 资助者：美第奇大王子费迪南多"],
+              finder: "就在斯特拉迪瓦里提琴同一个古乐器馆内，陈列着全乌木雕花长琴身羽管键琴、稀世椭圆形羽管键琴，以及现代钢琴击弦机原理展示！",
+              looks: [
+                "**黑键白键颜色居然是反的！**仔细看 1700 年前乌木键琴的键盘：主音键是深色乌木、半音键是象牙白，刚好和今天现代钢琴黑白相反！",
+                "**这里就是现代钢琴（Piano）的老家**：全世界的 Piano 这个词，就诞生在佛罗伦萨美第奇宫廷——克里斯托福里发明了能随手指力道发出**轻音（Piano）与强音（Forte）**的木槌击弦机，全称 Pianoforte！"
+              ],
+              story: "在 1700 年之前，欧洲贵族弹的羽管键琴是用鸟羽拨动琴弦，不管你用力砸还是轻轻按，发出的音量永远一模一样，毫无情绪起伏。美第奇大王子把帕多瓦天才技师克里斯托福里挖到佛罗伦萨发高薪搞研发，他就在美第奇宫廷作坊里苦思冥想，发明出用皮革小木槌敲弦、敲完立刻自动反弹的精妙击弦结构——彻底改写了后来莫扎特、贝多芬、肖邦与全人类的音乐史！",
               links: [
                 { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/collections/" }
               ]
@@ -320,7 +644,7 @@
         },
         {
           id: "z3",
-          num: "③",
+          num: "④",
           name: "【馆区B】布鲁内莱斯基大穹顶（463级登顶）",
           shortName: "B·百花大穹顶",
           it: "Cupola del Brunelleschi（入口：Porta della Mandorla 杏仁门）",
@@ -375,7 +699,7 @@
         },
         {
           id: "z4",
-          num: "④",
+          num: "⑤",
           name: "【馆区B】圣母百花大教堂博物馆（真迹宝库）",
           shortName: "B·大教堂博物馆",
           it: "Museo dell'Opera del Duomo",
@@ -452,7 +776,7 @@
         },
         {
           id: "z5",
-          num: "⑤",
+          num: "⑥",
           name: "【馆区B】圣雷帕拉塔地宫 · 主教堂内部 · 洗礼堂",
           shortName: "B·地宫主堂洗礼堂",
           it: "Cripta di Santa Reparata · Cattedrale · Battistero",
