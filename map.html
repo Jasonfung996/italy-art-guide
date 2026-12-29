@@ -361,6 +361,10 @@ function esc(s) {
     .replace(/'/g, "&#39;");
 }
 
+function richText(s) {
+  return esc(s).replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+}
+
 function safeHref(url) {
   const s = String(url || "").trim();
   if (/^(https:\/\/|index\.html|map\.html|food\.html|phrases\.html|landmarks\.html|colosseum\.html|borghese\.html|vatican\.html|florence\.html|uffizi\.html|milan\.html|credits\.html)/i.test(s)) {
@@ -664,16 +668,16 @@ function openDetailSheet(id) {
 
     ${p.img ? `<img class="sheet-img" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ""}
 
-    <div class="rule-banner">${esc(p.warn)}</div>
+    <div class="rule-banner">${richText(p.warn)}</div>
 
     <div class="look-box">
       <h4>👀 现场导游讲给你听（看点 / 必点 / 实操细节）</h4>
-      <ul>${p.looks.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+      <ul>${p.looks.map((l) => `<li>${richText(l)}</li>`).join("")}</ul>
     </div>
 
     <div class="sheet-story">
       <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 幕后历史与人文背景</strong>
-      ${esc(p.story)}
+      ${richText(p.story)}
     </div>
 
     <div class="dock-actions" style="margin-top:12px;">
@@ -977,7 +981,7 @@ function renderIndoor() {
       </div>
       <h1 style="margin-top:6px;font-size:19px;">${esc(v.title)}</h1>
       <p class="hero-sub" style="margin-bottom:8px;">${esc(v.subtitle)}</p>
-      <div class="rule-banner">${esc(v.alert)}</div>
+      <div class="rule-banner">${richText(v.alert)}</div>
       ${currentIndoorId === "colosseum" ? `<button class="d-btn gold" style="width:100%;margin-top:6px;" onclick="switchMainMode('gps');selectView('forum')">📍 切到「斗兽场&广场内部」真 GPS 地图（10处实地参考点）</button>` : ""}
     </div>
 
@@ -1009,11 +1013,11 @@ function renderIndoor() {
         ${activeRoom.img ? `<img src="${esc(activeRoom.img)}" alt="${esc(activeRoom.title)}" loading="lazy">` : ""}
         <div class="look-box">
           <h4>👀 站在这里看什么（照着找绝不白来）</h4>
-          <ul>${activeRoom.looks.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+          <ul>${activeRoom.looks.map((l) => `<li>${richText(l)}</li>`).join("")}</ul>
         </div>
         <div class="sheet-story">
           <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 现场导游背景</strong>
-          ${esc(activeRoom.story)}
+          ${richText(activeRoom.story)}
         </div>
         <div class="dock-actions">
           <button class="d-btn" ${activeIdx > 0 ? "" : "disabled style='opacity:.38'"} onclick="stepIndoorRoom(-1)">‹ 上一厅</button>

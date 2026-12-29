@@ -27,8 +27,8 @@
         <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清空搜索">✕</button>
       </div>
       <div class="mode-bar">
-        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（两馆约 2.5h）</button>
-        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（两馆约 4h）</button>
+        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（8件核心·约2.5h）</button>
+        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（12件全收录·约4h）</button>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -202,33 +202,14 @@
           arts: [
             {
               must: true,
-              title: "米开朗基罗《大卫》（真迹）",
-              meta: "David · Michelangelo Buonarroti · 1501–1504 · 卡拉拉大理石 · 高 5.17 米（含底座）",
-              keywords: "David 大卫 米开朗基罗 Tribuna 圆厅 弹弓 歌利亚",
-              img: "assets/art/michelangelo_david.jpg",
-              imgContain: true,
-              relations: ["💰 金主：大教堂工程管理机构/羊毛行会", "🎨 作者：米开朗基罗（26岁）", "⚔️ 参与雕像选址讨论的艺术家：达·芬奇（曾参与选址辩论）"],
-              finder: "沿俘虏长廊笔直走到尽头采光圆厅正中央，抬头仰视；务必走到右后方与正面 45° 观察。",
-              looks: [
-                "紧锁双眉向左远眺：不是打完胜仗，而是迎战巨人歌利亚前 1 秒的蓄力。",
-                "故意放大右手与头颅：原计划放教堂屋顶，为抵消仰视透视变形而夸张比例。",
-                "右手背暴起青筋与右腿支撑柱：站到右侧近看，肌理与血管逼真如活人。"
-              ],
-              story: "这块重达数吨的卡拉拉大理石其实是个被两任雕塑家凿坏、在院子里风吹雨打躺了整整 40 年的「废料」，因为厚度极窄，全城大师都不敢接手。26 岁的米开朗基罗接下挑战，用极致压缩的侧身蓄力姿势，硬生生把废石雕成了人类雕塑史上的巅峰。原本大家计划把大卫吊上百花大教堂屋顶扶壁（所以他故意把右手和头颅雕大以抵消仰视透视），但包括达·芬奇、波提切利在内的选址委员会看完真迹惊为天人，经过委员会讨论与不同位置方案争论后，最终定址领主广场市政厅门口当城市守护神，直到 1873 年才迁入学院美术馆防风避雨。",
-              links: [
-                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8D%AB_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
-                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" }
-              ]
-            },
-            {
-              must: true,
-              title: "《掠夺萨宾妇女》（原寸泥塑模）",
+              fast: true,
+              title: "1/3 · 入口巨像厅：《掠夺萨宾妇女》（原寸泥塑母本）",
               meta: "Ratto delle Sabine · Giambologna · 1582 · 原始泥塑模型 · 巨像厅正中",
               keywords: "掠夺萨宾妇女 詹博洛尼亚 巨像厅 Sala del Colosso 蛇形构图",
               img: "assets/art/rape_sabine.jpg",
               imgContain: true,
               relations: ["💰 金主：美第奇大公弗朗切斯科一世", "🎨 作者：詹博洛尼亚", "🔗 风格：样式主义螺旋构图巅峰"],
-              finder: "一进学院美术馆的第一个大厅（巨像厅）正中央，领主广场凉廊大理石版的原始 1:1 泥塑母本。",
+              finder: "一进学院美术馆的第一个大厅（巨像厅 Sala del Colosso）正中央——按真实步行顺序最先看到的就是它（领主广场凉廊大理石版的原始 1:1 泥塑母本）。",
               looks: [
                 "三个人物拧成一根螺旋火炬：老父跪底、壮汉居中、少女托举到顶。",
                 "没有“唯一正面”：绕行一圈 360°，每个角度都能看到完整的戏剧张力。",
@@ -241,15 +222,15 @@
               ]
             },
             {
-              must: false,
-              keepInFast: true,
-              title: "米开朗基罗《四座未完成的俘虏》",
+              must: true,
+              fast: true,
+              title: "2/3 · 俘虏长廊：米开朗基罗《四座未完成的俘虏》",
               meta: "I Prigioni（四奴隶）· Michelangelo · 1519–1534 · 大理石 · 俘虏长廊两侧",
               keywords: "俘虏 奴隶 Prigioni 未完成 non-finito 尤利乌斯二世 陵墓",
               img: "assets/art/michelangelo_prisoners.jpg",
               imgContain: true,
               relations: ["💰 金主：教皇尤利乌斯二世（陵墓计划）", "🎨 作者：米开朗基罗", "💡 理念：灵魂早已藏在石头里"],
-              finder: "从巨像厅通往《大卫》的宽阔长廊左右两侧，一共四座：觉醒者、年轻奴隶、大胡子奴隶、阿特拉斯。",
+              finder: "从巨像厅穿过拱门即步入通往《大卫》的宽阔长廊，左右两侧夹道列阵四座：觉醒者、年轻奴隶、大胡子奴隶、阿特拉斯。",
               looks: [
                 "上半身被原石死死咬住：像活生生的人拼命从大理石里挣脱出来。",
                 "齿凿刻痕清晰可见：能直接看懂文艺复兴雕塑家如何一层层“剥出”人体。",
@@ -258,6 +239,27 @@
               story: "米开朗基罗早年在“伟大的洛伦佐”德·美第奇的雕塑花园里受训，一生坚信「雕像原本就活在石头里，雕塑家只是把多余的石料凿掉」。1505 年他接下教宗儒略二世宏伟陵墓的订单，却因教廷政治风波、经费缩水与西斯廷壁画插队，前前后后被这桩苦差折磨了整整 40 年（他本人称之为“陵墓悲剧”）。这四座原本用来衬托陵墓底座的《俘虏》半途停工，他去世后被侄子献给美第奇大公装点波波里花园的假山石窟，直到 1909 年迁入长廊，今天反而被尊为表现人类灵魂与宿命搏斗的「未完成美学（Non-finito）」最高神作。",
               links: [
                 { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A5%B4%E9%9A%B6_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" }
+              ]
+            },
+            {
+              must: true,
+              fast: true,
+              title: "3/3 · 采光圆厅压轴：米开朗基罗《大卫》（真迹）",
+              meta: "David · Michelangelo Buonarroti · 1501–1504 · 卡拉拉大理石 · 高 5.17 米（含底座）",
+              keywords: "David 大卫 米开朗基罗 Tribuna 圆厅 弹弓 歌利亚 三大卫对比",
+              img: "assets/art/michelangelo_david.jpg",
+              imgContain: true,
+              relations: ["💰 金主：大教堂工程管理机构/羊毛行会", "🎨 作者：米开朗基罗（26岁）", "⚔️ 跨城对照：罗马贝尔尼尼《大卫》"],
+              finder: "沿俘虏长廊笔直走到尽头采光圆厅（Tribuna）正中央，抬头仰视；务必顺时针绕行 360° 观察右后方与正面 45°。",
+              looks: [
+                "紧锁双眉向左远眺：不是打完胜仗，而是迎战巨人歌利亚前 1 秒的冷静蓄力。",
+                "**三大《大卫》跨城秒懂**：眼前米开朗基罗雕「**战前凝视**」→ 前两天罗马博尔盖塞贝尔尼尼雕「**甩石瞬间**」→ 多纳泰罗青铜《大卫》雕「**战后脚踩头颅**」（注：多纳泰罗版藏于巴杰罗国家博物馆，不在本馆）。",
+                "故意放大右手与头颅（原计划放教堂屋顶以抵消仰视透视），绕至右侧近看手背暴起青筋与血管。"
+              ],
+              story: "这块重达数吨的卡拉拉大理石其实是个被两任雕塑家凿坏、在院子里风吹雨打躺了整整 40 年的「废料」，因为厚度极窄，全城大师都不敢接手。26 岁的米开朗基罗接下挑战，用极致压缩的侧身蓄力姿势，硬生生把废石雕成了人类雕塑史上的巅峰。原本大家计划把大卫吊上百花大教堂屋顶扶壁（所以他故意把右手和头颅雕大以抵消仰视透视），但包括达·芬奇、波提切利在内的选址委员会看完真迹惊为天人，经过委员会讨论与不同位置方案争论后，最终定址领主广场市政厅门口当城市守护神，直到 1873 年才迁入学院美术馆防风避雨。",
+              links: [
+                { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%8D%AB_(%E7%B1%B3%E5%BC%80%E6%9C%97%E5%9F%BA%E7%BD%97)" },
+                { label: "🏛️ 官网馆藏", url: "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/" }
               ]
             }
           ]
@@ -272,11 +274,12 @@
           timeFast: "15 分钟",
           timeFull: "30 分钟",
           keywords: "石膏模型 巴托利尼 Gipsoteca 古乐器 斯特拉迪瓦里 钢琴 学院美术馆",
+          optional: true,
           origin: "学院美术馆本就是 1784 年建成的美院教学馆，因此藏有 19 世纪雕塑大师巴托利尼的整间石膏翻模工坊，以及美第奇大公宫廷乐团的顶级古乐器藏品。",
           arts: [
             {
               must: false,
-              keepInFast: true,
+              fast: false,
               title: "巴托利尼石膏像大厅（Gipsoteca）",
               meta: "Gipsoteca Lorenzo Bartolini · 19 世纪 · 数百尊原寸石膏半身像与群雕",
               keywords: "石膏 巴托利尼 Gipsoteca 金属点 翻模 雕塑工坊",
@@ -295,6 +298,7 @@
             },
             {
               must: false,
+              fast: false,
               title: "斯特拉迪瓦里“美第奇”中提琴 & 最早古钢琴",
               meta: "Tenor Viola 'Medici' · Antonio Stradivari · 1690 / Cristofori 羽管键琴",
               keywords: "斯特拉迪瓦里 Stradivarius 提琴 古钢琴 克里斯托福里 美第奇乐器",
@@ -330,6 +334,7 @@
           arts: [
             {
               must: true,
+              fast: true,
               title: "布鲁内莱斯基双壳大穹顶 & 俯瞰佛罗伦萨",
               meta: "Cupola di Santa Maria del Fiore · Filippo Brunelleschi · 1420–1436 · 高 114.5 米",
               keywords: "百花大教堂 穹顶 砖壳 佛罗伦萨全景 乔托钟楼",
@@ -349,6 +354,7 @@
             },
             {
               must: true,
+              fast: true,
               title: "穹顶巨幅湿壁画《末日审判》（近距离环廊）",
               meta: "Giudizio Universale · Giorgio Vasari & Federico Zuccari · 1572–1579 · 约 3600㎡",
               keywords: "末日审判 瓦萨里 祖卡里 穹顶壁画 湿壁画 地狱 天堂",
@@ -383,6 +389,7 @@
           arts: [
             {
               must: true,
+              fast: true,
               title: "吉贝尔蒂《天堂之门》（真迹原件）",
               meta: "Porta del Paradiso · Lorenzo Ghiberti · 1425–1452 · 镀金青铜 · 高 5.2 米",
               keywords: "天堂之门 吉贝尔蒂 洗礼堂 东门 青铜浮雕 原件",
@@ -403,6 +410,7 @@
             },
             {
               must: true,
+              fast: true,
               title: "米开朗基罗《班迪尼哀悼基督》（晚年自像）",
               meta: "Pietà Bandini · Michelangelo Buonarroti · 1547–1555 · 大理石 · 高 2.26 米",
               keywords: "哀悼基督 Pieta 班迪尼 米开朗基罗 晚年 尼哥底母 自画像",
@@ -422,7 +430,7 @@
             },
             {
               must: false,
-              keepInFast: true,
+              fast: false,
               title: "多纳泰罗《忏悔的抹大拉的马利亚》",
               meta: "Maddalena penitente · Donatello · 1453–1455 · 彩绘白杨木雕 · 高 1.88 米",
               keywords: "多纳泰罗 Donatello 抹大拉 木雕 忏悔 大教堂博物馆",
@@ -458,6 +466,7 @@
           arts: [
             {
               must: true,
+              fast: true,
               title: "圣雷帕拉塔地宫 & 布鲁内莱斯基墓",
               meta: "Cripta di Santa Reparata · 公元 5–13 世纪遗址 · 主教堂地下层",
               keywords: "圣雷帕拉塔 地宫 布鲁内莱斯基墓 马赛克 遗址",
@@ -476,7 +485,7 @@
             },
             {
               must: false,
-              keepInFast: true,
+              fast: false,
               title: "主教堂内墙：乌切洛《逆时针 24 小时大钟》与但丁壁画",
               meta: "Orologio di Paolo Uccello (1443) & 《但丁与神曲》 (1465)",
               keywords: "主教堂 乌切洛 逆时针钟 但丁 神曲 穹顶内观",

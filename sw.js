@@ -1,6 +1,6 @@
-/* Scoped Service Worker v21 — Vatican 48-Photo Ultra Guide + Borghese 38-Photo Guide */
+/* Scoped Service Worker v22 — GPT-Audited Full Integration (153 Photos + 30 Audio) */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v21`;
+const CACHE_NAME = `${SCOPE_PREFIX}v22`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -298,9 +298,11 @@ self.addEventListener("fetch", (event) => {
         return respondRangeIfNeeded(req, cached);
       }
       const netPromise = fetch(req)
-        .then((resp) => {
+        .then(async (resp) => {
           if (resp && resp.status === 200 && !hasRange && isAllowlisted) {
-            cache.put(canonicalUrl, resp.clone()).catch(() => {});
+            try {
+              await cache.put(canonicalUrl, resp.clone());
+            } catch (e) {}
           }
           return resp;
         })

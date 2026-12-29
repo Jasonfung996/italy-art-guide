@@ -27,8 +27,8 @@
         <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清空搜索">✕</button>
       </div>
       <div class="mode-bar">
-        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（三地约 2.5h）</button>
-        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（三地约 3.5h）</button>
+        <button class="seg-btn active" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（5件核心·赶预约防迟到）</button>
+        <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（7件全收录·含长廊与骸骨室）</button>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -86,11 +86,11 @@
             </div>
             <div class="char-card">
               <div class="char-head">🎨 拖延症天才：达·芬奇 vs 修道院院长</div>
-              达·芬奇画《最后的晚餐》经常一整天站在脚手架前发呆不动笔，院长向公爵告状。达·芬奇气定神闲回复：“我正在找犹大那张奸诈的脸，如果实在找不到，拿院长阁下的脸凑合也行！”院长从此再不敢催稿。
+              据瓦萨里《艺苑名人传》记载，达·芬奇画《最后的晚餐》常在脚手架前沉思良久不落笔，修道院长向公爵告状催工；相传达·芬奇巧妙回应，自己正苦寻叛徒犹大的面孔，若实在找不到就以院长作参考，此后院长便不再催促。
             </div>
             <div class="char-card">
               <div class="char-head">⚔️ 战火奇迹：1943 年二战轰炸与沙袋墙</div>
-              1943 年盟军空袭炸塌了感恩圣母堂食堂的屋顶与东墙，唯独被修道士提前用木架与厚沙袋死死护住的《最后的晚餐》北墙奇迹般屹立不倒，今天你看到的每一寸颜料都是死里逃生的国宝。
+              1943 年 8 月盟军空袭摧毁了感恩圣母堂食堂的屋顶与东墙，唯独提前用木架与厚沙袋加固防护的南北两端重要壁画（北墙《最后的晚餐》与南墙蒙托法诺《耶稣受难图》）奇迹般留存至今。
             </div>
           </div>
 
@@ -199,15 +199,16 @@
           arts: [
             {
               must: true,
-              title: "大理石尖塔森林 & 108.5米镀金圣母像（Madonnina）",
-              meta: "Terrazze & La Madonnina · 1386–1965 · 坎多利亚粉白大理石",
+              fast: true,
+              title: "大理石尖塔森林 & 108.5 米主尖塔顶的 4.16 米镀金圣母像（Madonnina）",
+              meta: "Terrazze & La Madonnina · 1386–1965 · 坎多利亚粉白大理石 · 圣母像高 4.16 米",
               keywords: "尖塔 飞扶壁 金圣母像 Madonnina 拳击手 坎多利亚大理石",
               img: "assets/art/milan_duomo.jpg",
               relations: ["💰 发起人：米兰公爵维斯孔蒂", "👑 催工者：拿破仑（1805在此加冕）"],
               finder: "乘电梯或爬楼登上第一层露台沿侧翼前行，再登中央屋脊抬头仰望最高主塔尖。",
               looks: [
                 "穿行在 135 座火焰哥特式尖塔之间：近看每根飞扶壁都雕满蕾丝般镂空石花与圣人像。",
-                "抬头锁定 108.5 米主塔尖的镀金圣母像：米兰传统曾规定全城建筑不许高于她。",
+                "抬头锁定 108.5 米主尖塔顶的 **4.16 米镀金圣母像（Madonnina）**：米兰传统曾规定全城建筑不许高于她。",
                 "彩蛋寻找：在尖塔与雕像群中藏着 20 世纪新增的拳击手、网球拍与墨索里尼时期现代雕塑。"
               ],
               story: "1386 年米兰霸主吉安·加莱亚佐·维斯孔蒂为向阿尔卑斯山以北的王室炫耀国力，特批免税开采马焦雷湖畔珍稀的坎多利亚粉白大理石，开挖运河船队日夜运石进城（年轻时的达·芬奇都曾帮米兰改良过运石水闸！）。然而历代法、德、意总建筑师天天为结构吵翻天，导致工期一拖五百年，连米兰方言都把永远干不完的烂尾活戏称为「大教堂工程（Fabbrica del Duomo）」。直到 1805 年拿破仑宣布要在殿内加冕为「意大利国王」，霸气下令法国国库垫资限时完工正立面（工匠还偷偷在屋顶尖塔雕了一尊拿破仑像拍马屁！），而最后一扇青铜大门直到 1965 年才正式落成。",
@@ -232,6 +233,7 @@
           arts: [
             {
               must: true,
+              fast: true,
               title: "马尔科·达格拉泰《被剥皮的圣巴托罗缪》",
               meta: "San Bartolomeo Scorticato · Marco d'Agrate · 1562 · 大理石 · 祭坛右侧",
               keywords: "圣巴托罗缪 剥皮 解剖 人皮 披肩 达格拉泰",
@@ -251,7 +253,7 @@
             },
             {
               must: false,
-              keepInFast: true,
+              fast: true,
               title: "地面黄铜太阳子午线 & 祭坛上方“红灯圣钉”",
               meta: "Meridiana Solare (1786) & Santo Chiodo（耶稣受难圣钉）",
               keywords: "子午线 十二星座 圣钉 红灯 达芬奇 升降机 彩窗",
@@ -277,7 +279,8 @@
           shortName: "③长廊与骸骨室",
           it: "Galleria Vittorio Emanuele II & San Bernardino alle Ossa",
           floor: "大教堂北侧（长廊）& 东侧步行 5 分钟（骸骨室）",
-          timeFast: "25 分钟",
+          optional: true,
+          timeFast: "赶预约可跳过",
           timeFull: "40 分钟",
           keywords: "埃马努埃莱二世长廊 Galleria 金牛 马赛克 圣贝纳迪诺 骸骨室 人骨教堂 周日关闭",
           specialBanner: "<strong>🦴 骸骨室开放硬规：</strong>圣贝纳迪诺骸骨室（<code>Piazza Santo Stefano</code>）免费参观，<strong>周日全天关闭</strong>！进入主教堂后往<strong>右手边偏门走廊</strong>走进去才是真正的人骨礼拜堂，请保持安静。",
@@ -286,6 +289,7 @@
           arts: [
             {
               must: true,
+              fast: false,
               title: "圣贝纳迪诺骸骨室（巴洛克人骨墙礼拜堂）",
               meta: "Ossario di San Bernardino alle Ossa · 1210 始建 · 1695 巴洛克重建 · 免费",
               keywords: "圣贝纳迪诺 骸骨室 人骨 骷髅 洛可可 偏门",
@@ -304,6 +308,7 @@
             },
             {
               must: true,
+              fast: false,
               title: "埃马努埃莱二世长廊（米兰客厅 & 踩金牛转圈）",
               meta: "Galleria Vittorio Emanuele II · Giuseppe Mengoni · 1865–1877",
               keywords: "二世长廊 玻璃穹顶 金牛 马赛克 普拉达 斯卡拉",
@@ -379,6 +384,10 @@
                   </ul>
                 </div>
               </div>
+              <div class="supper-head" style="margin-top:4px;">
+                <strong>⏱️ 进场 15 分钟黄金观察节奏（排队看完，进门直接照走）：</strong><br>
+                0–2分 站正中看三联窗与透视钉孔 → 2–5分 盯左侧犹大钱袋/盐罐与彼得小刀 → 5–8分 看右侧多马竖食指与腓力 → 8–11分 细看四组三人互动手势 → 11–13分 <strong>转身看南墙蒙托法诺《耶稣受难图》</strong> → 13–15分 放下手机静看北墙原作！
+              </div>
             </div>
           `,
           specialTone: "gold",
@@ -386,6 +395,7 @@
           arts: [
             {
               must: true,
+              fast: true,
               title: "达·芬奇《最后的晚餐》（15 分钟终极现场观察）",
               meta: "Il Cenacolo / L'Ultima Cena · Leonardo da Vinci · 1495–1498 · 460×880 cm · 食堂北墙",
               keywords: "最后的晚餐 达芬奇 犹大 盐罐 钱袋 彼得 小刀 单点透视 钉孔 感恩圣母堂",
@@ -397,7 +407,7 @@
                 "左二组揪出叛徒犹大：全员情绪爆发只有他猛然退进阴影，右手紧攥装 30 枚银币的钱袋，手肘撞翻桌上的盐罐（西方寓意厄运与背叛）。",
                 "找彼得腰后神秘小刀：白胡子彼得俯身向约翰打听叛徒，右手却在腰后暗暗反握一把尖刀，伏笔后来他挥刀砍伤抓捕者耳朵。"
               ],
-              story: "达·芬奇作画出了名的「强迫症+拖延症」：为了能像画油画一样慢条斯理地反复修改光影渐变，他大胆放弃了必须趁灰泥未干抢时间画完的传统湿壁画技法，改在干墙上自制蛋彩与油画混合颜料。修道院长嫌他画太慢天天去向米兰公爵告状，达·芬奇气得放话：「再催我，我就拿院长的脸当叛徒犹大的模特！」结果这幅神作刚完工 20 年就开始剥落；后来修道士嫌端菜绕远路，直接从耶稣脚下掏出一扇厨房小门把双脚凿掉；二战时盟军一颗炸弹炸塌食堂三面墙，唯独垒满沙袋保护的这面北墙奇迹幸存！",
+              story: "达·芬奇作画极具实验精神：为了能像画油画一样反复润色光影渐变，他大胆放弃了必须趁灰泥未干抢时间画完的传统湿壁画技法，改在干墙上自制蛋彩与油画混合颜料。据瓦萨里传记记载，修道院长嫌他进度太慢频频向公爵抱怨，达·芬奇机智反击称正苦寻犹大的脸、若找不到就借院长的面孔一用。结果这幅实验神作刚完工数十年便开始剥落；后来修道士嫌端菜绕远路，在耶稣脚下凿出厨房小门；1943 年二战盟军空袭摧毁了食堂屋顶与东墙，幸赖提前垒起木架与沙袋加固防护，南北两端的《最后的晚餐》与《耶稣受难图》均奇迹幸存！",
               links: [
                 { label: "📚 维基百科", url: "https://zh.wikipedia.org/wiki/%E6%9C%80%E5%90%8E%E7%9A%84%E6%99%9A%E9%A4%90_(%E8%BE%BE%C2%B7%E8%8A%AC%E5%A5%87)" },
                 { label: "🏛️ 官网介绍", url: "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/" }
@@ -405,7 +415,7 @@
             },
             {
               must: false,
-              keepInFast: true,
+              fast: true,
               title: "别忘了转身看对面南墙：蒙托法诺《耶稣受难图》",
               meta: "Crocifissione · Giovanni Donato da Montorfano · 1495 · 传统湿壁画 · 食堂南墙",
               keywords: "受难图 蒙托法诺 对面南墙 湿壁画 斯福尔扎 对比",

@@ -25,8 +25,8 @@
       <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="清除搜索">✕</button>
     </div>
     <div class="mode-bar">
-      <button class="seg-btn" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（150分钟）</button>
-      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（240分钟）</button>
+      <button class="seg-btn" id="btnFast" onclick="setMode('fast')">⚡ 精华速览（6处核心·约150分）</button>
+      <button class="seg-btn" id="btnFull" onclick="setMode('full')">🎨 深度全览（10处全收录·约215分）</button>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
   </div>
@@ -183,6 +183,7 @@ initVenueGuide({
           title: "帕拉蒂尼山皇宫遗址与北侧全景露台",
           meta: "公元 1 世纪 · 弗拉维宫 & 奥古斯都宫（Domus Flavia / Domus Augustana）",
           must: true,
+          fast: true,
           img: "assets/art/palatine_hill.jpg",
           keywords: "palatine 帕拉蒂尼 皇宫 露台 观景 法尔内塞花园",
           relations: ["💰金主：奥古斯都 / 图密善", "🏗️建筑师：拉比里乌斯", "👑地位：帝国权力最高点"],
@@ -202,6 +203,7 @@ initVenueGuide({
           title: "奥古斯都与利维亚之家（外围遗址）",
           meta: "公元前 1 世纪末 · 帝国初代元首私邸",
           must: false,
+          fast: false,
           img: "assets/art/house_of_augustus.jpg",
           keywords: "augustus livia 奥古斯都 壁画",
           relations: ["💰金主：奥古斯都", "🎨风格：庞贝第二风格湿壁画"],
@@ -236,6 +238,7 @@ initVenueGuide({
           title: "提图斯凯旋门（Arco di Tito）",
           meta: "公元 81 年 · 单拱大理石凯旋门",
           must: true,
+          fast: true,
           img: "assets/art/arch_titus.jpg",
           keywords: "titus 提图斯 凯旋门 七烛台 耶路撒冷",
           relations: ["💰金主：图密善皇帝（纪念亡兄提图斯）", "🏛️影响：巴黎凯旋门设计原型"],
@@ -254,6 +257,7 @@ initVenueGuide({
           title: "古罗马广场全景与农神庙八根石柱",
           meta: "公元前 5 世纪–公元 4 世纪 · 圣道核心遗址群",
           must: true,
+          fast: true,
           img: "assets/art/roman_forum.jpg",
           keywords: "roman forum 农神庙 元老院 塞维鲁 维斯塔贞女",
           relations: ["🏛️核心：元老院（Curia）+ 农神庙 + 维斯塔圣火坛", "⏳跨度：近千年层层叠建"],
@@ -273,6 +277,7 @@ initVenueGuide({
           title: "凯撒神庙与火化坛（Tempio del Divo Giulio）",
           meta: "公元前 29 年 · 屋大维为凯撒而建",
           must: true,
+          fast: false,
           img: "assets/art/temple_caesar.jpg",
           keywords: "caesar 凯撒 鲜花 火化 屋大维",
           relations: ["💰金主：奥古斯都（屋大维）", "🪦纪念：尤利乌斯·凯撒（公元前44年遇刺）"],
@@ -291,6 +296,7 @@ initVenueGuide({
           title: "马克森提乌斯巴西利卡（Basilica di Massenzio）",
           meta: "公元 308–312 年 · 古罗马最大公共大厅",
           must: true,
+          fast: false,
           img: "assets/art/basilica_maxentius.jpg",
           keywords: "maxentius 马克森提乌斯 巴西利卡 拱顶 藻井",
           relations: ["💰初建：马克森提乌斯", "⚔️接盘：宿敌君士坦丁大帝改名完工"],
@@ -323,6 +329,7 @@ initVenueGuide({
           title: "君士坦丁凯旋门（Arco di Costantino）",
           meta: "公元 315 年 · 高 21 米 · 古罗马最后一座凯旋门",
           must: true,
+          fast: false,
           img: "assets/art/arch_constantine.jpg",
           keywords: "constantine 君士坦丁 凯旋门 浮雕 图拉真 哈德良",
           relations: ["💰金主：罗马元老院献给君士坦丁大帝", "🧩特色：大量拆借前朝精雕「拼贴」"],
@@ -356,6 +363,7 @@ initVenueGuide({
           title: "斗兽场四层经典柱式外立面与二层环廊全景",
           meta: "公元 72–80 年 · 高 48.5 米 · 凝灰岩与混凝土巨构",
           must: true,
+          fast: true,
           img: "assets/art/colosseum_ext.jpg",
           keywords: "colosseum 斗兽场 外墙 柱式 拱门 铁钉孔",
           relations: ["💰金主：韦斯帕先与提图斯父子", "🏗️材料：10 万立方米蒂沃利凝灰岩"],
@@ -375,6 +383,7 @@ initVenueGuide({
           title: "地下层迷宫（Ipogeo）与古代升降机机关俯视",
           meta: "公元 1 世纪末图密善增建 · 15 条环形与纵向廊道",
           must: true,
+          fast: true,
           img: "assets/art/colosseum_hypogeum.jpg",
           keepInFast: true,
           keywords: "hypogeum ipogeo 地下层 升降机 猛兽 角斗士 沙地",
@@ -410,6 +419,7 @@ initVenueGuide({
           title: "Attico 顶层全景视野与古代巨型遮阳篷遗迹",
           meta: "距地面约 40 米 · 斗兽场最稀缺高空视角",
           must: true,
+          fast: true,
           img: "assets/art/colosseum_attic.jpg",
           keywords: "attico attic 顶层 全景 遮阳篷 舰队 水手",
           relations: ["⚓操作者：帝国米塞农舰队水手", "👁️视野：360° 俯瞰斗兽场全碗与古罗马广场"],
