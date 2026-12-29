@@ -192,6 +192,19 @@ body.modal-open { overflow: hidden; }
   width: 100%; height: 190px; object-fit: cover; border-radius: 12px;
   margin: 10px 0; background: #191613; filter: none !important;
 }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.photo-tile {
+  position: relative; border-radius: 11px; overflow: hidden; border: 1px solid var(--border);
+  background: #191613; padding: 0; margin: 0; cursor: zoom-in; display: block; width: 100%;
+}
+.photo-tile img { width: 100%; height: 150px; object-fit: cover; display: block; filter: none !important; }
+.photo-cap {
+  position: absolute; left: 6px; bottom: 6px; right: 6px;
+  background: rgba(16, 13, 10, 0.8); color: #FFFDF9;
+  font-size: 11.2px; font-weight: 700; padding: 3px 7px; border-radius: 7px;
+  text-align: left; line-height: 1.3; backdrop-filter: blur(4px);
+}
+.lightbox { z-index: 950 !important; }
 .sheet-dist {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
@@ -324,10 +337,10 @@ const CATS = [
   { id: "food", label: "🍽️餐厅正餐" },
   { id: "cafe", label: "☕咖啡小吃" },
   { id: "local", label: "🏠本地口碑" },
-  { id: "photo", label: "📸机位伴手礼" }
+  { id: "photo", label: "🛍️购物&机位" }
 ];
-const CAT_EMOJI = { sight: "🏛️", food: "🍽️", cafe: "☕", local: "🏠", photo: "📸" };
-const CAT_NAME = { sight: "景点/精准入口", food: "行程正餐", cafe: "咖啡/甜品/小吃", local: "本地口碑老馆", photo: "机位/伴手礼" };
+const CAT_EMOJI = { sight: "🏛️", food: "🍽️", cafe: "☕", local: "🏠", photo: "🛍️" };
+const CAT_NAME = { sight: "景点/精准入口", food: "行程正餐", cafe: "咖啡/甜品/小吃", local: "本地口碑老馆", photo: "购物/伴手礼/机位" };
 
 let mainMode = "gps";
 let currentViewGroup = "day";
@@ -457,11 +470,10 @@ function initMapIfNeeded() {
   map = L.map("leafletMap", { zoomControl: false, tap: true }).setView(v.center, v.zoom);
   L.control.zoom({ position: "topright" }).addTo(map);
 
-  const attachCarto = () => {
+  const attachOsmTiles = () => {
     tileErrorCount = 0;
-    activeTileLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
-      subdomains: "abcd",
+    activeTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
       maxZoom: 19
     });
     activeTileLayer.on("tileerror", () => {
@@ -469,15 +481,16 @@ function initMapIfNeeded() {
       if (!usingOsmFallback && tileErrorCount >= 3) {
         usingOsmFallback = true;
         if (activeTileLayer) map.removeLayer(activeTileLayer);
-        activeTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+        activeTileLayer = L.tileLayer("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap HOT</a>',
+          subdomains: "abc",
           maxZoom: 19
         }).addTo(map);
       }
     });
     activeTileLayer.addTo(map);
   };
-  attachCarto();
+  attachOsmTiles();
 
   routeLayer = L.layerGroup().addTo(map);
   markerLayer = L.layerGroup().addTo(map);
@@ -643,14 +656,42 @@ function stepPlace(delta) {
   renderMapMarkers(false);
 }
 
+function buildGooglePhotosUrl(p) {
+  const cleanName = String(p.name || "").replace(/[（(][^）)]*[）)]/g, "").trim();
+  const q = encodeURIComponent(`${cleanName} ${p.city || "Italy"}`);
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
 function openDetailSheet(id) {
   const p = DATA.places.find((x) => x.id === id);
   if (!p) return;
   const distStr = isUserPosFresh() ? formatStraightDist(haversineMeters(userPos.lat, userPos.lng, p.lat, p.lng)) : "";
   const isVis = visitedPlaces.has(p.id);
   const navUrl = buildNavUrl(p);
+  const gPhotosUrl = buildGooglePhotosUrl(p);
   const navLabel = p.travelMode === "transit" ? "🚆 Google Maps 公共交通导航" : "🧭 Google Maps 步行导航";
   const guideHref = safeHref(p.guideHref);
+  const isFood = ["food", "cafe", "local"].includes(p.cat);
+  const isShop = p.cat === "photo";
+  const lookHeading = isFood
+    ? "🍽️ 招牌经典必点（菜名 · 做法 · 参考价）"
+    : (isShop ? "🛍️ 必买招牌与挑选攻略" : "👀 现场必看核心细节");
+  const storyHeading = isFood
+    ? "🏠 餐厅环境与实地贴士"
+    : (isShop ? "🏠 门店位置与营业时间" : "📖 历史与人文背景");
+  const photoHtml = (p.img && p.envImg)
+    ? `<div class="photo-pair">
+         <button type="button" class="photo-tile" data-lb-src="${esc(p.img)}" data-lb-cap="${esc(p.dishCap || p.name + ' · 招牌经典食物')}">
+           <img src="${esc(p.img)}" alt="${esc(p.dishCap || p.name)}" loading="lazy">
+           <span class="photo-cap">🍽️ ${esc(p.dishCap || "招牌经典食物")}</span>
+         </button>
+         <button type="button" class="photo-tile" data-lb-src="${esc(p.envImg)}" data-lb-cap="${esc(p.envCap || p.name + ' · 餐厅/街区环境')}">
+           <img src="${esc(p.envImg)}" alt="${esc(p.envCap || p.name)}" loading="lazy">
+           <span class="photo-cap">🏠 ${esc(p.envCap || "餐厅/街区环境")}</span>
+         </button>
+       </div>`
+    : (p.img ? `<button type="button" class="photo-tile" style="margin:10px 0;" data-lb-src="${esc(p.img)}" data-lb-cap="${esc(p.name)}"><img class="sheet-img" style="margin:0;height:195px;" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><span class="photo-cap">🔍 点击放大 · ${esc(p.dishCap || p.envCap || p.name)}</span></button>` : "");
+
   document.getElementById("detailSheetBody").innerHTML = `
     <div class="sheet-handle"></div>
     <div class="sheet-header">
@@ -666,23 +707,25 @@ function openDetailSheet(id) {
       <button class="sheet-close" aria-label="关闭" onclick="closeSheet()">✕</button>
     </div>
 
-    ${p.img ? `<img class="sheet-img" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : ""}
+    ${photoHtml}
 
     <div class="rule-banner">${richText(p.warn)}</div>
 
     <div class="look-box">
-      <h4>👀 现场导游讲给你听（看点 / 必点 / 实操细节）</h4>
+      <h4>${lookHeading}</h4>
       <ul>${p.looks.map((l) => `<li>${richText(l)}</li>`).join("")}</ul>
     </div>
 
     <div class="sheet-story">
-      <strong style="color:var(--blue);display:block;margin-bottom:3px;">🎙️ 幕后历史与人文背景</strong>
+      <strong style="color:var(--blue);display:block;margin-bottom:3px;">${storyHeading}</strong>
       ${richText(p.story)}
     </div>
 
     <div class="dock-actions" style="margin-top:12px;">
       <a class="d-btn gold" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer">${navLabel}</a>
-      ${p.indoorId ? `<button class="d-btn blue" onclick="closeSheet();openIndoorFromMap('${esc(p.indoorId)}','${esc(p.indoorRoomId || "")}')">🏛️ 打开馆内参观卡</button>` : ""}
+      ${p.indoorId
+        ? `<button class="d-btn blue" onclick="closeSheet();openIndoorFromMap('${esc(p.indoorId)}','${esc(p.indoorRoomId || "")}')">🏛️ 打开馆内参观卡</button>`
+        : `<a class="d-btn blue" href="${esc(gPhotosUrl)}" target="_blank" rel="noopener noreferrer">📸 Google 实拍环境与菜品 ↗</a>`}
     </div>
     <div class="dock-actions">
       ${p.guideHref ? `<a class="d-btn" href="${esc(guideHref)}">${esc(p.guideLabel || "📖 打开完整图文页")}</a>` : ""}
@@ -713,6 +756,7 @@ function selectView(viewId) {
   currentViewId = viewId;
   currentCat = "all";
   followUser = false;
+  lastAutoSwitchMsg = "";
   updateGpsButtonUI();
   renderViewTabs();
   renderMapMarkers(true);
@@ -760,6 +804,46 @@ function getNearestPlaceInView() {
   return best ? { place: best, dist: bestD } : null;
 }
 
+let lastAutoSwitchMsg = "";
+
+function autoSwitchViewForGps(lat, lng) {
+  const curPlaces = DATA.places.filter((p) => p.views.includes(currentViewId));
+  let minCur = Infinity;
+  curPlaces.forEach((p) => {
+    const d = haversineMeters(lat, lng, p.lat, p.lng);
+    if (d < minCur) minCur = d;
+  });
+  if (minCur <= 18000) return false;
+
+  let bestGlobal = null, minGlobal = Infinity;
+  DATA.places.forEach((p) => {
+    const d = haversineMeters(lat, lng, p.lat, p.lng);
+    if (d < minGlobal) { minGlobal = d; bestGlobal = p; }
+  });
+  if (!bestGlobal || minGlobal > 25000) return false;
+
+  const todayId = detectTodayItalyView();
+  let targetId = null;
+  if (currentViewGroup === "day" && bestGlobal.views.includes(todayId)) {
+    targetId = todayId;
+  } else {
+    const cityIds = ["florence", "rome", "venice", "milan"];
+    targetId = cityIds.find((cid) => bestGlobal.views.includes(cid)) || bestGlobal.views[0];
+  }
+  const targetView = DATA.views.find((v) => v.id === targetId);
+  if (!targetView || targetView.id === currentViewId) return false;
+
+  currentViewId = targetView.id;
+  currentViewGroup = targetView.group || currentViewGroup;
+  currentCat = "all";
+  selectedPlaceId = bestGlobal.id;
+  lastAutoSwitchMsg = `已自动切至「${targetView.label.replace(/^[^一-龥A-Za-z0-9]+/, "").slice(0, 9)}」`;
+  renderViewTabs();
+  renderMapMarkers(false);
+  syncUrlState();
+  return true;
+}
+
 function updateGpsStatusText() {
   const pill = document.getElementById("gpsStatusPill");
   if (!userPos) return;
@@ -776,8 +860,9 @@ function updateGpsStatusText() {
   const accNum = Math.round(userPos.acc);
   const accWarn = accNum > 80 ? "（精度偏低请看路牌）" : "";
   const near = getNearestPlaceInView();
-  const nearTxt = near ? ` · 本页最近：${near.place.name.split("（")[0].slice(0, 10)} ${formatStraightDist(near.dist)}` : "";
-  pill.textContent = `📍 已定位 (±${accNum}m)${accWarn}${nearTxt}`;
+  const prefix = lastAutoSwitchMsg ? `📍 ${lastAutoSwitchMsg}` : `📍 已定位 (±${accNum}m)${accWarn}`;
+  const nearTxt = near ? ` · 最近：${near.place.name.split("（")[0].slice(0, 10)} ${formatStraightDist(near.dist)}` : "";
+  pill.textContent = `${prefix}${nearTxt}`;
 }
 
 function focusNearestOrLocate() {
@@ -804,6 +889,7 @@ function stopGPS() {
   gpsRequesting = false;
   followUser = false;
   hasZoomedToGpsOnce = false;
+  lastAutoSwitchMsg = "";
   userPos = null;
   if (gpsMarker && map) { map.removeLayer(gpsMarker); gpsMarker = null; }
   if (gpsAccuracyCircle && map) { map.removeLayer(gpsAccuracyCircle); gpsAccuracyCircle = null; }
@@ -822,7 +908,9 @@ function toggleGPS() {
   }
   if (gpsWatchId !== null && isUserPosFresh()) {
     followUser = true;
+    autoSwitchViewForGps(userPos.lat, userPos.lng);
     updateGpsButtonUI();
+    updateGpsStatusText();
     map.flyTo([userPos.lat, userPos.lng], Math.max(map.getZoom(), 16), { duration: 0.5 });
     return;
   }
@@ -856,6 +944,7 @@ function toggleGPS() {
       if (followUser) {
         if (!hasZoomedToGpsOnce) {
           hasZoomedToGpsOnce = true;
+          autoSwitchViewForGps(userPos.lat, userPos.lng);
           map.flyTo(ll, Math.max(map.getZoom(), 16), { duration: 0.5 });
         } else {
           map.panTo(ll, { animate: true, duration: 0.35 });
@@ -1131,6 +1220,13 @@ function detectTodayItalyView() {
     renderViewTabs();
     renderMapMarkers(true);
   }
+
+  document.getElementById("detailSheetBody").addEventListener("click", (ev) => {
+    const tile = ev.target.closest(".photo-tile[data-lb-src]");
+    if (tile && typeof window.openLightbox === "function") {
+      window.openLightbox(tile.dataset.lbSrc, tile.dataset.lbCap || "", tile);
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { closeSheet(); closeListSheet(); }

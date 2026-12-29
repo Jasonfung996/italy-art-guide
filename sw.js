@@ -1,6 +1,6 @@
-/* Scoped Service Worker v22 — GPT-Audited Full Integration (153 Photos + 30 Audio) */
+/* Scoped Service Worker v23 — Real Food/Env Dual Photos (34 food imgs) + 9 Florence Shops */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v22`;
+const CACHE_NAME = `${SCOPE_PREFIX}v23`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -177,7 +177,41 @@ const ART_IMAGES = [
   "./assets/landmarks/santa_croce.jpg",
   "./assets/landmarks/sforza_castle.jpg",
   "./assets/landmarks/spanish_steps.jpg",
-  "./assets/landmarks/trevi_fountain.jpg"
+  "./assets/landmarks/trevi_fountain.jpg",
+  "./assets/food/dish_affogato.jpg",
+  "./assets/food/dish_amatriciana.jpg",
+  "./assets/food/dish_baccala_cicchetti.jpg",
+  "./assets/food/dish_bistecca.jpg",
+  "./assets/food/dish_burano_bussola.jpg",
+  "./assets/food/dish_cacio_pepe.jpg",
+  "./assets/food/dish_chinese_bbq.jpg",
+  "./assets/food/dish_cotoletta.jpg",
+  "./assets/food/dish_couscous.jpg",
+  "./assets/food/dish_espresso.jpg",
+  "./assets/food/dish_fritto_misto.jpg",
+  "./assets/food/dish_gelato.jpg",
+  "./assets/food/dish_granita_caffe.jpg",
+  "./assets/food/dish_lampredotto.jpg",
+  "./assets/food/dish_maritozzo.jpg",
+  "./assets/food/dish_panzerotto.jpg",
+  "./assets/food/dish_pho.jpg",
+  "./assets/food/dish_pizza_napoletana.jpg",
+  "./assets/food/dish_pizza_taglio.jpg",
+  "./assets/food/dish_risotto_ossobuco.jpg",
+  "./assets/food/dish_schiacciata.jpg",
+  "./assets/food/dish_seafood_pasta.jpg",
+  "./assets/food/dish_suppli.jpg",
+  "./assets/food/dish_tiramisu.jpg",
+  "./assets/food/dish_torta_pastry.jpg",
+  "./assets/food/env_antico_vinaio.jpg",
+  "./assets/food/env_bacaro_venice.jpg",
+  "./assets/food/env_caffe_florian.jpg",
+  "./assets/food/env_caffe_gilli.jpg",
+  "./assets/food/env_mercato_nerbone.jpg",
+  "./assets/food/env_sant_eustachio.jpg",
+  "./assets/food/env_smn_pharmacy.jpg",
+  "./assets/food/env_trattoria_rome.jpg",
+  "./assets/food/env_vivoli.jpg"
 ];
 
 const AUDIO_CLIPS = [

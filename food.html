@@ -90,6 +90,18 @@ try {
   color: var(--text); line-height: 1.48;
 }
 .rest-tip.warn { background: var(--ruby-soft); border-color: color-mix(in srgb, var(--ruby) 45%, transparent); }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 9px 0 11px; }
+.photo-tile {
+  position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+  background: #191613; padding: 0; margin: 0; cursor: zoom-in; display: block; width: 100%;
+}
+.photo-tile img { width: 100%; height: 142px; object-fit: cover; display: block; filter: none !important; }
+.photo-cap {
+  position: absolute; left: 6px; bottom: 6px; right: 6px;
+  background: rgba(16, 13, 10, 0.8); color: #FFFDF9;
+  font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 7px;
+  text-align: left; line-height: 1.3; backdrop-filter: blur(4px);
+}
 .hidden-sec { display: none !important; }
 </style>
 </head>
@@ -164,6 +176,7 @@ try {
 const CULTURE_TOPICS = [
   {
     cat: "rome",
+    photos: [{ src: "assets/food/dish_cacio_pepe.jpg", cap: "🍽️ 黑胡椒奶酪面 Cacio e Pepe" }, { src: "assets/food/dish_amatriciana.jpg", cap: "🍽️ 番茄猪颊肉面 Amatriciana" }],
     badge: "🏛️ 罗马饮食人文 · 四大意面演化史 & 猪肉/面条解剖",
     title: "为什么罗马四大意面只认「猪颊肉」，绝不用培根和奶油？",
     origin: "罗马四大国宝意面不是各自独立的菜，而是一条跨越几百年的「穷人牧羊人→大航海时代→二战酒馆」进化树！一切起点都在亚平宁山脉的牧羊人行囊里：耐放的干硬绵羊奶酪（Pecorino）、黑胡椒、猪颊肉干，以及后来从美洲漂洋过海的番茄。",
@@ -191,6 +204,7 @@ const CULTURE_TOPICS = [
   },
   {
     cat: "florence",
+    photos: [{ src: "assets/food/dish_lampredotto.jpg", cap: "🍽️ 牛第四胃牛肚包 Lampredotto" }, { src: "assets/food/dish_bistecca.jpg", cap: "🍽️ 佛罗伦萨厚切 T 骨牛排" }],
     badge: "🎨 佛罗伦萨解剖课 · 街头牛肚包 vs 贵族 T 骨牛排",
     title: "牛的 4 个胃哪块做牛肚包？一块 T 骨两边为什么是两种肉？",
     origin: "佛罗伦萨的餐桌藏着文艺复兴最迷人的阶层对照：白天纺织工人在市场门口捧着热汤「牛第四个胃」续命，夜晚美第奇贵族和圣洛伦佐节庆广场上则架起炭火烤起比字典还厚的白牛 T 骨牛排！",
@@ -212,8 +226,9 @@ const CULTURE_TOPICS = [
   },
   {
     cat: "cheese",
+    photos: [{ src: "assets/food/dish_schiacciata.jpg", cap: "🍽️ 托斯卡纳火腿奶酪帕尼尼" }, { src: "assets/food/dish_maritozzo.jpg", cap: "🍽️ 罗马鲜奶油包 Maritozzo" }],
     badge: "🧀 帕尼尼与餐前冷盘必懂 · 意式火腿 & 奶酪部位口感图谱",
-    title: "进 All'Antico Vinaio 或酒馆点冷盘，30 秒分清 4 种火腿 + 4 种奶酪",
+    title: "意式火腿与奶酪实查：4 种火腿 + 4 种奶酪的部位、熟成与口感差异",
     origin: "在意大利吃三明治（Schiacciata / Panino）或餐前冷盘拼盘（Tagliere），菜单上全是密密麻麻的肉名和奶酪名。分清它们的「取自猪的哪个部位 + 熟成方式」，立刻就知道入口是咸鲜、滑嫩还是奶爆！",
     cuts: [
       {
@@ -233,6 +248,7 @@ const CULTURE_TOPICS = [
   },
   {
     cat: "venice",
+    photos: [{ src: "assets/food/dish_baccala_cicchetti.jpg", cap: "🍽️ 威尼斯风干鳕鱼泥 Cicchetti" }, { src: "assets/food/dish_seafood_pasta.jpg", cap: "🍽️ 泻湖海鲜意面" }],
     badge: "🎭 威尼斯水城饮食人文 · 远洋水手保鲜史 & 运河下酒菜",
     title: "为什么威尼斯爱吃北极风干鳕鱼、酸甜沙丁鱼和橘色 Spritz？",
     origin: "威尼斯建在没有农田、没有牧场的海上泻湖泥沼里，一千年来的美食基因全是「远洋航海保鲜智慧 + 泻湖小海鲜」——每一道听起来怪奇的名菜，背后都有一段海上商贸传奇！",
@@ -260,6 +276,7 @@ const CULTURE_TOPICS = [
   },
   {
     cat: "milan",
+    photos: [{ src: "assets/food/dish_risotto_ossobuco.jpg", cap: "🍽️ 藏红花黄金烩饭 Risotto" }, { src: "assets/food/dish_cotoletta.jpg", cap: "🍽️ 带骨米兰炸小牛排 Cotoletta" }],
     badge: "👠 米兰伦巴第饮食人文 · 黄金烩饭传说 & 炸小牛排恩怨",
     title: "为什么意式烩饭米芯发硬？米兰炸小牛排分「厚切」和「大象耳朵」",
     origin: "地处阿尔卑斯山脚下的波河平原，米兰饮食不像南意那样用橄榄油和番茄，而是彻底的「黄油、大米、奶酪、小牛肉」北方富庶画风——精致、浓郁、自带奥匈帝国与公爵宫廷的豪奢气派！",
@@ -281,6 +298,7 @@ const CULTURE_TOPICS = [
   },
   {
     cat: "cafe",
+    photos: [{ src: "assets/food/dish_affogato.jpg", cap: "☕ 阿芙佳朵 Affogato" }, { src: "assets/food/dish_gelato.jpg", cap: "🍨 手工意式 Gelato" }],
     badge: "☕🍨 意式咖啡与手工 Gelato · 物理工艺与防坑法则",
     title: "为什么意大利的 Gelato 比美式冰淇淋更绵密不冻牙？",
     origin: "在意大利，每天一杯 €1.5 的站吧浓缩和一支 €3.5 的手工 Gelato，就是最便宜也最高级的日常人文体验。",
@@ -726,7 +744,7 @@ const RESTAURANTS = [
   },
   {
     city: "milan", day: "Day 9", star: false,
-    name: "满满等等（中餐烧烤解馋救星）",
+    name: "满满登登（东北菜 & 炭烤烧烤）",
     sub: "连吃 8 天西餐后的中国胃终极急救站",
     groups: [
       { cat: "解馋必点", dishes: [
@@ -771,6 +789,12 @@ function renderCulture(q) {
     <article class="culture-card">
       <div class="culture-tag">${esc(t.badge)}</div>
       <h3>${esc(t.title)}</h3>
+      ${t.photos ? `<div class="photo-pair">${t.photos.map((ph) => `
+        <button type="button" class="photo-tile" data-lb-src="${esc(ph.src)}" data-lb-cap="${esc(ph.cap)}">
+          <img src="${esc(ph.src)}" alt="${esc(ph.cap)}" loading="lazy">
+          <span class="photo-cap">${esc(ph.cap)}</span>
+        </button>
+      `).join("")}</div>` : ""}
       <p class="origin-p">${esc(t.origin)}</p>
       <div class="cut-grid">
         ${t.cuts.map((c) => `
@@ -782,11 +806,51 @@ function renderCulture(q) {
         `).join("")}
       </div>
       <details style="margin-bottom:0;">
-        <summary>🎙️ 餐桌 30 秒冷知识（讲给同行人听秒变老饕）</summary>
+        <summary>📖 菜品来历与当地饮食背景</summary>
         <div class="det-body"><p>${t.story}</p></div>
       </details>
     </article>
   `).join("");
+}
+
+
+const REST_PHOTO_RULES = [
+  ["Lume", "assets/food/dish_seafood_pasta.jpg", "招牌海鲜意面/白牛塔塔", "assets/food/env_trattoria_rome.jpg", "Prati 创意小馆氛围", "Lume Osteria alle scalette Roma"],
+  ["Sciascia", "assets/food/dish_espresso.jpg", "1919 黑巧浓缩/Bonci方披萨", "assets/food/env_sant_eustachio.jpg", "罗马百年咖啡馆氛围", "Sciascia Caffe 1919 Roma"],
+  ["Iari", "assets/food/dish_cacio_pepe.jpg", "开心果鲜虾面/罗马方粗面", "assets/food/env_trattoria_rome.jpg", "Monti 红酒小馆氛围", "Iari The Vino Roma"],
+  ["Regoli", "assets/food/dish_maritozzo.jpg", "1916 罗马鲜奶油包", "assets/food/env_vivoli.jpg", "糕点与手工冰吧台氛围", "Regoli Pasticceria Roma"],
+  ["Mariuccia", "assets/food/dish_pizza_napoletana.jpg", "那不勒斯高边披萨/炸饭团", "assets/food/env_trattoria_rome.jpg", "鲜花广场旁人气酒馆氛围", "Mariuccia Campo de Fiori Roma"],
+  ["Tazza d'Oro", "assets/food/dish_granita_caffe.jpg", "金杯咖啡冰沙/提拉米苏", "assets/food/env_sant_eustachio.jpg", "万神殿鹿角咖啡烘豆室实景", "Tazza d Oro Roma"],
+  ["Habibi", "assets/food/dish_couscous.jpg", "突尼斯古斯米/脆皮蛋饺", "assets/food/env_trattoria_rome.jpg", "梵蒂冈旁小馆氛围", "Habibi Tunisian Cuisine Roma"],
+  ["Borghiciana", "assets/food/dish_cacio_pepe.jpg", "现擀手切鲜意面", "assets/food/env_trattoria_rome.jpg", "Borgo Pio 家庭小馆氛围", "Borghiciana Pastificio Roma"],
+  ["Phở 1", "assets/food/dish_pho.jpg", "越南牛骨热汤河粉", "assets/landmarks/castel_sant_angelo.jpg", "梵蒂冈南侧街区", "Pho 1 Via Aurelia Roma"],
+  ["La Romana", "assets/food/dish_gelato.jpg", "1947 老奶奶蛋奶冰 & 炸饭团", "assets/food/dish_suppli.jpg", "Supplizio 拉丝炸饭团实拍", "La Romana Gelateria Roma"],
+  ["Prati 正餐四强", "assets/food/dish_amatriciana.jpg", "罗马番茄猪颊肉面/炭烤T骨", "assets/food/env_trattoria_rome.jpg", "Prati 百年老馆用餐氛围", "Velavevodetto ai Quiriti Roma"],
+  ["Prati 披萨", "assets/food/dish_pizza_taglio.jpg", "薄脆披萨 & 现烤帕尼尼", "assets/food/dish_schiacciata.jpg", "Panino Divino 现烤帕尼尼", "L Isola della Pizza Roma"],
+  ["Prati 早餐烘焙", "assets/food/dish_gelato.jpg", "罗马 Top3 开心果手工冰", "assets/food/env_vivoli.jpg", "手工冰柜实拍氛围", "Gelateria dei Gracchi Roma"],
+  ["Da Nerbone", "assets/food/dish_lampredotto.jpg", "Da Nerbone 牛肚包+青酱", "assets/food/env_mercato_nerbone.jpg", "1874 佛罗伦萨中央市场实景", "Da Nerbone Firenze"],
+  ["Paoli", "assets/food/dish_bistecca.jpg", "佛罗伦萨 T 骨牛排/松露宽面", "assets/food/env_trattoria_rome.jpg", "1827 百年老派餐馆氛围", "Antico Ristorante Paoli Firenze"],
+  ["Zà Zà", "assets/food/dish_bistecca.jpg", "炭烤 T 骨牛排 & 松露意面", "assets/food/env_mercato_nerbone.jpg", "中央市场广场 Zà Zà 街区", "Trattoria Za Za Firenze"],
+  ["Caffè Gilli", "assets/food/dish_torta_pastry.jpg", "招牌黑巧/传统意式糕点", "assets/food/env_caffe_gilli.jpg", "1733 Caffè Gilli 门面实景", "Caffe Gilli Firenze"],
+  ["Vecchio Vicolo", "assets/food/dish_seafood_pasta.jpg", "招牌龙虾尾意面 & 1kg T 骨", "assets/food/env_trattoria_rome.jpg", "乌菲兹旁步行 2 分小馆氛围", "Osteria Vecchio Vicolo Firenze"],
+  ["Branzo Pisa", "assets/food/dish_fritto_misto.jpg", "现炒贝类/炸海鲜/海鲜汉堡", "assets/food/env_bacaro_venice.jpg", "海鲜吧台小馆氛围", "Branzo Pisa"],
+  ["Rufus", "assets/food/dish_gelato.jpg", "招牌新鲜梨子味 Gelato", "assets/food/dish_espresso.jpg", "Filter 精品澳白咖啡", "Gelateria Rufus Pisa"],
+  ["6342", "assets/food/dish_seafood_pasta.jpg", "海螯虾 Busara 面/黑墨鱼面", "assets/food/env_bacaro_venice.jpg", "威尼斯老城小馆氛围", "6342 Alla Corte Venezia"],
+  ["Al Grill", "assets/food/dish_bistecca.jpg", "干式熟成厚切牛排/白牛塔塔", "assets/food/env_trattoria_rome.jpg", "圣马可旁牛排酒馆氛围", "Al Grill Venezia"],
+  ["Pontini", "assets/food/dish_seafood_pasta.jpg", "大份综合海鲜面 & 墨鱼面", "assets/landmarks/rialto_bridge.jpg", "威尼斯运河畔街景", "Trattoria Bar Pontini Venezia"],
+  ["威尼斯街头小吃", "assets/food/dish_baccala_cicchetti.jpg", "All'Arco 风干鳕鱼泥面包片", "assets/food/env_bacaro_venice.jpg", "威尼斯百年 Bàcaro 酒馆实景", "Osteria All Arco Venezia"],
+  ["Caffè Florian", "assets/food/dish_torta_pastry.jpg", "浓热巧/Tonolo 酥皮奶油卷", "assets/food/env_caffe_florian.jpg", "1720 花神咖啡馆金饰厅实景", "Caffe Florian Venezia"],
+  ["Gatto Nero", "assets/food/dish_seafood_pasta.jpg", "虾虎鱼烩饭/蜘蛛蟹细面", "assets/food/dish_burano_bussola.jpg", "彩色岛 Bussolà 曲奇橱窗", "Trattoria al Gatto Nero Burano"],
+  ["Trattoria Milanese", "assets/food/dish_risotto_ossobuco.jpg", "藏红花黄金烩饭 + 带骨牛膝", "assets/food/dish_cotoletta.jpg", "澄清黄油炸带骨小牛排", "Trattoria Milanese 1933 Milano"],
+  ["Le Chalet", "assets/food/dish_cotoletta.jpg", "€16 炸小牛排 & 龙虾意面", "assets/food/env_trattoria_rome.jpg", "中央车站旁家庭餐馆氛围", "Le Chalet Via Tonale Milano"],
+  ["大教堂 5 分钟圈", "assets/food/dish_panzerotto.jpg", "Luini 现炸拉丝馅饼", "assets/art/galleria_vittorio.jpg", "二世长廊 Marchesi 实景", "Panzerotti Luini Milano"],
+  ["满满登登", "assets/food/dish_chinese_bbq.jpg", "炭烤羊肉串 & 东北菜", "assets/landmarks/arco_della_pace.jpg", "米兰老城晚餐街区", "满满登登 Milano"],
+];
+function getRestPhoto(name) {
+  for (const row of REST_PHOTO_RULES) {
+    if (name.includes(row[0])) return { dishImg: row[1], dishCap: row[2], envImg: row[3], envCap: row[4], q: row[5] };
+  }
+  return null;
 }
 
 function renderMenus(q) {
@@ -817,6 +881,22 @@ function renderMenus(q) {
         </div>
       </div>
       <div class="rest-meta">${esc(r.sub)}</div>
+      ${(() => {
+        const ph = getRestPhoto(r.name);
+        if (!ph) return "";
+        const gUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ph.q);
+        return `<div class="photo-pair">
+          <button type="button" class="photo-tile" data-lb-src="${esc(ph.dishImg)}" data-lb-cap="${esc(r.name + ' · ' + ph.dishCap)}">
+            <img src="${esc(ph.dishImg)}" alt="${esc(ph.dishCap)}" loading="lazy">
+            <span class="photo-cap">🍽️ ${esc(ph.dishCap)}</span>
+          </button>
+          <button type="button" class="photo-tile" data-lb-src="${esc(ph.envImg)}" data-lb-cap="${esc(r.name + ' · ' + ph.envCap)}">
+            <img src="${esc(ph.envImg)}" alt="${esc(ph.envCap)}" loading="lazy">
+            <span class="photo-cap">🏠 ${esc(ph.envCap)}</span>
+          </button>
+        </div>
+        <div style="margin:-3px 0 8px;"><a class="ext-btn" style="min-height:32px;padding:3px 10px;font-size:12px;" href="${esc(gUrl)}" target="_blank" rel="noopener noreferrer">📸 看 Google 现场实拍环境与菜品 ↗</a></div>`;
+      })()}
       ${r.warn ? `<div class="rest-tip warn">${esc(r.warn)}</div>` : ""}
       ${r.groups.map((g) => `
         <div class="menu-group">
@@ -891,6 +971,12 @@ window.clearFoodSearch = function () {
   renderMenus("");
 };
 
+document.addEventListener("click", (ev) => {
+  const tile = ev.target.closest(".photo-tile[data-lb-src]");
+  if (tile && typeof window.openLightbox === "function") {
+    window.openLightbox(tile.dataset.lbSrc, tile.dataset.lbCap || "", tile);
+  }
+});
 if (location.hash === "#menus") switchView("menus");
 renderCulture("");
 renderMenus("");

@@ -283,7 +283,7 @@
         .join("");
       const looksHtml = (a.looks || []).map((l) => `<li>${richText(l)}</li>`).join("");
       const storyHtml = a.story
-        ? `<details><summary>▸ 30秒幕后故事 &amp; 历史背景</summary><div class="det-body"><p>${richText(a.story)}</p></div></details>`
+        ? `<details><summary>▸ 幕后故事 &amp; 历史背景</summary><div class="det-body"><p>${richText(a.story)}</p></div></details>`
         : "";
       const statusHtml = a.statusNote
         ? `<div class="rule-banner gold" style="margin:0 0 9px;">${richText(a.statusNote)}</div>`
@@ -310,7 +310,7 @@
             ${relHtml ? `<div class="rel-chips">${relHtml}</div>` : ""}
             <div class="finder-line"><strong>📍 在哪找：</strong>${richText(a.finder)}</div>
             <div class="look-box">
-              <h4>👀 现场 30 秒盯这几点</h4>
+              <h4>👀 现场必看核心细节</h4>
               <ul>${looksHtml}</ul>
             </div>
             ${storyHtml}
