@@ -121,7 +121,26 @@ body.modal-open { overflow: hidden; }
 .pin-dot.cat-local { background: #6D28D9; }
 .pin-dot.cat-photo { background: #B45309; }
 .pin-dot.opt-pin { width: 28px; height: 28px; font-size: 12.5px; opacity: 0.92; border-style: dashed; }
-.pin-dot.visited { background: #226B35 !important; }
+.pin-dot.shop-pin {
+  width: 32px; height: 32px; font-size: 16px; opacity: 1;
+  background: #0F766E !important; border: 2.5px solid #FEF08A; border-style: solid;
+}
+.pin-dot.snack-pin {
+  width: 31px; height: 31px; font-size: 15px; opacity: 1;
+  border: 2.5px solid #FEF3C7; border-style: solid;
+}
+.pin-dot.dinner-pin {
+  width: 38px; height: 38px; font-size: 18px; opacity: 1;
+  background: linear-gradient(135deg, #B91C1C, #D97706) !important;
+  border: 3px solid #FDE047; border-style: solid;
+  animation: dinnerPulse 2s infinite;
+}
+@keyframes dinnerPulse {
+  0% { box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.55), 0 4px 14px rgba(185, 28, 28, 0.45); }
+  70% { box-shadow: 0 0 0 13px rgba(217, 119, 6, 0), 0 4px 14px rgba(185, 28, 28, 0.45); }
+  100% { box-shadow: 0 0 0 3px rgba(217, 119, 6, 0), 0 4px 14px rgba(185, 28, 28, 0.45); }
+}
+.pin-dot.visited { background: #226B35 !important; animation: none !important; }
 .pin-dot.selected {
   transform: scale(1.24);
   opacity: 1 !important;
@@ -131,7 +150,13 @@ body.modal-open { overflow: hidden; }
   position: absolute; top: 33px; left: 50%; transform: translateX(-50%);
   background: rgba(20, 17, 14, 0.88); color: #FFFDF9;
   font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
-  white-space: nowrap; pointer-events: none; max-width: 118px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; pointer-events: none; max-width: 126px; overflow: hidden; text-overflow: ellipsis;
+}
+.pin-label.shop-label { background: rgba(15, 118, 110, 0.94); border: 1px solid rgba(254, 240, 138, 0.7); }
+.pin-label.dinner-label {
+  top: 40px; background: linear-gradient(90deg, #991B1B, #B45309);
+  color: #FEF9C3; border: 1.5px solid #FDE047; font-size: 11.5px; font-weight: 900;
+  padding: 2px 8px; max-width: 165px; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
 }
 
 .gps-blue-dot {
@@ -569,17 +594,21 @@ function renderMapMarkers(shouldFit) {
     const isVis = visitedPlaces.has(p.id);
     const ord = getOrderForView(p, currentViewId);
     const isMainStop = Boolean(v && v.route && ord !== null);
-    const labelText = isMainStop ? String(ord) : (isVis ? "✓" : (CAT_EMOJI[p.cat] || "📍"));
-    const shortLabel = p.name.split("（")[0].split("·")[0].trim().slice(0, 10);
-    const showLabel = isSel || (isMainStop && !v.crossCity);
-    const sz = isMainStop ? 32 : 28;
+    const sp = p.pinSpecial || "";
+    const labelText = isVis ? "✓" : (p.pinEmoji || (isMainStop ? String(ord) : (CAT_EMOJI[p.cat] || "📍")));
+    const shortLabel = p.pinTag || p.name.split("（")[0].split("·")[0].trim().slice(0, 10);
+    const showLabel = isSel || Boolean(p.pinTag) || sp === "dinner" || (isMainStop && !v.crossCity);
+    const sz = sp === "dinner" ? 38 : ((isMainStop || sp === "shop") ? 32 : (sp === "snack" ? 31 : 28));
+    const spClass = sp === "dinner" ? "dinner-pin" : (sp === "shop" ? "shop-pin" : (sp === "snack" ? "snack-pin" : (isMainStop ? "" : "opt-pin")));
+    const lblClass = sp === "dinner" ? "dinner-label" : (sp === "shop" ? "shop-label" : "");
     const icon = L.divIcon({
       className: "",
       iconSize: [sz, sz],
       iconAnchor: [sz / 2, sz / 2],
-      html: `<div style="position:relative;"><div class="pin-dot cat-${esc(p.cat)} ${isMainStop ? "" : "opt-pin"} ${isVis ? "visited" : ""} ${isSel ? "selected" : ""}">${esc(labelText)}</div>${showLabel ? `<div class="pin-label">${esc(shortLabel)}</div>` : ""}</div>`
+      html: `<div style="position:relative;"><div class="pin-dot cat-${esc(p.cat)} ${spClass} ${isVis ? "visited" : ""} ${isSel ? "selected" : ""}">${esc(labelText)}</div>${showLabel ? `<div class="pin-label ${lblClass}">${esc(shortLabel)}</div>` : ""}</div>`
     });
-    const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: isSel ? 900 : (isMainStop ? 500 - ord : 120) });
+    const zOff = isSel ? 980 : (sp === "dinner" ? 940 : (sp === "shop" ? 680 : (sp === "snack" ? 620 : (isMainStop ? 500 - ord : 120))));
+    const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: zOff });
     m.on("click", () => {
       selectedPlaceId = p.id;
       followUser = false;
@@ -994,8 +1023,11 @@ function openNearbyList() {
       const isVis = visitedPlaces.has(p.id);
       const ord = getOrderForView(p, currentViewId);
       const isMain = Boolean(v && v.route && ord !== null);
+      const sp = p.pinSpecial || "";
+      const spClass = sp === "dinner" ? "dinner-pin" : (sp === "shop" ? "shop-pin" : (sp === "snack" ? "snack-pin" : (isMain ? "" : "opt-pin")));
+      const rowIcon = isVis ? "✓" : (p.pinEmoji || (isMain ? ord : (CAT_EMOJI[p.cat] || "📍")));
       return `<div class="list-row" onclick="closeListSheet();flyToAndOpen('${esc(p.id)}')">
-        <div class="pin-dot cat-${esc(p.cat)} ${isMain ? "" : "opt-pin"} ${isVis ? "visited" : ""}" style="flex-shrink:0;width:30px;height:30px;font-size:12.5px;">${isMain ? ord : (isVis ? "✓" : esc(CAT_EMOJI[p.cat] || "📍"))}</div>
+        <div class="pin-dot cat-${esc(p.cat)} ${spClass} ${isVis ? "visited" : ""}" style="flex-shrink:0;width:30px;height:30px;font-size:13px;animation:none;">${esc(rowIcon)}</div>
         <div style="min-width:0;flex:1;">
           <div style="font-size:14px;font-weight:800;line-height:1.3;">${esc(p.name)}</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${isMain ? `主线第${ord}站` : esc(p.day)} · ${esc(p.badge)} ${d}</div>

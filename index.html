@@ -242,6 +242,7 @@ try {
 <script src="assets/guide.js"></script>
 <script>
 const GLOBAL_INDEX = [
+  {"v": "威尼斯今日逛买", "sub": "12店专属图标 + 19:00晚餐", "href": "map.html?view=day7", "img": "assets/landmarks/rialto_bridge.jpg", "title": "威尼斯主岛12店：修道院面霜 / 赤足教堂玫瑰膏双飞人 / 猫咪盘子 / 猫冰箱贴<18点 / 炸海鲜 / SMN / Suso / Gallonetto / Pasta Go / 微缩艺术 / ⭐19:00晚餐6342", "keys": "威尼斯 购物 纪念品 修道院面霜 armonie naturali 赤足教堂 scalzi 玫瑰膏 双飞人 arcicchetti bakaro cicchetti margherita rossetto 猫咪盘子 talia 冰箱贴 acqua e mais 炸海鲜 smn santa maria novella suso gallonetto 冰淇淋 pasta go 意面 bottega di pre 微缩艺术 6342 alla corte 晚餐"},
   {"v": "学院美术馆", "sub": "① 巨像厅名画", "href": "florence.html#z1", "img": "assets/art/acc_cassone_adimari.jpg", "title": "Lo Scheggia《阿迪马里婚礼彩箱画》+ 波提切利《海之圣母》+ 佩鲁吉诺《圣母升天》", "keys": "巨像厅 阿迪马里婚礼 波提切利 海之圣母 佩鲁吉诺 利皮 下十字架 乌切洛 底比斯"},
   {"v": "学院美术馆", "sub": "② 俘虏与大卫两翼", "href": "florence.html#z1b", "img": "assets/art/acc_pontormo_venus.jpg", "title": "米开朗基罗《圣马太》+《帕莱斯特里纳哀悼基督》+ 庞托尔莫《维纳斯与丘比特》+ 布龙齐诺 & 阿洛里", "keys": "圣马太 帕莱斯特里纳 哀悼基督 庞托尔莫 维纳斯 丘比特 布龙齐诺 阿洛里 圣母领报 大卫两翼"},
   {"v": "学院美术馆", "sub": "③ 石膏/金底画/古乐器", "href": "florence.html#z2", "img": "assets/art/acc_pacino_tree.jpg", "title": "巴托里尼《信任上帝》+ 帕奇诺《生命之树》+ 塔代奥加迪 + 奥尔卡尼亚 + 洛伦佐莫纳科 + 克里斯托福里古钢琴", "keys": "信任上帝 巴托里尼 石膏 生命之树 金底画 塔代奥加迪 乔托 奥尔卡尼亚 圣灵降临 洛伦佐莫纳科 钢琴 克里斯托福里 斯特拉迪瓦里"},
@@ -521,7 +522,7 @@ async function runOfflineVerify() {
       return;
     }
 
-    const cacheKey = `italy-art-guide:${reg.scope}:v24`;
+    const cacheKey = `italy-art-guide:${reg.scope}:v25`;
     const cache = await caches.open(cacheKey);
     btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 

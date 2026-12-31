@@ -1,6 +1,6 @@
-/* Scoped Service Worker v24 — Full Galleria dell Accademia Guide (21 Accademia Cards + 16 New Art Photos) */
+/* Scoped Service Worker v25 — Venice 12 Curated Shops/Food/19:00 Dinner + Custom Item Pin Icons */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v24`;
+const CACHE_NAME = `${SCOPE_PREFIX}v25`;
 
 const REQUIRED_SHELL = [
   "./",
