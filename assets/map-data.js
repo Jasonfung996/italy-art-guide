@@ -11,7 +11,7 @@ window.ITALY_MAP_DATA = {
     { id: "day6", group: "day", date: "2026-12-30", label: "Day 6 比萨斜塔+乌菲兹", city: "florence", center: [43.7715, 11.2535], zoom: 14, route: true, crossCity: true,
       desc: "12/30 周三｜主线：Firenze SMN → Pisa S. Rossore站 → 比萨斜塔 → 返抵 SMN → SMN药妆/百花博物馆二选一 → 乌菲兹1号门（周三18:30闭馆）→ 晚餐" },
     { id: "day7", group: "day", date: "2026-12-31", label: "Day 7 威尼斯主岛跨年", city: "venice", center: [45.4360, 12.3340], zoom: 15, route: true,
-      desc: "12/31 周四跨年｜主线：Santa Lucia → All'Arco → 里亚托桥 → Suso → 沉船书店 → 圣马可&麦杆桥 → 学院桥(16:36日落) → 斯拉夫人堤岸跨年烟花 → 罗马广场返程" },
+      desc: "12/31 威尼斯第1天｜主线景点 + 今日12家必逛必买（🧴修道院面霜/🌹玫瑰膏双飞人/🐱猫咪盘/🧲猫冰箱贴<18点/💐SMN/🏠微缩艺术/🍢🍤🍦🍨🍝小吃）+ ⭐19:00晚餐 6342" },
     { id: "day8", group: "day", date: "2027-01-01", label: "Day 8 彩色岛→米兰", city: "venice", center: [45.4650, 12.3500], zoom: 12, route: true, crossCity: true,
       desc: "1/1 周五元旦｜主线：F.te Nove A 乘12路直达彩色岛 Burano → 返程回 F.te Nove（时间充裕再下玻璃岛 Murano）→ 主岛换乘 → Venezia Mestre 高铁赴米兰" },
     { id: "day9", group: "day", date: "2027-01-02", label: "Day 9 米兰大教堂+晚餐", city: "milan", center: [45.4680, 9.1840], zoom: 14, route: true,
@@ -27,7 +27,7 @@ window.ITALY_MAP_DATA = {
     { id: "florence", group: "city", label: "🎨 佛罗伦萨核心全景", city: "florence", center: [43.7720, 11.2555], zoom: 15, route: false,
       desc: "佛罗伦萨老城全部场馆入口、日落机位、百年餐馆与 SMN 药妆（不含 69km 外的比萨，避免地图缩太小）" },
     { id: "venice", group: "city", label: "🎭 威尼斯主岛全景", city: "venice", center: [45.4365, 12.3340], zoom: 15, route: false,
-      desc: "威尼斯主岛跨年动线、酒馆冰店、沉船书店、叹息桥麦杆桥与跨年烟花水岸" },
+      desc: "威尼斯主岛全景（含全部12家纪念品/小吃专属图标 + ⭐今晚19:00晚餐 6342 + 跨年烟花水岸）" },
     { id: "milan", group: "city", label: "👠 米兰市区全景", city: "milan", center: [45.4670, 9.1850], zoom: 14, route: false,
       desc: "米兰大教堂南北双入口、骸骨室、《最后的晚餐》换票口、和平之门、精选餐厅与 Cadorna 机场快线站" }
   ],

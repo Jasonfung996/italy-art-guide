@@ -327,7 +327,7 @@ body.modal-open { overflow: hidden; }
 
   <div class="dock-card" id="dockCard"></div>
   <div class="map-foot-note">
-    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用；街道底图瓦片需联网加载（开启定位时会按可视区域请求第三方公开底图瓦片，不上传你的定位到自建服务器）。
+    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v26</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
   </div>
 </section>
 
@@ -347,10 +347,33 @@ body.modal-open { overflow: hidden; }
   <div class="sheet-panel" id="listSheetBody"></div>
 </div>
 
-<script src="assets/guide.js"></script>
+<script src="assets/guide.js?v=26"></script>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/map-data.js"></script>
+<script src="assets/map-data.js?v=26"></script>
 <script>
+async function forceRefreshMap() {
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) await r.unregister();
+    }
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      for (const k of keys) if (k.includes("italy-art-guide")) await caches.delete(k);
+    }
+  } catch (e) {}
+  const u = new URL(location.href);
+  u.searchParams.set("_r", String(Date.now()));
+  location.replace(u.toString());
+}
+if ("serviceWorker" in navigator) {
+  let _reloadedBySw = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (_reloadedBySw) return;
+    _reloadedBySw = true;
+    location.reload();
+  });
+}
 const DATA = window.ITALY_MAP_DATA;
 const NS = window.ITALY_GUIDE_NS || "italy-art-guide:";
 const STORAGE_PLACES_KEY = NS + "map-visited-v1";

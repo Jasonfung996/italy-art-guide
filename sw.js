@@ -1,6 +1,6 @@
-/* Scoped Service Worker v25 — Venice 12 Curated Shops/Food/19:00 Dinner + Custom Item Pin Icons */
+/* Scoped Service Worker v26 — Instant Network-First Shell (0.5s activate, preserves cached images!) + Venice 12 Curated Stops */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v25`;
+const CACHE_NAME = `${SCOPE_PREFIX}v26`;
 
 const REQUIRED_SHELL = [
   "./",
@@ -263,29 +263,45 @@ const AUDIO_CLIPS = [
   "./assets/audio/30_aiuto.m4a"
 ];
 
+const SHELL_SET = new Set(
+  REQUIRED_SHELL.map((p) => new URL(p, self.registration.scope).href)
+);
+
 const ALLOWED_SET = new Set(
   [...REQUIRED_SHELL, ...ART_IMAGES, ...AUDIO_CLIPS].map((p) => new URL(p, self.registration.scope).href)
 );
 
-async function cacheInBatches(cache, urls, batchSize) {
-  for (let i = 0; i < urls.length; i += batchSize) {
-    const slice = urls.slice(i, i + batchSize);
-    await Promise.allSettled(
-      slice.map((u) => {
-        const key = new URL(u, self.registration.scope).href;
-        return fetch(key, { cache: "no-cache" }).then((resp) => {
-          if (resp && resp.status === 200) return cache.put(key, resp);
-        });
-      })
-    );
-  }
+async function migrateMediaFromOldCaches(newCache) {
+  try {
+    const keys = await caches.keys();
+    const oldKeys = keys.filter((k) => k.startsWith(SCOPE_PREFIX) && k !== CACHE_NAME);
+    const mediaUrls = [...ART_IMAGES, ...AUDIO_CLIPS].map((p) => new URL(p, self.registration.scope).href);
+    for (const ok of oldKeys) {
+      const oldCache = await caches.open(ok);
+      for (const u of mediaUrls) {
+        const hit = await oldCache.match(u);
+        if (hit) {
+          const already = await newCache.match(u);
+          if (!already) await newCache.put(u, hit);
+        }
+      }
+      await caches.delete(ok);
+    }
+  } catch (e) {}
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(REQUIRED_SHELL);
-      await cacheInBatches(cache, [...ART_IMAGES, ...AUDIO_CLIPS], 6);
+      // Only fetch lightweight HTML/JS/CSS shell (~400KB) so updates activate in <1s even on 4G roaming!
+      await Promise.all(
+        REQUIRED_SHELL.map((u) => {
+          const key = new URL(u, self.registration.scope).href;
+          return fetch(key, { cache: "no-store" }).then((resp) => {
+            if (resp && resp.status === 200) return cache.put(key, resp);
+          });
+        })
+      );
       await self.skipWaiting();
     })
   );
@@ -293,13 +309,9 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k.startsWith(SCOPE_PREFIX) && k !== CACHE_NAME)
-          .map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
+    caches.open(CACHE_NAME)
+      .then((cache) => migrateMediaFromOldCaches(cache))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -339,6 +351,7 @@ self.addEventListener("fetch", (event) => {
   if (!url.href.startsWith(self.registration.scope)) return;
   const canonicalUrl = url.origin + url.pathname;
   const isAllowlisted = ALLOWED_SET.has(canonicalUrl);
+  const isShell = SHELL_SET.has(canonicalUrl) || req.mode === "navigate";
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
@@ -347,23 +360,35 @@ self.addEventListener("fetch", (event) => {
       if (cached && hasRange) {
         return respondRangeIfNeeded(req, cached);
       }
-      const netPromise = fetch(req)
-        .then(async (resp) => {
-          if (resp && resp.status === 200 && !hasRange && isAllowlisted) {
-            try {
-              await cache.put(canonicalUrl, resp.clone());
-            } catch (e) {}
-          }
-          return resp;
-        })
-        .catch(() => null);
 
-      if (cached) {
-        event.waitUntil(netPromise);
-        return cached;
+      // NETWORK-FIRST for HTML / JS / CSS shell (with 3.5s timeout fallback to cache for museums/offline!)
+      if (isShell) {
+        try {
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+          const netResp = await fetch(req, { cache: "no-cache", signal: ctrl ? ctrl.signal : undefined });
+          if (timer) clearTimeout(timer);
+          if (netResp && netResp.status === 200) {
+            if (isAllowlisted) {
+              try { await cache.put(canonicalUrl, netResp.clone()); } catch (e) {}
+            }
+            return netResp;
+          }
+        } catch (e) {}
+        if (cached) return cached;
       }
-      const netResp = await netPromise;
-      if (netResp) return netResp;
+
+      // CACHE-FIRST for heavy media (images & audio) — instant offline speed
+      if (cached) return cached;
+
+      try {
+        const netResp = await fetch(req);
+        if (netResp && netResp.status === 200 && !hasRange && isAllowlisted) {
+          try { await cache.put(canonicalUrl, netResp.clone()); } catch (e) {}
+        }
+        if (netResp) return netResp;
+      } catch (e) {}
+
       return new Response("Offline: resource not cached yet.", {
         status: 503,
         statusText: "Service Unavailable",
