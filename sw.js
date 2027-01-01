@@ -1,6 +1,6 @@
-/* Scoped Service Worker v26 — Instant Network-First Shell (0.5s activate, preserves cached images!) + Venice 12 Curated Stops */
+/* Scoped Service Worker v27 — Milan 12 Food/Shop Item Pins + Gambara Stay Anchor + Day 10 MXP T1 Tax-Free Guide */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v26`;
+const CACHE_NAME = `${SCOPE_PREFIX}v27`;
 
 const REQUIRED_SHELL = [
   "./",

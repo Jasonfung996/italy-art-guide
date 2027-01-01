@@ -15,9 +15,9 @@ window.ITALY_MAP_DATA = {
     { id: "day8", group: "day", date: "2027-01-01", label: "Day 8 彩色岛→米兰", city: "venice", center: [45.4650, 12.3500], zoom: 12, route: true, crossCity: true,
       desc: "1/1 周五元旦｜主线：F.te Nove A 乘12路直达彩色岛 Burano → 返程回 F.te Nove（时间充裕再下玻璃岛 Murano）→ 主岛换乘 → Venezia Mestre 高铁赴米兰" },
     { id: "day9", group: "day", date: "2027-01-02", label: "Day 9 米兰大教堂+晚餐", city: "milan", center: [45.4680, 9.1840], zoom: 14, route: true,
-      desc: "1/2 周六｜主线：大教堂北侧登顶 → 二世长廊 → 骸骨室(周日闭馆今日必去!) → Luini馅饼 → 竖中指雕塑 → Via Ruffini换票 → 《最后的晚餐》→ 城堡 → 和平之门" },
+      desc: "1/2 周六米兰｜🏠住处片区(Gambara M1) + 主线景点 + 12家美食/冰店/扫货专属图标（🥟炸馅饼/🍕厚底披萨/🥪烤乳猪三明治/🥐Marchesi/🍨Ciacco/🍫Venchi/🛍️7F超市/🍚百年米兰菜/🥟华人街煎饺/🍢满满登登/🦞Le Chalet）" },
     { id: "day10", group: "day", date: "2027-01-03", label: "Day 10 米兰机场快线&退税", city: "milan", center: [45.5450, 8.9500], zoom: 11, route: true, crossCity: true,
-      desc: "1/3 周日返程｜主线：Milano Cadorna FN 机场快线(常规每小时 :27/:57 发车 · €15 · 约37分) → MXP T1 铁路站 → MXP T1 出发层退税办理（按机构分流）" },
+      desc: "1/3 周日返程｜🏠住处片区(09:45出发→M1红线5站) → Cadorna机场快线(:27/:57发车·€15·37分) → MXP T1铁路站 → 🧾Zone 12 托运/手提分流退税全攻略" },
 
     /* -------- CITY & RUINS PANORAMA VIEWS (group: "city") -------- */
     { id: "rome", group: "city", label: "🏛️ 罗马全景", city: "rome", center: [41.9005, 12.4740], zoom: 13, route: false,
@@ -29,7 +29,7 @@ window.ITALY_MAP_DATA = {
     { id: "venice", group: "city", label: "🎭 威尼斯主岛全景", city: "venice", center: [45.4365, 12.3340], zoom: 15, route: false,
       desc: "威尼斯主岛全景（含全部12家纪念品/小吃专属图标 + ⭐今晚19:00晚餐 6342 + 跨年烟花水岸）" },
     { id: "milan", group: "city", label: "👠 米兰市区全景", city: "milan", center: [45.4670, 9.1850], zoom: 14, route: false,
-      desc: "米兰大教堂南北双入口、骸骨室、《最后的晚餐》换票口、和平之门、精选餐厅与 Cadorna 机场快线站" }
+      desc: "米兰全景：🏠住处片区(Gambara M1) + 全部景点入口 + 12家美食/甜品/伴手礼专属吃啥图标 + Cadorna 机场快线" }
   ],
 
   places: [
@@ -1771,6 +1771,7 @@ window.ITALY_MAP_DATA = {
       orders: { day9: 2 },
       travelMode: "walking",
       cat: "cafe",
+      pinEmoji: "🥐", pinTag: "🥐 千层酥·Panettone", pinSpecial: "snack",
       city: "米兰",
       day: "Day 9 主线（大教堂北1分）",
       name: "埃马努埃莱二世长廊 & Marchesi 1824 夹层店",
@@ -1815,6 +1816,7 @@ window.ITALY_MAP_DATA = {
       orders: { day9: 4 },
       travelMode: "walking",
       cat: "food",
+      pinEmoji: "🥟", pinTag: "🥟 拉丝炸馅饼(11-20开)", pinSpecial: "snack",
       city: "米兰",
       day: "Day 9 午餐小吃（官网确认开门！）",
       name: "Panzerotti Luini（拉丝炸馅饼）& Spontini 披萨",
@@ -1920,6 +1922,7 @@ window.ITALY_MAP_DATA = {
       views: ["day9", "milan"],
       travelMode: "walking",
       cat: "food",
+      pinEmoji: "🍚", pinTag: "🍚 藏红花烩饭·炖牛膝", pinSpecial: "dinner",
       city: "米兰",
       day: "Day 9 晚餐备选①（百年米兰菜）",
       name: "Trattoria Milanese（1933 藏红花烩饭 & 炖牛膝）",
@@ -1939,6 +1942,7 @@ window.ITALY_MAP_DATA = {
       views: ["day9", "milan"],
       travelMode: "transit",
       cat: "food",
+      pinEmoji: "🍢", pinTag: "🍢 炭烤串·锅包肉", pinSpecial: "snack",
       city: "米兰",
       day: "Day 9 晚餐备选②（中餐解馋）",
       name: "满满登登（东北菜 & 炭烤羊肉串）",
@@ -1958,6 +1962,7 @@ window.ITALY_MAP_DATA = {
       views: ["day9", "milan"],
       travelMode: "transit",
       cat: "food",
+      pinEmoji: "🦞", pinTag: "🦞 龙虾面·€16炸牛排", pinSpecial: "snack",
       city: "米兰",
       day: "Day 9 晚餐备选③（中央车站旁）",
       name: "Le Chalet（大份龙虾面 & 炸牛排）",
@@ -1972,12 +1977,200 @@ window.ITALY_MAP_DATA = {
       guideHref: "food.html#menus",
       guideLabel: "🍝 看完整菜单"
     },
+    /* -------- MILAN STAY ANCHOR (ZERO-PII PUBLIC METRO NODE) & CURATED FOOD / SHOPPING GEMS -------- */
+    {
+      id: "mi-stay-gambara",
+      views: ["day9", "day10", "milan"],
+      orders: { day10: 1 },
+      travelMode: "transit",
+      cat: "sight",
+      pinEmoji: "🏠", pinTag: "🏠 住处片区·Gambara M1", pinSpecial: "stay",
+      city: "米兰",
+      day: "🏠 住处片区 · M1 红线起点",
+      name: "🏠 米兰住处片区（Gambara M1 红线地铁口）",
+      itName: "Metro Gambara M1 · 步行 4–5 分钟即达住处",
+      lat: 45.46438, lng: 9.14163,
+      img: "assets/art/milan_duomo.jpg",
+      badge: "🏠 M1直达Duomo/快线",
+      warn: "🏠 为保公网零隐私，地图标在距住处仅约 335 米（步行 4–5 分钟）的 Gambara M1 地铁口（精准门牌请看私密 Notion Day 9/10）！坐 M1 红线往 Sesto 方向：5 站（约 8 分）直达 Cadorna FN 换机场快线，8 站（约 18 分）直达大教堂 Duomo！",
+      summary: "安静生活区住处交通枢纽，M1 红线一线贯通大教堂、斯福尔扎城堡与 Cadorna 机场快线站。",
+      looks: [
+        "**去大教堂（Day 9）**：Gambara 站乘 **M1 红线（往 Sesto 方向）8 站约 18 分钟**直达 Duomo。",
+        "**去机场（Day 10 · 09:45 出发）**：Gambara 站乘 **M1 红线 5 站约 8 分钟**至 **Cadorna FN** → 站内换乘 **Malpensa Express**（每小时 :27/:57 发车，€15，37 分钟直达 MXP T1）！",
+        "**周边早餐/超市**：Gambara 与下一站 De Angeli 周边满是本地高分咖啡烘焙店与 Esselunga/Carrefour 超市，退房前吃早餐买伴手礼超方便！"
+      ],
+      story: "进城看展与最后一天拖箱赶机场都只需一条 M1 红线零换乘，极其省心。",
+      guideHref: "phrases.html#p27",
+      guideLabel: "🚆 问火车站台发声卡"
+    },
+    {
+      id: "mi-cesarino",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "food",
+      pinEmoji: "🥪", pinTag: "🥪 烤乳猪酸面包三明治", pinSpecial: "snack",
+      city: "米兰",
+      day: "🥪 必吃：酸面包三明治",
+      name: "Cesarino（大教堂后街酸面包三明治 + Spritz）",
+      itName: "Via Pattari 2 · 大教堂东侧步行 2 分钟",
+      lat: 45.46441, lng: 9.19350,
+      img: "assets/food/dish_schiacciata.jpg", dishCap: "现夹火腿烤乳猪酸面包三明治", envImg: "assets/art/milan_duomo.jpg", envCap: "大教堂后街本地人气小馆",
+      badge: "🥪 人均€6-10 · 超香",
+      warn: "🥪 就在大教堂正后方 2 分钟、去骸骨教堂必经路上！现切帕尔马火腿、烤乳猪（Porchetta）与水牛芝士夹进烤得嘎嘣脆的天然酵母酸面包，还能来杯平价 Spritz！",
+      summary: "大教堂后街口碑炸裂的意式酸面包三明治与开胃酒小馆。",
+      looks: [
+        "**烤乳猪三明治（Porchetta）** / **帕尔马生火腿配水牛芝士（Prosciutto & Mozzarella）** 约 €6–10。",
+        "**配一杯平价 Aperol Spritz**，逛完大教堂垫肚子再走去骸骨教堂无缝衔接！"
+      ],
+      story: "远离广场宰客菜单，满店都是米兰上班族午休排队买的实力派小店。",
+      guideHref: "food.html#menus",
+      guideLabel: "🥪 看意大利火腿奶酪指南"
+    },
+    {
+      id: "mi-spontini",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "food",
+      pinEmoji: "🍕", pinTag: "🍕 1953厚底拉丝披萨", pinSpecial: "snack",
+      city: "米兰",
+      day: "🍕 必吃：米兰厚底披萨",
+      name: "Pizzeria Spontini（1953 米兰焦脆厚底拉丝披萨）",
+      itName: "Via Santa Radegonda 11（就在 Luini 隔壁！）",
+      lat: 45.46565, lng: 9.19160,
+      img: "assets/food/dish_pizza_taglio.jpg", dishCap: "焦脆油香厚底玛格丽特披萨", envImg: "assets/art/milan_duomo.jpg", envCap: "大教堂北侧小吃黄金街",
+      badge: "🍕 €6一大块 · 极管饱",
+      warn: "🍕 就在 Luini 炸馅饼斜对面 20 米！跟罗马薄脆披萨完全相反，米兰派 Spontini 主打「底壳煎到金黄焦脆、面体松软厚实、顶部铺满拉丝芝士」，€6 一大块热量幸福感拉满！",
+      summary: "1953 年创立的米兰国民厚底披萨老字号，大教堂北侧出餐极快。",
+      looks: [
+        "**Margherita Classica / Abbondante（经典/加厚款玛格丽特）** 约 €6–7：底壳带大豆油煎烤焦香，铺满番茄与拉丝马苏里拉！",
+        "**顺路组合**：先在 Luini 买个 €3.5 炸馅饼，再隔壁 Spontini 拼一块厚底披萨，10 分钟搞定米兰最强街头午餐！"
+      ],
+      story: "七十多年来菜单几乎只卖这一款经典厚底披萨，是米兰人从小吃到大的城市味道。",
+      guideHref: "food.html#menus",
+      guideLabel: "🍕 看意式披萨派系解剖"
+    },
+    {
+      id: "mi-ciacco",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "cafe",
+      pinEmoji: "🍨", pinTag: "🍨 零添加大师冰Ciacco", pinSpecial: "snack",
+      city: "米兰",
+      day: "🍨 必吃：大师级手工冰",
+      name: "Ciacco Gelato Senz'altro（零添加大师手工冰）",
+      itName: "Via Spadari 13 · 大教堂西侧步行 3 分钟",
+      lat: 45.46383, lng: 9.18665,
+      img: "assets/food/dish_gelato.jpg", dishCap: "Almost Cheesecake / 开心果冰", envImg: "assets/food/env_vivoli.jpg", envCap: "米兰零添加大师冰店氛围",
+      badge: "🍨 €3.5-6 · 零添加",
+      warn: "🍨 意大利红虾三甜筒级大师冰店！全线零乳化剂、零稳定剂、零香精，就在大教堂往竖中指雕塑与《最后的晚餐》走的顺路巷口！",
+      summary: "以纯粹食材科技闻名的米兰顶级 Gelato，招牌 Almost Cheesecake 与开心果惊艳。",
+      looks: [
+        "**Almost Cheesecake**：焦糖开心果 + 覆盆子果酱 + 新鲜里科塔奶酪，镇店神味！",
+        "**Pistacchio 开心果** / **橄榄油（Olio）** / **焦糖榛子**：口感丝滑不腻，吃完毫无口干感。"
+      ],
+      story: "创始人 Stefano Guizzetti 是食品化学出身，硬是靠纯天然配方把不加任何添加剂的手工冰做到了全意顶尖。",
+      guideHref: "food.html#menus",
+      guideLabel: "🍨 看意大利冰店秘籍"
+    },
+    {
+      id: "mi-grom",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "cafe",
+      pinEmoji: "🍦", pinTag: "🍦 Grom开心果巧冰", pinSpecial: "snack",
+      city: "米兰",
+      day: "🍦 经典手工冰淇淋",
+      name: "Gelateria Grom（开心果 + 浓黑巧经典冰）",
+      itName: "Via Santa Margherita 16 · 二世长廊旁 2 分钟",
+      lat: 45.46634, lng: 9.18892,
+      img: "assets/food/dish_gelato.jpg", dishCap: "招牌 Crema di Grom & 开心果", envImg: "assets/food/env_vivoli.jpg", envCap: "斯卡拉广场旁经典冰店",
+      badge: "🍦 逛长廊顺路吃",
+      warn: "🍦 就在埃马努埃莱二世长廊西侧步行 2 分钟，走去斯卡拉歌剧院或竖中指雕塑极顺路！",
+      summary: "源自都灵的意大利人气手工冰淇淋连锁，以浓郁奶香与精选坚果原料闻名。",
+      looks: [
+        "**Pistacchio（开心果）+ Cioccolato（浓黑巧）**：经典双球组合。",
+        "**Crema di Grom**：蛋奶底配玉米曲奇碎与厄瓜多尔黑巧碎片。"
+      ],
+      story: "全系坚持用传统不锈钢藏盖桶保存，保证低温绵密口感。",
+      guideHref: "food.html#menus",
+      guideLabel: "🍦 看全行程冰店表"
+    },
+    {
+      id: "mi-rinascente",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "photo",
+      pinEmoji: "🛍️", pinTag: "🛍️ 7F美食超市·退税", pinSpecial: "shop",
+      city: "米兰",
+      day: "🛍️ 必逛：7F 伴手礼超市",
+      name: "La Rinascente 文艺复兴百货 7F（美食超市 + 屋顶拍尖塔）",
+      itName: "Piazza del Duomo · 大教堂北侧紧邻",
+      lat: 45.46496, lng: 9.19191,
+      img: "assets/art/milan_duomo.jpg", dishCap: "7F 顶层伴手礼超市与露台", envImg: "assets/art/galleria_vittorio.jpg", envCap: "大教堂北侧百年奢侈百货",
+      badge: "🛍️ 满€70.01可退税",
+      warn: "🛍️ 最后一站终极伴手礼扫货点！直冲 7 楼美食超市（Food Hall）：Pocket Coffee 爆浆浓缩巧、西西里开心果抹酱、松露酱、Panettone 礼盒一站买齐，且 7 楼餐吧露台可超近距离平拍大教堂哥特尖塔！买满 €70.01 凭护照直接开退税单！",
+      summary: "米兰大教堂旁地标百货，7 楼高端美食超市与屋顶观景露台是扫货歇脚神地。",
+      looks: [
+        "**伴手礼扫货**：Pocket Coffee 冬季限定爆浆咖啡巧、西西里开心果酱、手工 Panettone 圣诞面包礼盒、Marvis 复古牙膏（周边药妆店 €3.5–5/支）。",
+        "**隐藏福利**：商场内有干净卫生间与退税服务台，大冷天躲寒风顺便吃顿精致午餐/甜点超舒服！"
+      ],
+      story: "诗人邓南遮亲自为它起名“文艺复兴（La Rinascente）”，百年来一直是米兰时尚地标。",
+      guideHref: "phrases.html#p24",
+      guideLabel: "🧾 退税发声卡"
+    },
+    {
+      id: "mi-venchi",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "photo",
+      pinEmoji: "🍫", pinTag: "🍫 Venchi巧克力礼盒", pinSpecial: "shop",
+      city: "米兰",
+      day: "🍫 必买：鱼子酱巧克力",
+      name: "Venchi Cioccolato e Gelato（大教堂巧克力瀑布旗舰店）",
+      itName: "Via Giuseppe Mengoni 1 · 大教堂广场西侧",
+      lat: 45.46538, lng: 9.18866,
+      img: "assets/food/dish_gelato.jpg", dishCap: "鱼子酱巧克力礼盒 & 巧克力瀑布冰", envImg: "assets/art/galleria_vittorio.jpg", envCap: "大教堂广场西侧旗舰店",
+      badge: "🍫 散装伴手礼·半价",
+      warn: "🍫 1878 年皮埃蒙特百年巧克力名店！意大利本土买散装 Chocoviar 鱼子酱巧克力价格只有国内一半左右，进门还能看整面流动巧克力瀑布！",
+      summary: "大教堂广场旁超人气巧克力与 Gelato 旗舰店，回国送礼零踩雷。",
+      looks: [
+        "**Chocoviar 75% 黑巧 / 开心果鱼子酱巧克力**（可自选散装称重或礼盒装）。",
+        "**巧克力蛋筒 Gelato**：蛋筒边缘蘸满流动热巧克力与榛子碎！"
+      ],
+      story: "离二世长廊与大教堂步行不到 1 分钟，逛完顺手拎一盒送同事朋友极体面。",
+      guideHref: "phrases.html#p24",
+      guideLabel: "🧾 退税发声卡"
+    },
+    {
+      id: "mi-sarpi",
+      views: ["day9", "milan"],
+      travelMode: "walking",
+      cat: "local",
+      pinEmoji: "🥟", pinTag: "🥟 华人街煎饺·中餐", pinSpecial: "snack",
+      city: "米兰",
+      day: "🥟 距和平之门 6 分钟！",
+      name: "米兰华人街 Via Paolo Sarpi（Ravioleria Sarpi 现煎牛肉饺 & 中餐）",
+      itName: "Via Paolo Sarpi 27 · 距和平之门北行 6 分钟",
+      lat: 45.48133, lng: 9.17597,
+      img: "assets/food/dish_chinese_bbq.jpg", dishCap: "现包牛肉煎饺 / 奶茶 / 中餐解馋", envImg: "assets/landmarks/arco_della_pace.jpg", envCap: "和平之门北侧全意最火步行华人街",
+      badge: "🥟 拍完和平之门顺路吃",
+      warn: "🥟 就在和平之门北面步行仅 6 分钟！如果傍晚拍完复古电车想立刻吃口热乎中餐/煎饺/奶茶、又不想坐 M3 跑去城北满满登登，这条全意大利最热闹的华人步行街简直是救命天堂！",
+      summary: "全意大利美食密度最高的华人步行街，网红 Ravioleria Sarpi 现包有机牛肉煎饺天天大排长龙。",
+      looks: [
+        "**La Ravioleria Sarpi（27 号）**：现场明档现擀现煎意大利有机牛肉大葱煎饺/猪肉白菜煎饺（约 €4–5/4只）与手抓饼！",
+        "**整条街任选**：川湘菜、热汤面、麻辣烫、珍珠奶茶与亚洲零食超市应有尽有！"
+      ],
+      story: "连米兰本地意大利年轻人周末都专门排队来吃煎饺的宝藏美食步行街。",
+      guideHref: "food.html#menus",
+      guideLabel: "🍜 看全行程美食表"
+    },
+
 
     /* ======================== DAY 10 MILAN DEPARTURE & TAX FREE (2027-01-03 SUN · ZERO-PII PUBLIC) ======================== */
     {
       id: "mi-cadorna",
       views: ["day10", "milan"],
-      orders: { day10: 1 },
+      orders: { day10: 2 },
       travelMode: "transit",
       cat: "sight",
       city: "米兰",
@@ -1997,7 +2190,7 @@ window.ITALY_MAP_DATA = {
     {
       id: "mi-mxp-station",
       views: ["day10"],
-      orders: { day10: 2 },
+      orders: { day10: 3 },
       travelMode: "transit",
       cat: "sight",
       city: "米兰机场 MXP",
@@ -2017,22 +2210,28 @@ window.ITALY_MAP_DATA = {
     {
       id: "mi-mxp",
       views: ["day10"],
-      orders: { day10: 3 },
+      orders: { day10: 4 },
       travelMode: "walking",
       cat: "sight",
+      pinEmoji: "🧾", pinTag: "🧾 MXP T1退税·Zone12", pinSpecial: "dinner",
       city: "米兰机场 MXP",
-      day: "Day 10 终点（条件分流退税）",
-      name: "MXP T1 出发层退税办理区（海关 / Global Blue / Planet）",
-      itName: "MXP Terminal 1 · Departures Tax Refund (Area 12 / Customs)",
-      lat: 45.6278, lng: 8.7118,
+      day: "Day 10 终点（退税分流攻略）",
+      name: "MXP T1 出发层 2F · Zone 12 退税区（海关 / Global Blue / Planet）",
+      itName: "Milano Malpensa T1 Departures · Area 12 Tax Refund",
+      lat: 45.62755, lng: 8.71240,
       img: "assets/art/galleria_vittorio.jpg",
-      badge: "⚠️ 未验货绝不交运行李",
-      warn: "🧾 退税分流硬规（核心铁律：验货完成前绝不要把退税箱托运走！）：① 若从 MXP 直飞离开欧盟（含非欧盟中转直挂），全部托运+手提退税均在 MXP T1 办；若在欧盟境内城市转机，则手提品通常在最终离欧机场办！② 按退税机构分流：Planet 意大利单据托运品按官方指引先去出发公共区二层 Area 12 验证再托运；Global Blue / 其余单据先领登机牌及行李条（告知柜员 Tax Free 暂不托运）→ 海关/自助机验货 → 再送回托运；③ 手提贵重退税品过安检边检后在禁区内海关窗口验货；④ 退回信用卡/支付宝通常更省汇损！",
-      summary: "意大利北部最大国际离境枢纽，支持 OTELLO / Global Blue / Planet 电子退税。",
-      looks: ["过完安检禁区免税店购买液体/伴手礼请遵守航司手提件数与转机密封袋规定（保留购物凭证）。"],
-      story: "祝一路平安满载艺术与美食回忆归来！",
+      badge: "提前3.5-4h · 2F Area 12",
+      warn: "🚨 核心铁律：退税品必须「未拆封未使用 + 原包装 + 护照 + 登机牌 + 退税单(OTELLO码)」！务必按【托运退税品 vs 手提贵重退税品】分两袋打包，托运品必须先去 2F Zone 12 验完再交行李！",
+      summary: "因直飞离境欧盟，所有意大利购物退税均须在米兰 MXP T1 完成（2F 出发层 Zone 12）。",
+      looks: [
+        "**① 打包先分两袋**：托运箱装液体/护肤/大件（SMN/蕾丽欧/食品酱料等）；手提袋装贵重奢侈品/手表/首饰，并把所有退税单按 Global Blue / Planet 分类装透明拉链袋。",
+        "**② 托运退税品（值机前/领登机牌后不交箱！）**：先领登机牌打行李条并告知柜员「Tax Free」箱子先推走 → 去 **2F Zone 12** 扫 OTELLO 自助机（绿灯秒过；红灯/纸质单去旁边海关 Dogana 窗口开箱抽查盖章）→ 再去同区 Global Blue/Planet 柜台退信用卡/支付宝（退现金会扣每单手续费）→ 最后把箱子送回托运！",
+        "**③ 手提贵重退税品（过安检边检后！）**：随身带过安检与出境边检 → 在非申根国际候机禁区找手提退税海关（Dogana）与退税柜台/自助机验货办理！",
+        "**④ 防坑提醒**：留足 45–60 分钟排队；优先选退信用卡/支付宝（省高额现金手续费）；所有纸质单回执拍照留底再投箱！"
+      ],
+      story: "OTELLO 是意大利电子退税系统，只要商店开单时录对了你的护照号，在自助机一扫即可完成海关电子核验，省去大半排队时间。",
       guideHref: "phrases.html#p24",
-      guideLabel: "🧾 退税意语/英语卡"
+      guideLabel: "🧾 退税意语/英语发声卡"
     },
 
     /* ======================== ROME PANORAMA EXTRAS + FORUM 10 GPS PINS + PRATI ======================== */
