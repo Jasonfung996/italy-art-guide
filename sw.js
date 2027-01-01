@@ -1,6 +1,6 @@
-/* Scoped Service Worker v29 — Full Milan Wishlist (+6 Spots: Piumelli, Ditta, Sorbillo, Non Solo Lesso, Caffe Napoli, San Giorgio) */
+/* Scoped Service Worker v30 — 30 Milan Host Recommendations + Day 9/10 Shared Food/Shops + Airport Guide */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v29`;
+const CACHE_NAME = `${SCOPE_PREFIX}v30`;
 
 const REQUIRED_SHELL = [
   "./",

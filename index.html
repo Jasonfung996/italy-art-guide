@@ -242,6 +242,7 @@ try {
 <script src="assets/guide.js"></script>
 <script>
 const GLOBAL_INDEX = [
+  {"v": "米兰房东推荐", "sub": "住处周边30家吃买/24h超市/周六市集", "href": "map.html?view=day9", "img": "assets/food/dish_gelato.jpg", "title": "米兰房东私藏30店：Gustami早餐 / Gelateria Marghera / 1902 La Pesa / Il Mannarino烤肉 / Pizzium / 24h家乐福 / Esselunga / 周六露天市集", "keys": "房东推荐 米兰 gustami trive marghera serafina bottega lucia primula pizzium billy molo13 gallura mannarino la pesa malnat collina ba restaurant shokuge wu taiyo casa iberica akkademia dhop vinello zerodue bhangra radio rooftop md carrefour 24h lidl esselunga mercato rionale 超市 市集 早餐"},
   {"v": "米兰吃买与返程", "sub": "⭐12:30 Nanin + 住处 + 18吃买店 + 退税", "href": "map.html?view=day9", "img": "assets/art/milan_duomo.jpg", "title": "⭐12:30已约 Osteria Nanin + 👜PIUMELI + ☕液体提拉米苏/Caffè Napoli + 🔥Sorbillo炸披萨 + 🍖Non Solo Lesso + 🌟San Giorgio + 🏠住处 + 退税", "keys": "米兰 住处 gambara nanin osteria napo torriani piumeli piumelli 皮具 手套 ditta artigianale caffeemisu 液体提拉米苏 sorbillo 炸披萨 non solo lesso 顶门 caffe napoli turati san giorgio jenny 温州 机场 退税 luini spontini cesarino marchesi ciacco grom venchi rinascente trattoria milanese 满满登登 le chalet 华人街 paolo sarpi 煎饺"},
   {"v": "威尼斯今日逛买", "sub": "12店专属图标 + 19:00晚餐", "href": "map.html?view=day7", "img": "assets/landmarks/rialto_bridge.jpg", "title": "威尼斯主岛12店：修道院面霜 / 赤足教堂玫瑰膏双飞人 / 猫咪盘子 / 猫冰箱贴<18点 / 炸海鲜 / SMN / Suso / Gallonetto / Pasta Go / 微缩艺术 / ⭐19:00晚餐6342", "keys": "威尼斯 购物 纪念品 修道院面霜 armonie naturali 赤足教堂 scalzi 玫瑰膏 双飞人 arcicchetti bakaro cicchetti margherita rossetto 猫咪盘子 talia 冰箱贴 acqua e mais 炸海鲜 smn santa maria novella suso gallonetto 冰淇淋 pasta go 意面 bottega di pre 微缩艺术 6342 alla corte 晚餐"},
   {"v": "学院美术馆", "sub": "① 巨像厅名画", "href": "florence.html#z1", "img": "assets/art/acc_cassone_adimari.jpg", "title": "Lo Scheggia《阿迪马里婚礼彩箱画》+ 波提切利《海之圣母》+ 佩鲁吉诺《圣母升天》", "keys": "巨像厅 阿迪马里婚礼 波提切利 海之圣母 佩鲁吉诺 利皮 下十字架 乌切洛 底比斯"},
@@ -523,7 +524,7 @@ async function runOfflineVerify() {
       return;
     }
 
-    const cacheKey = `italy-art-guide:${reg.scope}:v29`;
+    const cacheKey = `italy-art-guide:${reg.scope}:v30`;
     const cache = await caches.open(cacheKey);
     btn.textContent = "⏳ 正在写入并校验真实离线缓存…";
 

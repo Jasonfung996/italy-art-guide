@@ -135,6 +135,10 @@ body.modal-open { overflow: hidden; }
   border: 3px solid #BAE6FD; border-style: solid;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 4px 12px rgba(30, 58, 138, 0.45);
 }
+.pin-dot.host-pin {
+  width: 30px; height: 30px; font-size: 14.5px; opacity: 0.96;
+  background: #6D28D9 !important; border: 2px solid #FDE68A; border-style: solid;
+}
 .pin-dot.dinner-pin {
   width: 38px; height: 38px; font-size: 18px; opacity: 1;
   background: linear-gradient(135deg, #B91C1C, #D97706) !important;
@@ -160,6 +164,7 @@ body.modal-open { overflow: hidden; }
 }
 .pin-label.shop-label { background: rgba(15, 118, 110, 0.94); border: 1px solid rgba(254, 240, 138, 0.7); }
 .pin-label.stay-label { background: rgba(30, 58, 138, 0.95); color: #E0F2FE; border: 1.5px solid #7DD3FC; font-weight: 900; top: 37px; }
+.pin-label.host-label { background: rgba(91, 33, 182, 0.93); color: #FEF9C3; border: 1px solid rgba(253, 230, 138, 0.7); }
 .pin-label.dinner-label {
   top: 40px; background: linear-gradient(90deg, #991B1B, #B45309);
   color: #FEF9C3; border: 1.5px solid #FDE047; font-size: 11.5px; font-weight: 900;
@@ -334,7 +339,7 @@ body.modal-open { overflow: hidden; }
 
   <div class="dock-card" id="dockCard"></div>
   <div class="map-foot-note">
-    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v29</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
+    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v30</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
   </div>
 </section>
 
@@ -354,9 +359,9 @@ body.modal-open { overflow: hidden; }
   <div class="sheet-panel" id="listSheetBody"></div>
 </div>
 
-<script src="assets/guide.js?v=29"></script>
+<script src="assets/guide.js?v=30"></script>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/map-data.js?v=29"></script>
+<script src="assets/map-data.js?v=30"></script>
 <script>
 async function forceRefreshMap() {
   try {
@@ -628,16 +633,16 @@ function renderMapMarkers(shouldFit) {
     const labelText = isVis ? "✓" : (p.pinEmoji || (isMainStop ? String(ord) : (CAT_EMOJI[p.cat] || "📍")));
     const shortLabel = p.pinTag || p.name.split("（")[0].split("·")[0].trim().slice(0, 10);
     const showLabel = isSel || Boolean(p.pinTag) || sp === "dinner" || (isMainStop && !v.crossCity);
-    const sz = sp === "dinner" ? 38 : (sp === "stay" ? 35 : ((isMainStop || sp === "shop") ? 32 : (sp === "snack" ? 31 : 28)));
-    const spClass = sp === "dinner" ? "dinner-pin" : (sp === "stay" ? "stay-pin" : (sp === "shop" ? "shop-pin" : (sp === "snack" ? "snack-pin" : (isMainStop ? "" : "opt-pin"))));
-    const lblClass = sp === "dinner" ? "dinner-label" : (sp === "stay" ? "stay-label" : (sp === "shop" ? "shop-label" : ""));
+    const sz = sp === "dinner" ? 38 : (sp === "stay" ? 35 : ((isMainStop || sp === "shop") ? 32 : (sp === "snack" ? 31 : (sp === "host" ? 30 : 28))));
+    const spClass = sp === "dinner" ? "dinner-pin" : (sp === "stay" ? "stay-pin" : (sp === "shop" ? "shop-pin" : (sp === "snack" ? "snack-pin" : (sp === "host" ? "host-pin" : (isMainStop ? "" : "opt-pin")))));
+    const lblClass = sp === "dinner" ? "dinner-label" : (sp === "stay" ? "stay-label" : (sp === "shop" ? "shop-label" : (sp === "host" ? "host-label" : "")));
     const icon = L.divIcon({
       className: "",
       iconSize: [sz, sz],
       iconAnchor: [sz / 2, sz / 2],
       html: `<div style="position:relative;"><div class="pin-dot cat-${esc(p.cat)} ${spClass} ${isVis ? "visited" : ""} ${isSel ? "selected" : ""}">${esc(labelText)}</div>${showLabel ? `<div class="pin-label ${lblClass}">${esc(shortLabel)}</div>` : ""}</div>`
     });
-    const zOff = isSel ? 980 : (sp === "dinner" ? 940 : (sp === "stay" ? 910 : (sp === "shop" ? 680 : (sp === "snack" ? 620 : (isMainStop ? 500 - ord : 120)))));
+    const zOff = isSel ? 980 : (sp === "dinner" ? 940 : (sp === "stay" ? 910 : (sp === "shop" ? 680 : (sp === "snack" ? 620 : (sp === "host" ? 560 : (isMainStop ? 500 - ord : 120))))));
     const m = L.marker([p.lat, p.lng], { icon, zIndexOffset: zOff });
     m.on("click", () => {
       selectedPlaceId = p.id;
@@ -1054,7 +1059,7 @@ function openNearbyList() {
       const ord = getOrderForView(p, currentViewId);
       const isMain = Boolean(v && v.route && ord !== null);
       const sp = p.pinSpecial || "";
-      const spClass = sp === "dinner" ? "dinner-pin" : (sp === "stay" ? "stay-pin" : (sp === "shop" ? "shop-pin" : (sp === "snack" ? "snack-pin" : (isMain ? "" : "opt-pin"))));
+      const spClass = sp === "dinner" ? "dinner-pin" : (sp === "stay" ? "stay-pin" : (sp === "shop" ? "shop-pin" : (sp === "snack" ? "snack-pin" : (sp === "host" ? "host-pin" : (isMain ? "" : "opt-pin")))));
       const rowIcon = isVis ? "✓" : (p.pinEmoji || (isMain ? ord : (CAT_EMOJI[p.cat] || "📍")));
       return `<div class="list-row" onclick="closeListSheet();flyToAndOpen('${esc(p.id)}')">
         <div class="pin-dot cat-${esc(p.cat)} ${spClass} ${isVis ? "visited" : ""}" style="flex-shrink:0;width:30px;height:30px;font-size:13px;animation:none;">${esc(rowIcon)}</div>
