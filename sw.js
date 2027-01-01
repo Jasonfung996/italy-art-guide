@@ -1,6 +1,6 @@
-/* Scoped Service Worker v27 — Milan 12 Food/Shop Item Pins + Gambara Stay Anchor + Day 10 MXP T1 Tax-Free Guide */
+/* Scoped Service Worker v28 — Booked 12:30 Osteria Nanin + Milan 12 Food/Shop Pins + Gambara Stay + Day 10 Tax-Free */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v27`;
+const CACHE_NAME = `${SCOPE_PREFIX}v28`;
 
 const REQUIRED_SHELL = [
   "./",

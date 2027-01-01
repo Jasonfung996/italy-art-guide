@@ -15,7 +15,7 @@ window.ITALY_MAP_DATA = {
     { id: "day8", group: "day", date: "2027-01-01", label: "Day 8 彩色岛→米兰", city: "venice", center: [45.4650, 12.3500], zoom: 12, route: true, crossCity: true,
       desc: "1/1 周五元旦｜主线：F.te Nove A 乘12路直达彩色岛 Burano → 返程回 F.te Nove（时间充裕再下玻璃岛 Murano）→ 主岛换乘 → Venezia Mestre 高铁赴米兰" },
     { id: "day9", group: "day", date: "2027-01-02", label: "Day 9 米兰大教堂+晚餐", city: "milan", center: [45.4680, 9.1840], zoom: 14, route: true,
-      desc: "1/2 周六米兰｜🏠住处片区(Gambara M1) + 主线景点 + 12家美食/冰店/扫货专属图标（🥟炸馅饼/🍕厚底披萨/🥪烤乳猪三明治/🥐Marchesi/🍨Ciacco/🍫Venchi/🛍️7F超市/🍚百年米兰菜/🥟华人街煎饺/🍢满满登登/🦞Le Chalet）" },
+      desc: "1/2 周六米兰｜⭐12:30已约午餐 Osteria Nanin(13:15必离店赶最后晚餐!) + 🏠住处片区(Gambara M1) + 12家米兰美食/冰店/伴手礼专属图标" },
     { id: "day10", group: "day", date: "2027-01-03", label: "Day 10 米兰机场快线&退税", city: "milan", center: [45.5450, 8.9500], zoom: 11, route: true, crossCity: true,
       desc: "1/3 周日返程｜🏠住处片区(09:45出发→M1红线5站) → Cadorna机场快线(:27/:57发车·€15·37分) → MXP T1铁路站 → 🧾Zone 12 托运/手提分流退税全攻略" },
 
@@ -1922,7 +1922,7 @@ window.ITALY_MAP_DATA = {
       views: ["day9", "milan"],
       travelMode: "walking",
       cat: "food",
-      pinEmoji: "🍚", pinTag: "🍚 藏红花烩饭·炖牛膝", pinSpecial: "dinner",
+      pinEmoji: "🍚", pinTag: "🍚 藏红花烩饭·炖牛膝", pinSpecial: "snack",
       city: "米兰",
       day: "Day 9 晚餐备选①（百年米兰菜）",
       name: "Trattoria Milanese（1933 藏红花烩饭 & 炖牛膝）",
@@ -1978,6 +1978,31 @@ window.ITALY_MAP_DATA = {
       guideLabel: "🍝 看完整菜单"
     },
     /* -------- MILAN STAY ANCHOR (ZERO-PII PUBLIC METRO NODE) & CURATED FOOD / SHOPPING GEMS -------- */
+    {
+      id: "mi-nanin",
+      views: ["day9", "milan"],
+      travelMode: "transit",
+      cat: "food",
+      pinEmoji: "⭐", pinTag: "⭐ 12:30已约·Nanin", pinSpecial: "dinner",
+      city: "米兰",
+      day: "⭐ 明天 12:30 已订午餐",
+      name: "⭐ Osteria Nanin Napo Torriani（12:30 已预约午餐！）",
+      itName: "Via Napo Torriani 10 · 20124 Milano（近中央车站）",
+      lat: 45.48137, lng: 9.20369,
+      img: "assets/food/dish_risotto_ossobuco.jpg", dishCap: "藏红花烩饭炖牛膝 & 炸小牛排", envImg: "assets/food/env_trattoria_rome.jpg", envCap: "中央车站旁传统米兰小馆氛围",
+      badge: "⭐ 12:30已订 · 13:15必离店！",
+      warn: "🚨 赶 14:15《最后的晚餐》硬红线提醒：本店距《最后的晚餐》约 4.5km！务必 12:30 准时入座立刻点菜，最迟 13:15 买单出发（走 4 分至 Centrale FS 坐 M2 绿线 6 站到 Cadorna FN 再走 8 分，全程约 25 分；或打车约 15–20 分），确保 13:45 前带护照到 Via Ruffini 换票不作废！",
+      summary: "已预约 1/2（周六）12:30 午餐！口碑超稳的正宗米兰菜与传统意面小馆。",
+      looks: [
+        "**Ossobuco con Risotto alla Milanese**：招牌藏红花黄金烩饭 + 慢炖带骨牛膝（必挖骨髓拌饭！）。",
+        "**La Cotoletta alla Milanese**：经典厚切带骨米兰炸小牛排，配藏红花蛋黄酱！",
+        "**Mondeghili（传统米兰牛肉炸肉丸）** & **Guancia di Manzo（低温慢炖牛颊肉配土豆泥）**。",
+        "**手工意面**：老奶奶肉酱宽面 Tagliatelle al Ragù della Nonna / 综合海鲜大管面 Paccheri allo Scoglio。"
+      ],
+      story: "位于中央车站南侧 Via Napo Torriani 10 号（距 M3 地铁 Repubblica 站 / Centrale FS 站均步行 4–5 分钟），从大教堂 Duomo 坐 M3 黄线 3 站即达，极其方便！",
+      guideHref: "food.html",
+      guideLabel: "🍚 看米兰菜人文解剖"
+    },
     {
       id: "mi-stay-gambara",
       views: ["day9", "day10", "milan"],
