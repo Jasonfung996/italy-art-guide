@@ -56,6 +56,14 @@ body.modal-open { overflow: hidden; }
   font-size: 12.2px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .cat-chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+.cat-chip.host-toggle {
+  border: 1.5px dashed #8B5CF6;
+  background: color-mix(in srgb, #7C3AED 14%, var(--surface-2));
+  color: var(--text);
+}
+.cat-chip.host-toggle.active {
+  background: #6D28D9; border: 1.5px solid #FDE68A; color: #FFFDF9;
+}
 
 /* Map Stage with vh fallback + dvh override */
 #gpsSection { max-width: 960px; margin: 0 auto; }
@@ -339,7 +347,7 @@ body.modal-open { overflow: hidden; }
 
   <div class="dock-card" id="dockCard"></div>
   <div class="map-foot-note">
-    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v30</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
+    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v31</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
   </div>
 </section>
 
@@ -359,9 +367,9 @@ body.modal-open { overflow: hidden; }
   <div class="sheet-panel" id="listSheetBody"></div>
 </div>
 
-<script src="assets/guide.js?v=30"></script>
+<script src="assets/guide.js?v=31"></script>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/map-data.js?v=30"></script>
+<script src="assets/map-data.js?v=31"></script>
 <script>
 async function forceRefreshMap() {
   try {
@@ -500,8 +508,21 @@ function getOrderForView(p, viewId) {
   return null;
 }
 
+function isHostPlace(p) {
+  return p && p.pinSpecial === "host";
+}
+
+function getHostCountInView() {
+  return DATA.places.filter((p) => p.views.includes(currentViewId) && isHostPlace(p)).length;
+}
+
 function getFilteredPlaces() {
-  const list = DATA.places.filter((p) => p.views.includes(currentViewId) && (currentCat === "all" || p.cat === currentCat));
+  const list = DATA.places.filter((p) => {
+    if (!p.views.includes(currentViewId)) return false;
+    if (currentCat === "host") return isHostPlace(p) || p.pinSpecial === "stay";
+    if (isHostPlace(p)) return false;
+    return currentCat === "all" || p.cat === currentCat;
+  });
   const v = DATA.views.find((x) => x.id === currentViewId);
   if (v && v.route) {
     list.sort((a, b) => {
@@ -575,9 +596,17 @@ function renderViewTabs() {
   document.getElementById("viewTabs").innerHTML = viewsInGroup.map((v) =>
     `<button class="view-chip ${v.id === currentViewId ? "active" : ""}" onclick="selectView('${esc(v.id)}')">${esc(v.label)}</button>`
   ).join("");
-  document.getElementById("catTabs").innerHTML = CATS.map((c) =>
-    `<button class="cat-chip ${c.id === currentCat ? "active" : ""}" onclick="selectCat('${esc(c.id)}')">${esc(c.label)}</button>`
-  ).join("");
+  const hostCount = getHostCountInView();
+  const catChips = [];
+  CATS.forEach((c, idx) => {
+    catChips.push(`<button class="cat-chip ${c.id === currentCat ? "active" : ""}" onclick="selectCat('${esc(c.id)}')">${esc(c.label)}</button>`);
+    if (idx === 0 && hostCount > 0) {
+      const hostActive = currentCat === "host";
+      const hostLabel = hostActive ? `🟣 房东推荐(${hostCount}) ✓` : `🟣 房东推荐(${hostCount}·已隐藏)`;
+      catChips.push(`<button class="cat-chip host-toggle ${hostActive ? "active" : ""}" onclick="selectCat('host')">${esc(hostLabel)}</button>`);
+    }
+  });
+  document.getElementById("catTabs").innerHTML = catChips.join("");
   const activeChip = document.querySelector("#viewTabs .view-chip.active");
   if (activeChip) activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }
@@ -597,11 +626,16 @@ function renderMapMarkers(shouldFit) {
   const places = getFilteredPlaces();
   const mainStops = getRouteMainPlaces();
 
-  document.getElementById("viewDescText").textContent = v ? v.desc : "";
+  const hostCount = getHostCountInView();
+  document.getElementById("viewDescText").textContent = currentCat === "host"
+    ? "🏠 仅显示房东私藏 30 家（含住处片区蓝标定位参考），再点一次「房东推荐」或点「全部」即可隐藏！"
+    : (v ? v.desc : "");
   const optCount = places.filter((p) => getOrderForView(p, currentViewId) === null).length;
-  document.getElementById("viewCountBadge").textContent = v && v.route && currentCat === "all"
-    ? `主线${mainStops.length}站${optCount ? `+可选${optCount}` : ""}`
-    : `${places.length} 处`;
+  document.getElementById("viewCountBadge").textContent = currentCat === "host"
+    ? `房东推荐 ${hostCount} 处`
+    : (v && v.route && currentCat === "all"
+      ? `主线${mainStops.length}站${optCount ? `+可选${optCount}` : ""}${hostCount ? ` · 房东${hostCount}已隐藏` : ""}`
+      : `${places.length} 处${hostCount && currentCat === "all" ? ` · 房东${hostCount}已隐藏` : ""}`);
 
   if (!places.find((p) => p.id === selectedPlaceId)) {
     selectedPlaceId = places.length ? places[0].id : null;
@@ -828,7 +862,7 @@ function selectView(viewId) {
 }
 
 function selectCat(catId) {
-  currentCat = catId;
+  currentCat = (catId === "host" && currentCat === "host") ? "all" : catId;
   followUser = false;
   updateGpsButtonUI();
   renderViewTabs();

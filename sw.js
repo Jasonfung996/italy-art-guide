@@ -1,6 +1,6 @@
-/* Scoped Service Worker v30 — 30 Milan Host Recommendations + Day 9/10 Shared Food/Shops + Airport Guide */
+/* Scoped Service Worker v31 — Default-hide 30 Milan Host Pins with One-Tap Toggle */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v30`;
+const CACHE_NAME = `${SCOPE_PREFIX}v31`;
 
 const REQUIRED_SHELL = [
   "./",
