@@ -1,6 +1,6 @@
-/* Scoped Service Worker v31 — Default-hide 30 Milan Host Pins with One-Tap Toggle */
+/* Scoped Service Worker v32 — Instant Map Search Bar + ?place= Deep Link + San Giorgio 1999 Dinner Star */
 const SCOPE_PREFIX = `italy-art-guide:${self.registration.scope}:`;
-const CACHE_NAME = `${SCOPE_PREFIX}v31`;
+const CACHE_NAME = `${SCOPE_PREFIX}v32`;
 
 const REQUIRED_SHELL = [
   "./",

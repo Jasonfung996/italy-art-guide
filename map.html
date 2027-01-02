@@ -39,6 +39,35 @@ body.modal-open { overflow: hidden; }
 }
 .scope-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 
+.map-search-wrap {
+  max-width: 960px; margin: 0 auto; padding: 4px 12px 2px; position: relative;
+}
+.map-search-row { display: flex; gap: 6px; align-items: center; }
+.map-search-input {
+  flex: 1; min-height: 36px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); padding: 6px 11px; font-size: 13.5px;
+}
+.map-search-input:focus { outline: none; border-color: var(--gold); }
+.map-search-clear {
+  display: none; min-width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+  font-weight: 800; cursor: pointer;
+}
+.map-search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+.map-search-results {
+  display: none; position: absolute; left: 12px; right: 12px; top: 44px; z-index: 650;
+  max-height: 290px; overflow-y: auto; background: var(--surface);
+  border: 1.5px solid var(--gold); border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+}
+.map-search-results.open { display: block; }
+.map-sr-item {
+  display: flex; align-items: center; gap: 9px; padding: 9px 11px;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.map-sr-item:last-child { border-bottom: none; }
+.map-sr-item:active { background: var(--gold-soft); }
+
 .strip-wrap {
   max-width: 960px; margin: 0 auto; padding: 6px 12px 4px;
   display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -328,6 +357,13 @@ body.modal-open { overflow: hidden; }
     <button class="scope-btn" id="scopeCity" onclick="switchViewGroup('city')">🌍 按城全景（4城 + 遗址内）</button>
   </div>
   <div class="strip-wrap" id="viewTabs"></div>
+  <div class="map-search-wrap">
+    <div class="map-search-row">
+      <input class="map-search-input" id="mapSearchInput" type="search" placeholder="🔍 秒搜本图/全城店名或吃啥（如 San Giorgio / Jenny / 炸披萨 / 24h）…" oninput="renderMapSearch()">
+      <button class="map-search-clear" id="mapSearchClear" onclick="clearMapSearch()" aria-label="清空搜索">✕</button>
+    </div>
+    <div class="map-search-results" id="mapSearchResults"></div>
+  </div>
   <div class="strip-wrap" id="catTabs" style="padding-top:0;"></div>
   <div class="map-desc-bar">
     <span id="viewDescText">加载中…</span>
@@ -347,7 +383,7 @@ body.modal-open { overflow: hidden; }
 
   <div class="dock-card" id="dockCard"></div>
   <div class="map-foot-note">
-    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v31</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
+    💡 离线时点位坐标、图文讲解与 6 大展馆卡均可用（当前数据版 <strong>v32</strong> · <a href="javascript:void(0)" onclick="forceRefreshMap()" style="color:var(--gold);font-weight:800;">🔄 点此强制拉取最新地图</a>）；街道底图瓦片需联网加载。
   </div>
 </section>
 
@@ -367,9 +403,9 @@ body.modal-open { overflow: hidden; }
   <div class="sheet-panel" id="listSheetBody"></div>
 </div>
 
-<script src="assets/guide.js?v=31"></script>
+<script src="assets/guide.js?v=32"></script>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/map-data.js?v=31"></script>
+<script src="assets/map-data.js?v=32"></script>
 <script>
 async function forceRefreshMap() {
   try {
@@ -1297,10 +1333,75 @@ function detectTodayItalyView() {
   return "day3";
 }
 
+function renderMapSearch() {
+  const inp = document.getElementById("mapSearchInput");
+  const clr = document.getElementById("mapSearchClear");
+  const box = document.getElementById("mapSearchResults");
+  if (!inp || !box) return;
+  const q = inp.value.trim().toLowerCase();
+  clr.classList.toggle("show", q.length > 0);
+  if (!q) { box.classList.remove("open"); box.innerHTML = ""; return; }
+  const hits = DATA.places.filter((p) => {
+    const hay = [p.name, p.itName, p.day, p.badge, p.pinTag, p.summary, p.warn, p.city].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  hits.sort((a, b) => (b.views.includes(currentViewId) ? 1 : 0) - (a.views.includes(currentViewId) ? 1 : 0));
+  if (!hits.length) {
+    box.innerHTML = `<div class="map-sr-item" style="color:var(--text-muted);cursor:default;">未找到匹配「${esc(inp.value.trim())}」的点位</div>`;
+    box.classList.add("open");
+    return;
+  }
+  box.innerHTML = hits.slice(0, 14).map((p) => {
+    const icon = p.pinEmoji || CAT_EMOJI[p.cat] || "📍";
+    const inCur = p.views.includes(currentViewId);
+    return `<div class="map-sr-item" onclick="jumpToSearchedPlace('${esc(p.id)}')">
+      <span style="font-size:18px;flex-shrink:0;">${esc(icon)}</span>
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:13.5px;font-weight:800;line-height:1.25;">${esc(p.name)}</div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${esc(p.city)} · ${esc(p.itName || p.day)}${inCur ? "" : "（自动切图）"}</div>
+      </div>
+      <span style="color:var(--gold);font-weight:800;">定位 ›</span>
+    </div>`;
+  }).join("");
+  box.classList.add("open");
+}
+
+function clearMapSearch() {
+  const inp = document.getElementById("mapSearchInput");
+  const clr = document.getElementById("mapSearchClear");
+  const box = document.getElementById("mapSearchResults");
+  if (inp) inp.value = "";
+  if (clr) clr.classList.remove("show");
+  if (box) { box.classList.remove("open"); box.innerHTML = ""; }
+}
+
+function jumpToSearchedPlace(id) {
+  const p = DATA.places.find((x) => x.id === id);
+  if (!p) return;
+  clearMapSearch();
+  if (!p.views.includes(currentViewId)) {
+    const targetView = DATA.views.find((v) => p.views.includes(v.id));
+    if (targetView) {
+      currentViewId = targetView.id;
+      if (targetView.group) currentViewGroup = targetView.group;
+    }
+  }
+  currentCat = isHostPlace(p) ? "host" : "all";
+  selectedPlaceId = id;
+  followUser = false;
+  updateGpsButtonUI();
+  renderViewTabs();
+  renderMapMarkers(false);
+  syncUrlState();
+  map.flyTo([p.lat, p.lng], 17, { duration: 0.55 });
+  openDetailSheet(id);
+}
+
 /* ================= BOOTSTRAP & URL PARAMS ================= */
 (function boot() {
   const params = new URLSearchParams(location.search);
   const vParam = params.get("view");
+  const pParam = params.get("place");
   const iParam = params.get("indoor");
   const rParam = params.get("room");
 
@@ -1320,6 +1421,9 @@ function detectTodayItalyView() {
     initMapIfNeeded();
     renderViewTabs();
     renderMapMarkers(true);
+    if (pParam && DATA.places.some((x) => x.id === pParam)) {
+      setTimeout(() => jumpToSearchedPlace(pParam), 120);
+    }
   }
 
   document.getElementById("detailSheetBody").addEventListener("click", (ev) => {
